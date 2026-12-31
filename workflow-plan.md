@@ -22,7 +22,7 @@ Sumit publishes from their phone until automatic publishing is built.
 
 ## Status
 
-- Friday 1 January 2027, all three accounts: redesigned on 31 December with our own post recipes, waiting for Sumit's review. The earlier Current Byte version in `ready-to-post` is replaced once the new one is approved.
+- Friday 1 January 2027, all three accounts: approved, in `ready-to-post`.
 - Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
 
 ## Runs without the Mac
