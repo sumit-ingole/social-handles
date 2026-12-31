@@ -29,6 +29,21 @@ The handle is always at the top left. Colours come only from the account's `bran
 - Covers in a big-type look need a title of 6 words or fewer. Other covers take up to 9.
 - Vary the slide types too: point, stat and list. Avoid three of the same type in a row.
 
+### Photo, chart and timeline slides
+
+Use one only when a picture, a comparison or a run of dates explains the point better than words.
+
+| | Current Byte | FlickBriefs | Progress Notes |
+|---|---|---|---|
+| Photo edge | Breaks into byte cells | Angled cut with a clapper bar | The line runs under the picture |
+| Handle on photos | Blue chip | Yellow slanted chip | Paper strip |
+| Bars | Rows of byte cells | Slanted ends | Rounded ends |
+| Timeline dots | Squares | Slanted blocks | Round, on a thick line |
+
+- Bars share one colour. Mark at most one row's label with `*asterisks*` to make its bar stand out.
+- Bars and dots need 3 to 1 contrast with the slide. No red on yellow for FlickBriefs, and no orange bars on paper for Progress Notes.
+- Values stay in the text colour. Photo slides always show the credit.
+
 ## Standing out
 
 - One bold idea per cover. If the cover would still make sense with another account's logo on it, it isn't ours yet.

@@ -25,10 +25,13 @@ Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug
 Run these in order within a post:
 
 1. `researcher`: give it the folder, account, topic and why you chose it.
-2. `writer`: give it the folder, account and the suggested angle.
-3. `designer`: give it the folder.
-4. Run `npm run check -- <post folder>` yourself. It needs no AI.
-5. `verifier`: give it the folder.
+2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best one or two. In a cloud session put `NODE_USE_ENV_PROXY=1` first. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. If nothing usable is found, make the post without a photo.
+3. `writer`: give it the folder, account and the suggested angle.
+4. `designer`: give it the folder.
+5. Run `npm run check -- <post folder>` yourself. It needs no AI.
+6. `verifier`: give it the folder.
+
+For a release, countdown or chart that gains from movement, also run `npm run render -- <post folder> --motion <slide>` after the check passes. It saves a silent 6-second clip of our own design, which can replace that slide in the carousel. At most one per post.
 
 Running together:
 - Posts are independent, so run different posts at the same time, up to 3 agents at once.
@@ -47,7 +50,7 @@ Running together:
 
 Commit and push the branch. Then show each post in the chat, before asking anything:
 
-1. Show the slide images themselves with `SendUserFile`, `display` set to `render`: one call per post, every JPEG in slide order, with the account and posting time as the caption. Never send only links, file paths or a description instead. If the images can't be shown, say so and don't ask for approval yet.
+1. Show the slide images themselves with `SendUserFile`, `display` set to `render`: one call per post, every JPEG in slide order, then any clip in `motion`, with the account and posting time as the caption. Never send only links, file paths or a description instead. If the images can't be shown, say so and don't ask for approval yet.
 2. Below them, give the caption text, the source links and the posting time in New York and India. Say what the verifier couldn't confirm.
 3. After any change to a slide, show that post's images again before asking again.
 

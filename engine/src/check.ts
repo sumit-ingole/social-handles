@@ -1,7 +1,9 @@
 // Checks a finished post for mechanical mistakes, without AI.
 // Usage: npm run check -- accounts/<account>/posts/YYYY/MM/<post>
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { photoLicences } from "./licences.ts";
 
 const arg = process.argv[2];
 if (!arg) {
@@ -54,6 +56,26 @@ for (const row of rows) {
 }
 
 const slides = JSON.parse(read("slides.json") || "[]");
+
+// Every photo needs saved proof of its licence, the exact file that was checked, and a credit on its slide.
+const media = existsSync(join(dir, "media")) ? readdirSync(join(dir, "media")) : [];
+for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
+  if (!media.includes(`${file}.licence.json`)) {
+    problems.push(`media/${file} has no licence record`);
+    continue;
+  }
+  const proof = JSON.parse(read(`media/${file}.licence.json`));
+  if (!photoLicences.test(proof.licence)) problems.push(`media/${file}: licence "${proof.licence}" is not allowed`);
+  if (createHash("sha256").update(readFileSync(join(dir, "media", file))).digest("hex") !== proof.sha256) {
+    problems.push(`media/${file} changed after its licence was checked`);
+  }
+  if (!sources.includes(proof.page)) problems.push(`sources.md: no row for media/${file} (${proof.page})`);
+}
+for (const [i, slide] of slides.entries()) {
+  if (!slide.image) continue;
+  if (!existsSync(join(dir, slide.image))) problems.push(`Slide ${i + 1}: ${slide.image} is missing`);
+  if (!slide.credit) problems.push(`Slide ${i + 1}: the photo has no credit`);
+}
 const slidesDir = join(dir, "slides");
 const images = existsSync(slidesDir) ? readdirSync(slidesDir).filter((file) => file.endsWith(".jpg")) : [];
 if (images.length !== slides.length) problems.push(`${slides.length} slides written but ${images.length} rendered`);

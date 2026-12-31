@@ -5,6 +5,36 @@
 <link rel="stylesheet" href="base.css">
 <main id="stage"></main>
 
+<template id="photo">
+  <figure class="shot"><img data-image="image" alt=""></figure>
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="kicker" data-slot="kicker" data-optional></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body" data-optional></p>
+  </section>
+  <footer><span data-slot="source" data-optional></span><span class="credit" data-slot="credit"></span></footer>
+</template>
+
+<template id="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <p class="measure" data-slot="measure"></p>
+    <ol class="bars" data-bars="bars"></ol>
+  </section>
+  <footer data-slot="source"></footer>
+</template>
+
+<template id="timeline">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <ol class="steps" data-steps="steps"></ol>
+  </section>
+  <footer data-slot="source"></footer>
+</template>
+
 <template id="cover">
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>

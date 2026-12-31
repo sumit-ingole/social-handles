@@ -35,6 +35,43 @@ mark { color: var(--background); }
 .look-gold:is(.cover, .outro)#stage { background: var(--accent); }
 .look-gold.stat#stage { background: var(--background); color: var(--surface); }
 
+/* Photo, chart and timeline. --key is the look's strong colour. Never yellow on red, or red on yellow: under 3 to 1. */
+#stage:is(.photo, .chart, .timeline) { --key: var(--background); --bar: var(--key); }
+.look-dark:is(.photo, .chart, .timeline)#stage { --key: var(--accent); background: var(--primary); color: var(--surface); }
+:is(.photo, .chart, .timeline) mark { color: var(--key); }
+
+/* The picture is cut at an angle, like an open clapper. The stripes stay on top of it. */
+.photo#stage { padding-bottom: 56px; }
+.photo section { height: 390px; }
+.photo h2 { font-size: 112px; }
+.photo header { position: static; margin: -14px -28px; } /* static, so the stripes still span the slide */
+.photo [data-handle] {
+  padding: 14px 28px;
+  background: var(--accent);
+  color: var(--primary);
+  clip-path: polygon(23px 0, 100% 0, calc(100% - 23px) 100%, 0 100%);
+}
+.shot { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%); }
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 90px;
+  background: var(--background);
+  clip-path: polygon(0 70px, 100% 0, 100% 20px, 0 100%);
+}
+.look-gold .shot::after { background: var(--accent); }
+
+/* Bars end in the clapper's slant. A marked row keeps the strong colour and the rest go plain. */
+.bars, .steps { font-size: 42px; line-height: 1.25; }
+.bars { gap: 28px; }
+.bars b, .steps b { font-family: "Archivo"; font-size: 58px; font-weight: 850; font-stretch: 62%; }
+.bars b mark { color: inherit; }
+.bars i { border-radius: 0; clip-path: polygon(0 0, 100% 0, max(0px, 100% - 14px) 100%, 0 100%); }
+.bars:has(mark) { --bar: currentColor; }
+.bars li:has(mark) { --bar: var(--key); }
+.steps li::before { border-radius: 0; transform: skewX(-22deg); }
+
 /* Dark: type only, like a poster in a dark hall. */
 .look-dark:is(.cover, .outro)#stage { background: var(--primary); color: var(--surface); }
 .look-dark:is(.cover, .outro) mark { color: var(--accent); }

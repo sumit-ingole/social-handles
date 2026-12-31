@@ -1,6 +1,9 @@
 // Renders a post's slides.json to 1080x1350 JPEGs, using its account's template.
 // Usage: npm run render -- accounts/<account>/posts/YYYY/MM/<post>
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+// Add --motion <slide number> to save that slide as a silent 6-second MP4 instead (needs ffmpeg).
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
@@ -9,6 +12,8 @@ type Slide = { type: string } & Record<string, string | string[]>;
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
+const FPS = 25;
+const SECONDS = 6;
 const MAX_SLIDES = 20; // Instagram's carousel limit
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -28,8 +33,8 @@ async function launch() {
 }
 
 // Runs in the page: builds one slide from its <template>, then reports any problems.
-async function buildSlide({ slide, index, total, look, art, brand }: {
-  slide: Slide; index: number; total: number; look: string; art: string;
+async function buildSlide({ slide, index, total, look, art, brand, postUrl, moving }: {
+  slide: Slide; index: number; total: number; look: string; art: string; postUrl: string; moving: boolean;
   brand: { handle: string; colors: Record<string, string> };
 }): Promise<string[]> {
   const template = document.querySelector<HTMLTemplateElement>(`template#${CSS.escape(slide.type)}`);
@@ -39,7 +44,7 @@ async function buildSlide({ slide, index, total, look, art, brand }: {
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} look-${look}`;
+  stage.className = `${slide.type} look-${look}${moving ? " moving" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -72,6 +77,48 @@ async function buildSlide({ slide, index, total, look, art, brand }: {
     } else {
       setText(el, value);
     }
+  }
+  for (const img of stage.querySelectorAll<HTMLImageElement>("[data-image]")) {
+    const file = slide[img.dataset.image!];
+    unused.delete(img.dataset.image!);
+    if (typeof file !== "string" || !/^media\/[\w-]+\.(jpg|png)$/.test(file)) {
+      problems.push('"image" must be a file in the post\'s media folder, such as media/name.jpg');
+      img.remove();
+      continue;
+    }
+    img.src = postUrl + file;
+    if (typeof slide.focus === "string") img.style.objectPosition = slide.focus;
+    unused.delete("focus");
+  }
+  // Rows are "label | value". Bars are drawn to scale from zero; the values are what readers see.
+  for (const el of stage.querySelectorAll<HTMLElement>("[data-bars], [data-steps]")) {
+    const name = (el.dataset.bars ?? el.dataset.steps)!;
+    const value = slide[name];
+    unused.delete(name);
+    const rows = (Array.isArray(value) ? value : []).map((row) => row.split("|").map((part) => part.trim()));
+    if (rows.length < 2 || rows.length > 5 || rows.some((row) => row.length !== 2 || !row[0] || !row[1])) {
+      problems.push(`"${name}" needs 2 to 5 rows written as "label | value"`);
+      continue;
+    }
+    const numbers = rows.map((row) => parseFloat(row[1].replace(/[^\d.]/g, "")));
+    if (el.dataset.bars && (numbers.some((n) => !(n >= 0)) || new Set(rows.map((row) => row[1].replace(/[\d.,\s]/g, ""))).size > 1)) {
+      problems.push(`"${name}" values must be positive numbers in the same unit`);
+    }
+    el.replaceChildren(...rows.map(([label, text], n) => {
+      const li = document.createElement("li");
+      const strong = document.createElement("b");
+      const span = document.createElement("span");
+      li.style.setProperty("--n", String(n));
+      setText(strong, el.dataset.bars ? text : label);
+      setText(span, el.dataset.bars ? label : text);
+      li.append(...(el.dataset.bars ? [span, strong] : [strong, span]));
+      if (el.dataset.bars) {
+        const bar = document.createElement("i");
+        bar.style.setProperty("--share", String(numbers[n] / Math.max(...numbers)));
+        li.append(bar);
+      }
+      return li;
+    }));
   }
   for (const name of unused) problems.push(`"${name}" is not used by the ${slide.type} slide`);
 
@@ -125,6 +172,9 @@ async function main() {
   if (!looks.includes(look)) throw new Error(`post.json: look "${look}" is not one of ${looks.join(", ")}`);
   const styles = join(accountDir, "templates/carousel.css");
   if (!existsSync(styles)) throw new Error(`No template yet: ${relative(root, styles)}`);
+  const postUrl = pathToFileURL(postDir).href + "/";
+  const motion = process.argv[3] === "--motion" ? Number(process.argv[4]) : 0;
+  if (process.argv[3] && !slides[motion - 1]) throw new Error(`--motion needs a slide number from 1 to ${slides.length}`);
   const art = pathToFileURL(join(accountDir, "templates/art.svg")).href;
 
   const browser = await launch();
@@ -132,10 +182,32 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     await page.goto(pathToFileURL(join(root, "engine/templates/carousel.html")).href);
     await page.addStyleTag({ url: pathToFileURL(styles).href });
+    if (motion) {
+      const found = await page.evaluate(buildSlide, { slide: slides[motion - 1], index: motion - 1, total: slides.length, look, art, brand, postUrl, moving: true });
+      if (found.length) throw new Error(`Nothing saved.\n${found.join("\n")}`);
+      const frames = mkdtempSync(join(tmpdir(), "motion-"));
+      try {
+        for (let frame = 0; frame < FPS * SECONDS; frame++) {
+          await page.evaluate((time) => {
+            for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = time; }
+          }, frame * 1000 / FPS);
+          await page.screenshot({ type: "jpeg", quality: 90, path: join(frames, `${String(frame).padStart(4, "0")}.jpg`) });
+        }
+        mkdirSync(join(postDir, "motion"), { recursive: true });
+        const out = join(postDir, "motion", `${String(motion).padStart(2, "0")}.mp4`);
+        const made = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(frames, "%04d.jpg"),
+          "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", out], { encoding: "utf8" });
+        if (made.status !== 0) throw new Error(`ffmpeg failed: ${made.error?.message ?? made.stderr}`);
+        console.log(`Saved a ${SECONDS}-second clip to ${relative(process.cwd(), out)}`);
+      } finally {
+        rmSync(frames, { recursive: true });
+      }
+      return;
+    }
     const images: Buffer[] = [];
     const problems: string[] = [];
     for (const [index, slide] of slides.entries()) {
-      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, look, art, brand });
+      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, look, art, brand, postUrl, moving: false });
       problems.push(...found.map((problem) => `Slide ${index + 1}: ${problem}`));
       images.push(await page.screenshot({ type: "jpeg", quality: 92 }));
     }
