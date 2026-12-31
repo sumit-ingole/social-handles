@@ -21,7 +21,7 @@ Slides: follow the post's `recipe` in `design-system.md`. Use a chart when numbe
 - `list`: `title`, `items` (2 to 4, up to 9 words each), optional `source`.
 - `chart`: `title`, `measure` (what is being compared, up to 20 words), `bars` (2 to 5 rows written "label | value", all the same measure and unit) and `source`. Never mix studies or measures in one chart.
 - `timeline`: `title`, `steps` (2 to 5 rows written "date | what happens") and `source`.
-- `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence", plus event and year), optional `kicker`, `body` (up to 20 words), `source` and `focus` (such as "50% 20%", the part to keep in view). Name the person in the title or body.
+- `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence", plus event and year), optional `kicker`, `body` (up to 20 words), `source`, and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). Show only people the post is about. Name the person in the title or body.
 - `cards`: `title`, `cards` (3 to 6 rows written "label | text") and optional `source`. FlickBriefs: tickets, "day | film". Current Byte: patch notes, "one-word tag | change". Progress Notes: a planning card filled in as an example, "prompt | answer".
 - `outro`: `title` and `body`. Give a reason to save it or send it to someone. No begging for likes.
 - Slide 2 must also work as an opening, because Instagram may show it to people who skipped the cover.

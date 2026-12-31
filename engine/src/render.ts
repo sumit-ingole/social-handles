@@ -78,7 +78,10 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
     }
     img.src = postUrl + file;
     if (typeof slide.focus === "string") img.style.objectPosition = slide.focus;
+    // "top right bottom left": how much of each side to cut off, such as "10% 50% 60% 0%".
+    if (typeof slide.crop === "string") img.style.setProperty("object-view-box", `inset(${slide.crop})`);
     unused.delete("focus");
+    unused.delete("crop");
   }
   // Rows are "label | value". Bars are drawn to scale from zero; the values are what readers see.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-bars], [data-steps]")) {

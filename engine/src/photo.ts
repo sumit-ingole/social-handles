@@ -10,7 +10,7 @@ const API = "https://commons.wikimedia.org/w/api.php";
 const headers = { "User-Agent": "photo-licence-check/1.0 (low volume, sequential)" };
 const text = (html = "") => html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
-// Photos come in a standard 1280-pixel size, as Wikimedia asks of automated tools.
+// Photos come in a standard 1920-pixel size, as Wikimedia asks of automated tools.
 // It limits requests from shared addresses, so wait as long as it asks.
 async function get(url: string) {
   for (let tries = 0; tries < 8; tries++) {
@@ -24,7 +24,7 @@ async function get(url: string) {
 
 async function files(query: Record<string, string>) {
   const params = new URLSearchParams({
-    action: "query", format: "json", prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1280", ...query,
+    action: "query", format: "json", prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920", ...query,
   });
   const { query: found } = await (await get(`${API}?${params}`)).json();
   return Object.values<any>(found?.pages ?? {}).filter((page) => page.imageinfo).map((page) => {

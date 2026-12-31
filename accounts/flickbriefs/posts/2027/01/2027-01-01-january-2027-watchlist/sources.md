@@ -11,7 +11,7 @@
   - Licensed older films and series on the same page are left out on purpose.
   - Unopened support only: web search results from Variety agreed on 15 January (The Take) and 29 January (Just Picture It), and a search summary of other outlets agreed on the dates for 3 Body Problem, Ginny & Georgia and Squid Game: The VIP Challenge.
   - Source files: the two Netflix pages were read from text copies downloaded by the coordinating session on 31 December 2026.
-  - Images: use our own typographic design. No Netflix artwork or trailer frames have been cleared.
+  - Images: two CC BY 4.0 photos are used (see Images and video). No Netflix artwork or trailer frames are used.
 
 # Sources
 
@@ -30,5 +30,5 @@
 
 | File | Origin | Licence or permission |
 |---|---|---|
-| media/denzel-washington.jpg | Photo by Adam Chitayat, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Denzel_Washington_and_Pauletta_Washington_at_the_2024_Toronto_International_Film_Festival_01.jpg). Pictured: Denzel Washington and Pauletta Washington at the 2024 Toronto International Film Festival (for The Piano Lesson), 10 September 2024. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| media/denzel-washington.jpg | Photo by Adam Chitayat, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Denzel_Washington_and_Pauletta_Washington_at_the_2024_Toronto_International_Film_Festival_01.jpg). Pictured: Denzel Washington and Pauletta Washington at the 2024 Toronto International Film Festival (for The Piano Lesson), 10 September 2024. Cropped on the slide to show Denzel Washington only. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | media/daisy-edgar-jones.jpg | Photo by SWinxy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_571.jpg). Pictured: Daisy Edgar-Jones at the 2026 Met Gala, 4 May 2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |

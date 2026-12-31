@@ -5,16 +5,16 @@
   "format": "carousel",
   "look": "blue",
   "recipe": "patch-notes",
-  "status": "draft",
+  "status": "review",
   "breaking": false,
   "scheduledFor": "2027-01-01T08:30:00-05:00",
   "publishedUrl": "",
   "needsAiLabel": false,
   "checks": {
-    "factsSourced": false,
-    "imageRightsOk": false,
-    "personRiskReviewed": false,
-    "regionsReviewed": false,
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
     "approvedBySumit": false
   },
   "results": {

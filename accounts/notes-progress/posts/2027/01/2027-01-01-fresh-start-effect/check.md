@@ -2,7 +2,7 @@
 
 Result: PASS
 
-This is the fourth and final check. It rechecked slide 3 and `sources.md` claim 4. The other rows carry over from earlier checks.
+This is the fifth check. It rechecked slides 6 and 7, text and images. The other rows carry over from earlier checks; that text has not changed.
 
 "Opened" means I read a copy downloaded by script from the official site: the full 2014, 2015, 2020 and 2026 papers.
 
@@ -16,7 +16,8 @@ This is the fourth and final check. It rechecked slide 3 and `sources.md` claim 
 | Online experiment with 165 people who had signed up for a reminder | Slide 3 | Confirmed | Dai 2015, Study 1A (opened) |
 | The gym data is observational and can't prove cause; neither a visit nor a reminder shows a goal was reached | Slide 4 | Confirmed | Dai 2015 calls the 2014 evidence correlational (opened) |
 | 2020 study: 58.9% against 47.1% (730 people); a 2026 trial found no clear difference | Slide 5 and caption | Confirmed | Oscarsson 2020 and 2026 (opened) |
-| Pick a date, write a small first step, pick another date if you miss a day | Slide 6 | OK | General advice, no promise of success |
+| Planning card: next Monday; ten minutes, once; pick another date after a missed day | Slide 6 | OK, no factual claim | Labelled "An example". It gives general advice, cites no study and promises no result. |
+| Save the card, fill in three lines, send it to a friend | Slide 7 | OK, no factual claim | The card has three lines. The start dates named match slide 2 and the caption. |
 | stickK: 43,012 users; week 62.9%, year 145.3%; goals set, not reached | Caption | Confirmed | Dai 2014, sections 5.1 and 5.4 (opened) |
 | Birthdays: gym visits up 7.5% relative to baseline, except the 21st, members with known birth dates only; a smaller link | Caption | Confirmed | Dai 2014, section 4.4 (opened) |
 | Trial of adults in Sweden, December 2026: people kept to resolutions less over 12 months | Caption | Confirmed | Oscarsson 2026 (opened) |
@@ -25,13 +26,15 @@ This is the fourth and final check. It rechecked slide 3 and `sources.md` claim 
 
 Other checks:
 
-- Rendered slides: the new slide 3 matches `slides.json`, with nothing cut off or overlapping and bars in proportion. I viewed the other six in the third check, not after this re-render.
+- Rendered slides: slides 6 and 7 match `slides.json`, with nothing cut off or overlapping. I viewed slides 1 to 5 in earlier checks, not after this change.
 - Fresh starts and success: nothing implies that a start date brings success.
 - People: no celebrity or gossip content.
 - Countries: no product, release, price or legal issue.
-- Images: no photos, only our own type, charts and line art.
+- Images: no photos, only our own type, charts, card and line art.
 - Language: no spelling or grammar errors. Five hashtags, within the limit.
 
 ## Problems
 
 None.
+
+Optional, not blocking: on slide 6, "Ten minutes, once" doesn't name an action. A concrete example, such as "Walk for ten minutes", would show readers better what to write (writer).
