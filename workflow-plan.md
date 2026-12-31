@@ -31,8 +31,8 @@ Measured on the Snap post, 31 December 2026, from the usage percentages Claude C
 
 | | Share of a 5-hour Pro window | Share of the Pro week |
 |---|---|---|
-| One post | about 4% | about 0.5% |
-| Evening run, 3 posts | about 12% | about 1.5% |
+| One post | about 5% | about 0.5% |
+| Evening run, 3 posts | about 15% | about 1.5% |
 | Breaking-news check with no alerts | under 1% | under 0.1% |
 | Full week: 9 posts, up to 4 breaking posts, 14 checks | spread over the week | about 8%, allow 15% |
 
