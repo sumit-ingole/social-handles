@@ -1,0 +1,146 @@
+// Renders a post's slides.json to 1080x1350 JPEGs, using its account's template.
+// Usage: npm run render -- accounts/<account>/posts/YYYY/MM/<post>
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright-core";
+
+type Slide = { type: string } & Record<string, string | string[]>;
+
+const WIDTH = 1080;
+const HEIGHT = 1350;
+const MAX_SLIDES = 20; // Instagram's carousel limit
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+
+function readJson(path: string) {
+  if (!existsSync(path)) throw new Error(`Missing file: ${path}`);
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+async function launch() {
+  try {
+    return await chromium.launch();
+  } catch (error) {
+    if (!String(error).includes("Executable doesn't exist")) throw error;
+    // No Playwright browser (the Mac): use the installed Google Chrome.
+    return await chromium.launch({ channel: "chrome" });
+  }
+}
+
+// Runs in the page: builds one slide from its <template>, then reports any problems.
+async function buildSlide({ slide, index, total, brand }: {
+  slide: Slide; index: number; total: number;
+  brand: { handle: string; colors: Record<string, string> };
+}): Promise<string[]> {
+  const template = document.querySelector<HTMLTemplateElement>(`template#${CSS.escape(slide.type)}`);
+  if (!template) return [`unknown slide type "${slide.type}"`];
+
+  for (const [name, value] of Object.entries(brand.colors)) {
+    document.documentElement.style.setProperty(`--${name}`, value);
+  }
+  const stage = document.querySelector<HTMLElement>("#stage")!;
+  stage.className = slide.type;
+  stage.replaceChildren(template.content.cloneNode(true));
+
+  // *word* marks a highlighted phrase. Text is never parsed as HTML.
+  const setText = (el: Element, text: string) => {
+    el.replaceChildren(...text.split(/\*([^*]+)\*/).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const mark = document.createElement("mark");
+      mark.textContent = part;
+      return mark;
+    }));
+  };
+
+  const problems: string[] = [];
+  const unused = new Set(Object.keys(slide).filter((key) => key !== "type"));
+  for (const el of stage.querySelectorAll<HTMLElement>("[data-slot]")) {
+    const name = el.dataset.slot!;
+    const value = slide[name];
+    unused.delete(name);
+    if (!value?.length) {
+      if (!("optional" in el.dataset)) problems.push(`"${name}" is empty`);
+      el.remove();
+    } else if (Array.isArray(value)) {
+      el.replaceChildren(...value.map((item) => {
+        const li = document.createElement("li");
+        setText(li, item);
+        return li;
+      }));
+    } else {
+      setText(el, value);
+    }
+  }
+  for (const name of unused) problems.push(`"${name}" is not used by the ${slide.type} slide`);
+
+  for (const el of stage.querySelectorAll("[data-handle]")) el.textContent = brand.handle;
+  for (const el of stage.querySelectorAll("[data-progress]")) {
+    el.replaceChildren(...Array.from({ length: total }, (_, i) => {
+      const cell = document.createElement("i");
+      if (i <= index) cell.className = "on";
+      return cell;
+    }));
+  }
+
+  await document.fonts.ready;
+  for (const font of document.fonts) {
+    if (font.status === "error") problems.push(`font failed to load: ${font.family}`);
+  }
+  await Promise.all([...stage.querySelectorAll("img")].map((img) =>
+    img.decode().catch(() => problems.push(`image failed to load: ${img.getAttribute("src")}`))));
+
+  // Text must stay inside [data-fit]; long copy gets shortened, not squeezed.
+  for (const box of stage.querySelectorAll<HTMLElement>("[data-fit]")) {
+    const overY = box.scrollHeight - box.clientHeight;
+    const overX = box.scrollWidth - box.clientWidth;
+    if (overY > 1) problems.push(`text is ${overY}px too tall, shorten it`);
+    if (overX > 1) problems.push(`text is ${overX}px too wide, shorten the longest word`);
+  }
+  return problems;
+}
+
+async function main() {
+  const arg = process.argv[2];
+  if (!arg) throw new Error("Usage: npm run render -- <post folder>");
+  const postDir = resolve(arg);
+  const { account } = readJson(join(postDir, "post.json"));
+  if (!account) throw new Error('post.json needs an "account"');
+  const slides: Slide[] = readJson(join(postDir, "slides.json"));
+  if (!Array.isArray(slides) || !slides.length || slides.length > MAX_SLIDES) {
+    throw new Error(`slides.json needs 1 to ${MAX_SLIDES} slides`);
+  }
+  const accountDir = join(root, "accounts", account);
+  const brand = readJson(join(accountDir, "brand/brand.json"));
+  const template = join(accountDir, "templates/carousel.html");
+  if (!existsSync(template)) throw new Error(`No template yet: ${relative(root, template)}`);
+
+  const browser = await launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+    await page.goto(pathToFileURL(template).href);
+    const images: Buffer[] = [];
+    const problems: string[] = [];
+    for (const [index, slide] of slides.entries()) {
+      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, brand });
+      problems.push(...found.map((problem) => `Slide ${index + 1}: ${problem}`));
+      images.push(await page.screenshot({ type: "jpeg", quality: 92 }));
+    }
+    if (problems.length) throw new Error(`Nothing saved.\n${problems.join("\n")}`);
+
+    // Write only once every slide is good, and clear slides from a longer earlier render.
+    const outDir = join(postDir, "slides");
+    mkdirSync(outDir, { recursive: true });
+    for (const file of readdirSync(outDir)) {
+      if (/^\d{2}\.jpg$/.test(file)) rmSync(join(outDir, file));
+    }
+    images.forEach((image, i) => writeFileSync(join(outDir, `${String(i + 1).padStart(2, "0")}.jpg`), image));
+    console.log(`Rendered ${images.length} slides to ${relative(process.cwd(), outDir)}`);
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

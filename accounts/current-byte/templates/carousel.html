@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Current Byte carousel</title>
+<link rel="stylesheet" href="carousel.css">
+<main id="stage"></main>
+
+<template id="cover">
+  <header><span data-handle></span><span class="cells" data-progress></span></header>
+  <section data-fit>
+    <p class="kicker" data-slot="kicker"></p>
+    <h1 data-slot="title"></h1>
+  </section>
+  <img class="robot" src="../brand/logo.svg" alt="">
+</template>
+
+<template id="point">
+  <header><span data-handle></span><span class="cells" data-progress></span></header>
+  <section data-fit>
+    <p class="kicker" data-slot="kicker" data-optional></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body"></p>
+  </section>
+  <footer data-slot="source" data-optional></footer>
+</template>
+
+<template id="stat">
+  <header><span data-handle></span><span class="cells" data-progress></span></header>
+  <section data-fit>
+    <p class="value" data-slot="value"></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body" data-optional></p>
+  </section>
+  <footer data-slot="source" data-optional></footer>
+</template>
+
+<template id="list">
+  <header><span data-handle></span><span class="cells" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <ul data-slot="items"></ul>
+  </section>
+  <footer data-slot="source" data-optional></footer>
+</template>
+
+<template id="outro">
+  <header><span data-handle></span><span class="cells" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body"></p>
+  </section>
+  <img class="robot" src="../brand/logo.svg" alt="">
+</template>
+</html>

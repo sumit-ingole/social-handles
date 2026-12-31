@@ -1,0 +1,17 @@
+{
+  "name": "social-handles",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "render": "node engine/src/render.ts",
+    "render:sample": "node engine/src/render.ts engine/examples/current-byte"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource-variable/space-grotesk": "6.0.2",
+    "playwright-core": "1.63.0"
+  }
+}
