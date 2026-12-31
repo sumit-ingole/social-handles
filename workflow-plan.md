@@ -17,7 +17,7 @@ Posts are made the evening before: Sunday, Tuesday and Thursday at 6:10 pm India
 Make them in the table's order, so if the Pro limit is reached, the earliest post is already done.
 Automatic: the scheduled task "Make social-handles posts" does this. It starts on Sunday 3 January 2027.
 Breaking news: up to 2 extra posts a week each for Current Byte and FlickBriefs.
-A free GitHub workflow looks for stories every hour. The scheduled task "Check social-handles breaking news" drafts the good ones at 8:43 am and 1:43 pm India time.
+The scheduled task "Check social-handles breaking news" searches the trusted feeds without AI at 8:43 am and 1:43 pm India time, then drafts the good stories. A free GitHub workflow also searches, but its hourly timer isn't reliable.
 Sumit publishes from their phone until automatic publishing is built.
 
 ## Status
