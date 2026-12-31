@@ -1,0 +1,34 @@
+# Publishes one approved post to Instagram, or does a practice run. No AI. Started by hand or by a scheduled Claude task.
+name: Publish to Instagram
+run-name: ${{ inputs.publish && 'Publish' || 'Practice run' }} ${{ inputs.post }}
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: Post folder, such as accounts/notes-progress/posts/2027/01/2027-01-01-fresh-start-effect
+        required: true
+        type: string
+      publish:
+        description: Really publish it. Leave this off for a practice run.
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency: publish-instagram
+jobs:
+  publish:
+    # Test phase: one account. Add the others here and below after it works.
+    if: startsWith(inputs.post, 'accounts/notes-progress/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      POST: ${{ inputs.post }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check -- "$POST"
+      - run: npm run publish -- "$POST" ${{ inputs.publish && '--publish' || '' }}
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_NOTES_PROGRESS }}

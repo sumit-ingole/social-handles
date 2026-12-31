@@ -24,7 +24,9 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `.github/workflows/breaking-news.yml` - also runs it hourly when GitHub's timer works, and opens an issue for each story
 - `.claude/skills/run-posts` - the orchestrator: runs a post from topic to review
 - `.claude/agents` - researcher, writer, designer, verifier and art director
-- `engine` - publish and analytics (to be built)
+- `engine/src/publish.ts` - publishes one approved post through Instagram's official API, tested with `npm test`
+- `.github/workflows/publish.yml` - runs it, as a practice run unless told to publish
+- `engine` - analytics (to be built)
 - `ready-to-post` - approved posts
 - `editorial-rules.md` - read before drafting any post
 - `trusted-sources.md` - outlets the researcher starts with
