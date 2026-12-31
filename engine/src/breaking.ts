@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 type Item = { outlet: string; owner: string; title: string; link: string; time: number; words: Set<string> };
 
-const HOURS = 12;
+const HOURS = 20; // the two daily checks are up to 19 hours apart
 const MIN_OWNERS = 2; // Variety, Deadline and The Hollywood Reporter are one company
 const SHARED_WORDS = 3;
 const MIN_FEEDS = 3;
