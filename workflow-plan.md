@@ -23,7 +23,8 @@ Sumit publishes from their phone until automatic publishing is built.
 ## Status
 
 - Current Byte, Friday 1 January 2027: approved, in `ready-to-post`.
-- First posts for Progress Notes and FlickBriefs: planned for Monday 4 January, made on Sunday 3 January.
+- Progress Notes and FlickBriefs, Friday 1 January 2027: made on 31 December, waiting for Sumit's review.
+- Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
 
 ## Token use
 

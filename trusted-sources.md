@@ -20,6 +20,9 @@ If a site refuses automated readers, use another source. Don't try to get around
 Tested on 31 December 2026 in the `social-handles` cloud environment:
 
 - Open: The Hindu, The Indian Express, Hindustan Times, Mint, Bollywood Hungama, Variety, Deadline, The Hollywood Reporter, TechCrunch and PubMed.
+- Also open since the evening of 31 December: Netflix (www.netflix.com/tudum has dated monthly release lists), PMC full papers and PubMed's data service.
+- PubMed's web pages can show a browser check. Use the data service instead: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=<PMID>&rettype=abstract&retmode=text`, or `db=pmc` for full papers. Cite the public page.
+- Often refuse the research tool even though they are allowed: Variety, Deadline, The Hollywood Reporter, The Indian Express and Hindustan Times.
 - Not allowed yet: Reuters, AP, BBC, The Guardian, The Verge and Ars Technica.
 
 The Hindu and some Mint articles are marked for subscribers. Use only what the page shows without signing in, and if the text is cut off, use another outlet.
