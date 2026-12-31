@@ -43,8 +43,9 @@ async function buildSlide({ slide, index, total, brand }: {
   stage.replaceChildren(template.content.cloneNode(true));
 
   // *word* marks a highlighted phrase. Text is never parsed as HTML.
+  // A number stays on the same line as the word after it.
   const setText = (el: Element, text: string) => {
-    el.replaceChildren(...text.split(/\*([^*]+)\*/).map((part, i) => {
+    el.replaceChildren(...text.replace(/(\d) (?=\p{L})/gu, "$1\u00a0").split(/\*([^*]+)\*/).map((part, i) => {
       if (i % 2 === 0) return document.createTextNode(part);
       const mark = document.createElement("mark");
       mark.textContent = part;

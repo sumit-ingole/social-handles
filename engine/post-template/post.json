@@ -4,6 +4,7 @@
   "pillar": "",
   "format": "carousel",
   "status": "idea",
+  "breaking": false,
   "scheduledFor": "",
   "publishedUrl": "",
   "needsAiLabel": false,
@@ -11,6 +12,7 @@
     "factsSourced": false,
     "imageRightsOk": false,
     "personRiskReviewed": false,
+    "regionsReviewed": false,
     "approvedBySumit": false
   },
   "results": {

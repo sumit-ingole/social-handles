@@ -73,4 +73,5 @@ li:last-child { padding-bottom: 0; }
 .robot { position: absolute; width: 760px; right: -40px; bottom: -130px; }
 
 #stage.stat { background: var(--accent); }
-.stat .value { font-size: 340px; line-height: 0.85; margin-left: -12px; }
+.stat .value { font-size: 285px; line-height: 0.85; margin-left: -12px; }
+.stat mark { color: inherit; }

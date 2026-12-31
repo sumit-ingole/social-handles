@@ -16,9 +16,13 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `accounts/<name>/posts/YYYY/MM/YYYY-MM-DD-slug` - one folder per post
 - `accounts/<name>/templates` - slide designs (Current Byte only so far)
 - `engine/src/render.ts` - turns a post's `slides.json` into 1080x1350 JPEGs
-- `engine` - research, draft, publish, analytics (to be built)
+- `engine/src/check.ts` - checks a finished post for mechanical mistakes
+- `.claude/skills/run-posts` - the orchestrator: runs a post from topic to review
+- `.claude/agents` - researcher, writer, designer and verifier
+- `engine` - breaking news, publish, analytics (to be built)
 - `ready-to-post` - approved posts
 - `editorial-rules.md` - read before drafting any post
+- `trusted-sources.md` - outlets the researcher starts with
 - `CLAUDE.md` - project rules for Claude Code
 
 ## Render a post

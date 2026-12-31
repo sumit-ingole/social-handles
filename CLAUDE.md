@@ -4,11 +4,19 @@ Content workflow for three Instagram brands: Current Byte, FlickBriefs and Progr
 
 ## Each session
 
-1. Start with `git pull --ff-only`.
-2. Do the work in small steps.
-3. End by committing and pushing to `main`, so GitHub always has the latest version.
+1. Start a new feature branch from the latest `main`. If the session already has its own branch, use that.
+2. Keep all changes on the branch, in a few meaningful commits. Push it so work isn't lost.
+3. At the end, test the work, summarise it and ask Sumit to merge.
+4. Merge to `main` only after Sumit says yes in that session. Never push to `main` any other way.
+5. After checking the merge, delete the feature branch locally and on GitHub.
 
+For scheduled posts, ask once for both "approve these posts" and "merge to `main`". Leave rejected posts out of the merge.
 Run `git status` and read the diff before each commit. Never force push.
+
+## Making posts
+
+Use the `run-posts` skill. It is the orchestrator and hands work to the agents in `.claude/agents`.
+Each file in a post has one owner, enforced by `.claude/hooks/file-owner.mjs`.
 
 ## This repo is public
 
@@ -22,6 +30,7 @@ Run `git status` and read the diff before each commit. Never force push.
 - Follow the account's `brand/brand.json` for colours, fonts and voice, and `content-plan.json` for topics.
 - Start each post from `engine/post-template` in a new `posts/YYYY/MM/YYYY-MM-DD-slug` folder.
 - Every factual claim needs a link in the post's `sources.md`.
+- The audience is global. Follow the global rules in `editorial-rules.md`, and ask Sumit about any restriction you are unsure of.
 - Use up to 5 hashtags.
 - Watchlists are for topic ideas only. Never copy or repost media.
 - Never publish to Instagram without Sumit's explicit approval of that post.

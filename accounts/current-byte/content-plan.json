@@ -1,5 +1,9 @@
 {
   "postsPerWeek": 3,
+  "breakingPerWeekMax": 2,
+  "reelsPerWeek": 1,
+  "postTime": "08:30",
+  "timeZone": "America/New_York",
   "mixPercent": {
     "AI news": 40,
     "AI tools and tutorials": 25,

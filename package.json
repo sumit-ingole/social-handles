@@ -6,6 +6,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "check": "node engine/src/check.ts",
     "render": "node engine/src/render.ts",
     "render:sample": "node engine/src/render.ts engine/examples/current-byte"
   },

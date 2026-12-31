@@ -1,5 +1,9 @@
 {
   "postsPerWeek": 3,
+  "breakingPerWeekMax": 0,
+  "reelsPerWeek": 1,
+  "postTime": "10:00",
+  "timeZone": "America/New_York",
   "mixPercent": {
     "Psychology and mindset": 25,
     "Productivity and habits": 25,
