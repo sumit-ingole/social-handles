@@ -43,7 +43,9 @@ npm run render -- accounts/current-byte/posts/YYYY/MM/YYYY-MM-DD-slug
 ```
 
 The JPEGs go in the post's `slides` folder. Nothing is saved if text doesn't fit or a required field is empty.
-Slide types are `cover`, `point`, `stat`, `list` and `outro`. Put `*asterisks*` around words to highlight them.
+Slide types are `cover`, `point`, `stat`, `list`, `chart`, `timeline`, `photo`, `cards` and `outro`. Put `*asterisks*` around words to highlight them. Add `--motion <slide number>` to save one slide as a silent 6-second clip.
+
+Find and save photos we are allowed to use, with proof of the licence, using `npm run photo`.
 Set `look` in `post.json` to one of the looks in the account's `brand.json`.
 See `engine/examples` for a sample of each account, and render them with `npm run render:samples`.
 

@@ -11,16 +11,31 @@ This is a practical checklist, not legal advice.
 
 ## Images and video
 
-Use, in this order:
+Use the picture that serves the post. Not every post needs one.
 
-1. Our own typographic or illustrated design.
-2. Official press kits, where their terms allow this use.
-3. Licensed stock, or Creative Commons images that allow commercial use, with credit.
-4. Instagram's own repost, embed and collab features.
-5. Written permission from the photographer or page.
+| What | Rule |
+|---|---|
+| Our own type, charts, illustration and motion | Always fine |
+| Photos under CC BY, CC0 or public domain | Fine, saved with `npm run photo` so the proof is kept. Credit on the slide and in the caption |
+| CC BY-SA photos | Ask Sumit first. The share-alike rule may apply to the whole slide |
+| NC and ND photos | Never. We are a business, and we crop |
+| Official press photos | Only if their terms clearly allow a page like ours. Save the terms' link and ask Sumit |
+| Posters, film stills, trailers, clips | Never downloaded and re-uploaded, however short. There is no safe number of seconds |
+| Official trailers | Share with Instagram's own repost feature, or name where to watch it |
+| Another page's posts, paparazzi or agency photos | Never. "Credit to owner" is not permission |
 
-Do not download and re-upload paparazzi photos, film clips or other pages' reels. "Credit to owner" is not permission.
-Do not make realistic AI images of real people. Label any realistic AI media.
+- A licence covers the photographer's rights only, not those of the person pictured. Use a photo only for news about that person, and never so it looks like they endorse us.
+- Say when and where a photo was taken if it could pass for the film or event in the post.
+- Never alter a real person's face, body or clothes. Cropping is fine. No children.
+- Don't make realistic AI images of real people. Label any realistic AI media.
+- Instagram stops recommending accounts that mostly post other people's content, so photos must sit inside our own design.
+
+## Keeping evidence
+
+This repo is public, so storing something here is publishing it.
+
+- Keep each photo and its `.licence.json` in the post's `media` folder. Licences on websites can change, and this shows what it said on the day.
+- For articles, papers and press pages, keep the link, date and exact claim in `sources.md`. Never commit full copies, screenshots of other people's posts, or rejected photos.
 
 ## Global audience
 

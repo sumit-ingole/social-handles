@@ -22,8 +22,12 @@ Sumit publishes from their phone until automatic publishing is built.
 
 ## Status
 
-- Current Byte, Friday 1 January 2027: approved, in `ready-to-post`.
-- First posts for Progress Notes and FlickBriefs: planned for Monday 4 January, made on Sunday 3 January.
+- Friday 1 January 2027, all three accounts: approved, in `ready-to-post`.
+- Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
+
+## Runs without the Mac
+
+Making, checking and storing posts all happens in cloud sessions, with everything saved on GitHub. Sumit only needs a phone: review the images in the Claude app, approve, publish, and send screenshots of Instagram Insights after 7 days. There is no Instagram browsing: the style is our own, and our own results shape it (see "Post recipes" in `design-system.md`).
 
 ## Token use
 

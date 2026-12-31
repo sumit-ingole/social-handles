@@ -4,6 +4,7 @@
   "pillar": "Tech industry",
   "format": "carousel",
   "look": "blue",
+  "recipe": "patch-notes",
   "status": "approved",
   "breaking": false,
   "scheduledFor": "2027-01-01T08:30:00-05:00",

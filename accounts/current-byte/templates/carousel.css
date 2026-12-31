@@ -28,6 +28,36 @@ mark { color: var(--background); }
 :is(.look-blue, .look-night) .kicker:has(+ h1) { color: var(--accent); }
 .look-night:is(.cover, .outro) mark { color: var(--highlight); }
 
+/* Photo, chart and timeline. --key is the look's strong colour on --ground. */
+#stage:is(.photo, .chart, .timeline) { --ground: var(--surface); --key: var(--background); --bar: var(--key); background: var(--ground); }
+.look-night:is(.photo, .chart, .timeline)#stage { --ground: var(--primary); --key: var(--highlight); color: var(--surface); }
+.look-alert:is(.photo, .chart, .timeline)#stage { --ground: var(--accent); }
+:is(.photo, .chart, .timeline) mark { color: var(--key); }
+
+/* The picture breaks up into byte cells. Handle and progress sit on solid blue. */
+.photo#stage { padding-bottom: 56px; }
+.photo section { height: 390px; }
+.photo header { margin: -14px -18px; color: var(--surface); }
+.photo header > span { padding: 14px 18px; background: var(--background); }
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 80px;
+  background:
+    repeating-linear-gradient(90deg, var(--ground) 0 40px, transparent 40px 80px) 0 100% / 100% 40px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 120px, var(--ground) 120px 160px, transparent 160px 240px) 0 0 / 100% 40px no-repeat;
+}
+
+/* Bars are rows of byte cells. A marked row keeps the strong colour and the rest go plain. */
+.bars, .steps { font-size: 42px; line-height: 1.3; }
+.bars b, .steps b { font-family: "Space Grotesk"; letter-spacing: -0.03em; }
+.bars b mark { color: inherit; }
+.bars i { border-radius: 0; mask: repeating-linear-gradient(90deg, #000 0 36px, transparent 36px 42px); }
+.bars:has(mark) { --bar: currentColor; }
+.bars li:has(mark) { --bar: var(--key); }
+.steps li::before { border-radius: 0; }
+
 /* Alert: type only, with the byte cells blown up along the bottom. */
 .look-alert:is(.cover, .outro)#stage { background: var(--accent); }
 .look-alert.stat#stage { background: var(--background); color: var(--surface); }
@@ -41,3 +71,13 @@ mark { color: var(--background); }
   height: 200px;
   background: repeating-linear-gradient(90deg, var(--primary) 0 120px, transparent 120px 160px) 0 0 / 100% 120px no-repeat;
 }
+
+/* Cards are patch notes: the news as a software update, one tagged line per change. */
+ol.cards { gap: 0; padding: 12px 36px; background: var(--primary); color: var(--surface); }
+ol.cards li { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: center; padding: 28px 0; }
+ol.cards li + li { border-top: 3px dashed #fff4df55; }
+ol.cards b { justify-self: start; padding: 10px 16px; background: var(--accent); color: var(--primary); font: 700 34px/1 "Space Grotesk"; text-transform: uppercase; }
+ol.cards li:nth-child(even) b { background: var(--highlight); }
+ol.cards span { font-size: 42px; line-height: 1.25; }
+.look-night.cards#stage { background: var(--background); color: var(--surface); }
+.look-night.cards#stage mark { color: var(--accent); }
