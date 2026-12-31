@@ -6,5 +6,12 @@
     "chatgptricks",
     "rpn"
   ],
-  "feeds": []
+  "minOutlets": 2,
+  "feeds": [
+    { "outlet": "TechCrunch", "owner": "TechCrunch", "url": "https://techcrunch.com/feed/" },
+    { "outlet": "The Hindu", "owner": "The Hindu", "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss" },
+    { "outlet": "The Indian Express", "owner": "The Indian Express", "url": "https://indianexpress.com/section/technology/feed/" },
+    { "outlet": "Mint", "owner": "HT Media", "url": "https://www.livemint.com/rss/technology" },
+    { "outlet": "Hindustan Times", "owner": "HT Media", "url": "https://www.hindustantimes.com/feeds/rss/technology/rssfeed.xml" }
+  ]
 }

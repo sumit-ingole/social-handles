@@ -7,5 +7,13 @@
     "pinkvilla",
     "realbollywoodhungama"
   ],
-  "feeds": []
+  "minOutlets": 3,
+  "feeds": [
+    { "outlet": "Variety", "owner": "Penske", "url": "https://variety.com/feed/" },
+    { "outlet": "Deadline", "owner": "Penske", "url": "https://deadline.com/feed/" },
+    { "outlet": "The Hollywood Reporter", "owner": "Penske", "url": "https://www.hollywoodreporter.com/feed/" },
+    { "outlet": "The Hindu", "owner": "The Hindu", "url": "https://www.thehindu.com/entertainment/feeder/default.rss" },
+    { "outlet": "The Indian Express", "owner": "The Indian Express", "url": "https://indianexpress.com/section/entertainment/feed/" },
+    { "outlet": "Hindustan Times", "owner": "HT Media", "url": "https://www.hindustantimes.com/feeds/rss/entertainment/rssfeed.xml" }
+  ]
 }
