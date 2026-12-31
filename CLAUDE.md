@@ -30,3 +30,9 @@ Run `git status` and read the diff before each commit. Never force push.
 
 - The engine will use TypeScript, with HTML and CSS templates exported as 1080px wide JPEGs.
 - The Mac is an M1 with 8 GB of memory, so keep tools light.
+
+## Cost
+
+- Use only the Claude Pro subscription for AI work. Do not use pay-as-you-go APIs, and do not add an `ANTHROPIC_API_KEY`.
+- Do not add a paid service or API without asking Sumit first.
+- Pro usage is limited, so do research, drafting and rendering in batches. Use plain scripts, not AI, for rendering, file moves and scheduling.
