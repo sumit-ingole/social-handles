@@ -17,5 +17,10 @@ If a site refuses automated readers, use another source. Don't try to get around
 
 ## Cloud access
 
-The `social-handles` cloud environment can't open these yet: Reuters, AP, BBC, The Guardian, The Verge, Ars Technica, The Hindu, The Indian Express, Hindustan Times and Mint.
-Search still finds their stories, but cite only pages that were opened.
+Tested on 31 December 2026 in the `social-handles` cloud environment:
+
+- Open: The Hindu, The Indian Express, Hindustan Times, Mint, Bollywood Hungama, Variety, Deadline, The Hollywood Reporter, TechCrunch and PubMed.
+- Not allowed yet: Reuters, AP, BBC, The Guardian, The Verge and Ars Technica.
+
+The Hindu and some Mint articles are marked for subscribers. Use only what the page shows without signing in, and if the text is cut off, use another outlet.
+Search still finds stories from sites that aren't allowed, but cite only pages that were opened.
