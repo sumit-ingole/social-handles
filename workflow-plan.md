@@ -44,5 +44,9 @@ Measured on the Snap post, 31 December 2026, from the usage percentages Claude C
 
 1. Measure the first full run on 3 January and correct the table above.
 2. Reels: one a week per account.
-3. Publishing through Instagram's official API, after about two weeks of manual posting. Check whether Meta needs an app review.
+3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
+   - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.
+   - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before adding accounts.
+   - Images only for now: clips need re-exporting without an edit list before Instagram accepts them.
+   - The workflow never writes to the repo. The next Claude session records the link in `publishedUrl`.
 4. After 4 weeks: compare posting times and results.
