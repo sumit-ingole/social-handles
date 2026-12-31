@@ -1,0 +1,15 @@
+{
+  "postsPerWeek": 3,
+  "mixPercent": {
+    "Celebrity news and buzz": 30,
+    "Bollywood and Hollywood updates": 25,
+    "Movie and OTT releases": 20,
+    "Viral entertainment stories": 15,
+    "Reviews and box office": 10
+  },
+  "weekly": {
+    "Mon": "Celebrity buzz",
+    "Wed": "Movie or OTT update",
+    "Fri": "Trending entertainment"
+  }
+}

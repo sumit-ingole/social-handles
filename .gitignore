@@ -1,0 +1,17 @@
+# Secrets: this repo is public
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.claude/settings.local.json
+
+# Dependencies and builds
+node_modules/
+dist/
+.cache/
+*.log
+
+# macOS
+.DS_Store

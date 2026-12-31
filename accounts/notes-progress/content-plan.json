@@ -1,0 +1,15 @@
+{
+  "postsPerWeek": 3,
+  "mixPercent": {
+    "Psychology and mindset": 25,
+    "Productivity and habits": 25,
+    "Career and professional growth": 20,
+    "Financial discipline": 15,
+    "Books and life lessons": 15
+  },
+  "weekly": {
+    "Mon": "Psychology lesson",
+    "Wed": "Productivity framework",
+    "Fri": "Career or life lesson"
+  }
+}

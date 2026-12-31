@@ -1,0 +1,14 @@
+{
+  "postsPerWeek": 3,
+  "mixPercent": {
+    "AI news": 40,
+    "AI tools and tutorials": 25,
+    "Tech industry": 20,
+    "Software engineering and future trends": 15
+  },
+  "weekly": {
+    "Mon": "AI news carousel",
+    "Wed": "AI tool or tutorial",
+    "Fri": "Tech industry news"
+  }
+}

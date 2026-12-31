@@ -1,0 +1,22 @@
+{
+  "account": "",
+  "slug": "",
+  "pillar": "",
+  "format": "carousel",
+  "status": "idea",
+  "scheduledFor": "",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": false,
+    "imageRightsOk": false,
+    "personRiskReviewed": false,
+    "approvedBySumit": false
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

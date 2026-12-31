@@ -1,0 +1,18 @@
+{
+  "handle": "@notes.progress",
+  "name": "Progress Notes | Personal Growth",
+  "category": "Digital creator",
+  "bio": "🌱 Get 1% better, one note at a time\n🧠 Self improvement, psychology & habits\n🎯 Productivity tips & career growth\n📚 Book lessons & money habits",
+  "colors": {
+    "background": "#F7F0E1",
+    "surface": "#C9BE9F",
+    "primary": "#5C6540",
+    "accent": "#E98A3C",
+    "text": "#2B2A26"
+  },
+  "fonts": {
+    "heading": "Fraunces",
+    "body": "Inter"
+  },
+  "voice": "Warm, practical, specific. One usable idea per post."
+}

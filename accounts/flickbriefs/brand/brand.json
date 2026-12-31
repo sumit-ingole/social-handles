@@ -1,0 +1,18 @@
+{
+  "handle": "@flickbriefs",
+  "name": "FlickBriefs | Movie & Celeb Buzz",
+  "category": "Digital creator",
+  "bio": "🎬 All the drama. None of the runtime.\n🍿 Bollywood news & Hollywood celebrity gossip\n📺 OTT releases, movie reviews & box office\n🔥 Buzz, briefed",
+  "colors": {
+    "background": "#E8372C",
+    "surface": "#FFF4DF",
+    "primary": "#2A0E12",
+    "accent": "#FFD02E",
+    "text": "#2A0E12"
+  },
+  "fonts": {
+    "heading": "Archivo",
+    "body": "Inter"
+  },
+  "voice": "Quick, playful, fair. Fun about the news, never cruel about people."
+}

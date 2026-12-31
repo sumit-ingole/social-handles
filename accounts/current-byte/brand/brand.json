@@ -1,0 +1,19 @@
+{
+  "handle": "@current.byte",
+  "name": "Current Byte | AI & Tech News",
+  "category": "Digital creator",
+  "bio": "🤖 AI news & tech news, minus the jargon\n⚡ ChatGPT, Gemini, Claude & new AI tools\n🚀 Gadgets, startups & big launches\n🧠 Get smarter in one swipe",
+  "colors": {
+    "background": "#2F3CF5",
+    "surface": "#FFF4DF",
+    "primary": "#14163A",
+    "accent": "#FFC93C",
+    "highlight": "#5CE1FF",
+    "text": "#14163A"
+  },
+  "fonts": {
+    "heading": "Space Grotesk",
+    "body": "Inter"
+  },
+  "voice": "Clear, informed, calm. Explain why it matters. No hype."
+}
