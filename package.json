@@ -6,6 +6,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "breaking": "node engine/src/breaking.ts",
     "check": "node engine/src/check.ts",
     "render": "node engine/src/render.ts",
     "render:samples": "node engine/src/render.ts engine/examples/current-byte && node engine/src/render.ts engine/examples/flickbriefs && node engine/src/render.ts engine/examples/notes-progress"
