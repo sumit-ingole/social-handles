@@ -1,0 +1,34 @@
+# Brief
+
+**STATUS: claims checked against opened pages on 31 Dec 2026. The SEC filing and the state attorney general releases were not opened; filing details come from news reports of it.**
+
+- Story: On 30 Dec 2026 Snap announced a settlement with US attorneys general over child and teen safety: about US$350 million now, up to about US$500 million, plus changes to Snapchat for teens. Court approval is still needed.
+- Why it matters globally: the agreed changes are for participating US jurisdictions. Suggested angle: "What is changing for US teens on Snapchat, and when".
+- Country limits or doubts: [Snap](https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat) (30 Dec 2026) says the protections "will roll out in phases for all under-18 Snapchatters in participating U.S. states and territories, and the District of Columbia". The pages opened announce no change for other countries.
+  - DOUBT: do not say Snap will or will not make these changes outside the US; the opened pages do not address it.
+  - DOUBT: "$500 million" is a ceiling. About US$350 million is the current figure, which per Variety includes amounts under a separate Nevada consent judgment.
+  - DOUBT: counts of attorneys general differ. Snap's list has 39, including DC and four territories; CBS News and Variety say 38 states plus DC. Use "39 attorneys general", not "39 states" or "38 states".
+  - DOUBT: Snap's own post describes an on-device warning on photos that may contain nudity; the filing wording, as reported, requires automatic blurring within 18 months. Do not say blurring is live now.
+  - DOUBT: ages differ by wording: reports of the filing say 13 to 17, Snap says under-18.
+  - DOUBT: no opened page gives a length for the daily limit or hours for the night restriction. Do not state any.
+  - DOUBT: court case and claims about a real company; editorial rules say to take extra care, and to pause and ask Sumit if any restriction is in doubt.
+
+# Sources
+
+| Claim | Source link | Date | Confirmed by |
+|---|---|---|---|
+| Snap announced on 30 Dec 2026 an agreement with 39 attorneys general from US states, territories and the District of Columbia to strengthen teen safety on Snapchat (Snap). | https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat | 30 Dec 2026 | Primary source; second outlet: [ABC News](https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200) |
+| Snap will pay about US$350 million to the jurisdictions now taking part, rising to about US$500 million if all remaining states and territories join (Snap). | https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat | 30 Dec 2026 | [ABC News](https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200), [Variety](https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/), [NBC News/Reuters](https://www.nbcnews.com/tech/tech-news/snap-pay-500-million-overhaul-platform-us-teen-safety-harm-settlement-rcna617060) |
+| The money is paid in eight roughly equal annual installments: the first within 30 days after the agreement takes effect, then each 30 January from 2028 to 2034 (Snap SEC filing, as reported by Variety). | https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/ | 30 Dec 2026 | Eight installments also in [Snap](https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat); the payment dates are Variety only |
+| The agreement takes effect on 1 Feb 2027 (SEC filing, as reported) and needs court approval (Snap). Protections then roll out in phases. | https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200 | 30 Dec 2026 | Effective date: [Variety](https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/), [CBS News](https://www.cbsnews.com/news/snap-settlement-snapchat-teen-safety-changes/). Court approval and phases: [Snap](https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat) |
+| For users aged 13 to 17, changes include default daily time limits, restrictions on nighttime access, fewer notifications during school hours and new parental controls (SEC filing, as reported). | https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200 | 30 Dec 2026 | [Variety](https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/), [CBS News](https://www.cbsnews.com/news/snap-settlement-snapchat-teen-safety-changes/), [NBC News/Reuters](https://www.nbcnews.com/tech/tech-news/snap-pay-500-million-overhaul-platform-us-teen-safety-harm-settlement-rcna617060) |
+| Within 18 months of 1 Feb 2027, Snap must "develop and enable, by default, automatic blurring of photos potentially containing nudity sent or received by teen users through Chats and Snaps" (SEC filing, quoted by ABC News). | https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200 | 30 Dec 2026 | [Variety](https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/) |
+| Parents will get more visibility into their teen's friends and followed, blocked and reported accounts, and a notification if their teen befriends an adult or engages in concerning search behaviour. Snap says these come through an expanded Family Center (Snap). | https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat | 30 Dec 2026 | Primary source |
+| Teen accounts will default to a seven-day Chat retention period, adjustable by parents and teens (Snap). | https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat | 30 Dec 2026 | [Variety](https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/) says "at least seven days" |
+| State attorneys general had accused Snap of violating federal child privacy and state consumer protection laws with addictive social features (allegations). | https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/ | 30 Dec 2026 | [CBS News](https://www.cbsnews.com/news/snap-settlement-snapchat-teen-safety-changes/), [ABC News](https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200) describe the addiction and safety allegations |
+| The settlement is not an admission by Snap of any liability, wrongdoing or violation of law (Snap SEC filing, quoted by Variety). | https://variety.com/2026/digital/news/snapchat-settlement-500-million-states-claims-child-safety-1236986003/ | 30 Dec 2026 | [ABC News](https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200) |
+
+# Images and video
+
+| File | Origin | Licence or permission |
+|---|---|---|

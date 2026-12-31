@@ -1,0 +1,10 @@
+[
+  { "type": "cover", "kicker": "Teen safety", "title": "Snapchat agrees to *new limits* for many US teens" },
+  { "type": "point", "kicker": "The agreement", "title": "Snap settles with *39 attorneys general*", "body": "They represent US states, territories and Washington, DC. Snap announced the teen safety agreement on 30 December 2026. It still needs court approval.", "source": "Snap" },
+  { "type": "list", "title": "Planned changes for *ages 13 to 17*", "items": ["Daily time limits, on by default", "Restrictions on nighttime access", "Fewer notifications during school hours", "New parental controls"], "source": "Snap SEC filing, as reported by ABC News" },
+  { "type": "point", "kicker": "For parents", "title": "Parents would get *more alerts*", "body": "Snap says Family Center, Snapchat's parental tool, will notify parents if their teen befriends an adult or shows concerning search behavior. It will show more about friends and blocked or reported accounts.", "source": "Snap" },
+  { "type": "point", "kicker": "When", "title": "Due to take effect on *1 February 2027*", "body": "That date comes from Snap's filing, as reported. Court approval is still needed, and Snap says the protections will roll out in phases.", "source": "ABC News, CBS News, Snap" },
+  { "type": "point", "kicker": "Later deadline", "title": "Photo blurring has *18 months* to arrive", "body": "Counting from 1 February 2027, Snap must build automatic blurring of photos that may contain nudity. It would be on by default for teens in Chats and Snaps.", "source": "Snap SEC filing, as reported by ABC News" },
+  { "type": "stat", "value": "$350M", "title": "is the approximate total with *current participants*", "body": "The ceiling is about $500 million, if all remaining US states and territories join. Either way, Snap would pay in eight annual installments.", "source": "Snap" },
+  { "type": "outro", "title": "Send this to a *parent in the US*", "body": "The changes are for participating US states, territories and Washington, DC. Our sources don't say what happens in other countries." }
+]
