@@ -100,3 +100,9 @@ footer { margin-top: auto; padding-top: 0; border: 0; }
 
 :is(.look-olive, .look-clay):is(.cover, .outro) .kicker { color: inherit; }
 :is(.look-olive.stat, .look-clay.cover, .look-clay.outro) mark { text-decoration-color: var(--background); }
+
+/* Cards are one planning card, already filled in as an example. Readers save it and write their own. */
+ol.cards { gap: 0; padding: 14px 44px 34px; border: 6px solid var(--text); border-radius: 44px; background: #fffaf0; }
+ol.cards li { padding: 22px 0 10px; border-bottom: 4px solid var(--accent); }
+ol.cards b { font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--primary); }
+ol.cards span { font: 600 50px/1.25 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 0; }

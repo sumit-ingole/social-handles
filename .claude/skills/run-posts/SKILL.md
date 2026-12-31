@@ -18,7 +18,7 @@ You are the orchestrator. You choose topics, create folders, hand out work and o
 
 Search briefly for each slot. Prefer stories that are recent, matter in several countries, are worth sending to a friend, and fit both the slot and `mixPercent`. Check recent posts so nothing repeats. If Sumit gave a topic, use it.
 
-Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) `breaking` and `look`. Choose the look from the account's `brand.json` to suit the topic, never the same as its previous post. Set `status` to `draft`.
+Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) `breaking` and `look`. Choose the look from the account's `brand.json` to suit the topic, never the same as its previous post. Choose a `recipe` from `design-system.md` that suits the story, not the account's last one. Set `status` to `draft`.
 
 ## 3. Make each post
 

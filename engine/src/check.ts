@@ -69,7 +69,7 @@ for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
   if (createHash("sha256").update(readFileSync(join(dir, "media", file))).digest("hex") !== proof.sha256) {
     problems.push(`media/${file} changed after its licence was checked`);
   }
-  if (!sources.includes(proof.page)) problems.push(`sources.md: no row for media/${file} (${proof.page})`);
+  if (!read("sources.md").includes(proof.page)) problems.push(`sources.md: no row for media/${file} (${proof.page})`);
 }
 for (const [i, slide] of slides.entries()) {
   if (!slide.image) continue;

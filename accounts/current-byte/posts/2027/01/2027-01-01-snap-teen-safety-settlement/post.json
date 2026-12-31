@@ -4,17 +4,18 @@
   "pillar": "Tech industry",
   "format": "carousel",
   "look": "blue",
-  "status": "approved",
+  "recipe": "patch-notes",
+  "status": "draft",
   "breaking": false,
   "scheduledFor": "2027-01-01T08:30:00-05:00",
   "publishedUrl": "",
   "needsAiLabel": false,
   "checks": {
-    "factsSourced": true,
-    "imageRightsOk": true,
-    "personRiskReviewed": true,
-    "regionsReviewed": true,
-    "approvedBySumit": true
+    "factsSourced": false,
+    "imageRightsOk": false,
+    "personRiskReviewed": false,
+    "regionsReviewed": false,
+    "approvedBySumit": false
   },
   "results": {
     "reach": null,

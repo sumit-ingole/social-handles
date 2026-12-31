@@ -71,3 +71,13 @@ mark { color: var(--background); }
   height: 200px;
   background: repeating-linear-gradient(90deg, var(--primary) 0 120px, transparent 120px 160px) 0 0 / 100% 120px no-repeat;
 }
+
+/* Cards are patch notes: the news as a software update, one tagged line per change. */
+ol.cards { gap: 0; padding: 12px 36px; background: var(--primary); color: var(--surface); }
+ol.cards li { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: center; padding: 28px 0; }
+ol.cards li + li { border-top: 3px dashed #fff4df55; }
+ol.cards b { justify-self: start; padding: 10px 16px; background: var(--accent); color: var(--primary); font: 700 34px/1 "Space Grotesk"; text-transform: uppercase; }
+ol.cards li:nth-child(even) b { background: var(--highlight); }
+ol.cards span { font-size: 42px; line-height: 1.25; }
+.look-night.cards#stage { background: var(--background); color: var(--surface); }
+.look-night.cards#stage mark { color: var(--accent); }

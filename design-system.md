@@ -44,10 +44,30 @@ Use one only when a picture, a comparison or a run of dates explains the point b
 - Bars and dots need 3 to 1 contrast with the slide. No red on yellow for FlickBriefs, and no orange bars on paper for Progress Notes.
 - Values stay in the text colour. Photo slides always show the credit.
 
+## Post recipes
+
+Our own formats. Pick the one that suits the story, record it as `recipe` in `post.json`, and don't use the same one twice in a row on an account. These are starting points: a story may need something else.
+
+| Account | Recipe | Best for | Slides that carry it |
+|---|---|---|---|
+| FlickBriefs | `tickets` | Release dates, line-ups, awards nights | Star photo cover, one title per slide, then all of them as cinema tickets (`cards`) to save |
+| FlickBriefs | `star-file` | One person in the news | Photo cover, a career `timeline`, one number that matters |
+| FlickBriefs | `box-office` | Results and records | Big-type cover, `chart` of films on one measure |
+| Current Byte | `patch-notes` | New rules, launches, app changes | The change as tagged patch notes (`cards`), a `timeline`, what to do |
+| Current Byte | `follow-the-money` | Deals, fines, funding | One big `stat`, a `chart` to give it scale, who pays and who gains |
+| Current Byte | `explain-it` | One idea people keep hearing about | Question cover, three `point` slides, a worked example |
+| Progress Notes | `show-the-data` | A study worth knowing | A `chart` early, the honest limit, then a filled-in planning card (`cards`) |
+| Progress Notes | `one-small-change` | A habit or method | The problem, the change, the planning card |
+| Progress Notes | `book-in-a-line` | A lesson from a book | The idea in our own words, where it fits, where it doesn't |
+
+- `cards` is each account's calling card: tickets, patch notes or a planning card. Use it at most once per post, near the end, as the slide worth saving.
+- One slide per post may move, as a silent 6-second clip.
+- Once a month, compare saves, shares, reach and follows by recipe, using `results` in `post.json`. Do more of what works after at least 4 posts of a recipe, and replace the weakest.
+
 ## Standing out
 
 - One bold idea per cover. If the cover would still make sense with another account's logo on it, it isn't ours yet.
-- Avoid what others in the niche do: glowing AI brains and circuit boards, blurred celebrity photos with red arrows, sunsets and beige quote cards.
+- Avoid what others in the niche do: glowing AI brains and circuit boards, blurred or altered celebrity photos with red arrows, sunsets and beige quote cards.
 - Headings shrink a little to fit long titles, so shorter titles look bolder.
 - It must read as a thumbnail, about 250 pixels wide.
 - Keep a design for at least 8 weeks. Recognition comes from repetition, so improve it from results, not boredom.

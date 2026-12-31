@@ -10,10 +10,11 @@ const API = "https://commons.wikimedia.org/w/api.php";
 const headers = { "User-Agent": "photo-licence-check/1.0 (low volume, sequential)" };
 const text = (html = "") => html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
-// Wikimedia limits requests from shared addresses, so wait as long as it asks.
+// Photos come in a standard 1280-pixel size, as Wikimedia asks of automated tools.
+// It limits requests from shared addresses, so wait as long as it asks.
 async function get(url: string) {
   for (let tries = 0; tries < 8; tries++) {
-    const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(60_000) });
     if (response.ok) return response;
     if (response.status !== 429) throw new Error(`Wikimedia answered ${response.status}`);
     await new Promise((done) => setTimeout(done, (Number(response.headers.get("retry-after")) || 1) * 1000 + 3000 + tries * 1000));
@@ -23,7 +24,7 @@ async function get(url: string) {
 
 async function files(query: Record<string, string>) {
   const params = new URLSearchParams({
-    action: "query", format: "json", prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1600", ...query,
+    action: "query", format: "json", prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1280", ...query,
   });
   const { query: found } = await (await get(`${API}?${params}`)).json();
   return Object.values<any>(found?.pages ?? {}).filter((page) => page.imageinfo).map((page) => {
@@ -70,7 +71,7 @@ try {
     mkdirSync(join(folder, "media"), { recursive: true });
     writeFileSync(join(folder, "media", saved), image);
     writeFileSync(join(folder, "media", `${saved}.licence.json`), JSON.stringify({
-      ...file, checked: new Date().toISOString(), sha256: createHash("sha256").update(image).digest("hex"),
+      ...file, changes: "Resized. Cropped on the slide.", checked: new Date().toISOString(), sha256: createHash("sha256").update(image).digest("hex"),
     }, null, 2) + "\n");
     console.log(`Saved ${resolve(folder, "media", saved)}\nCredit: ${file.artist} / ${file.licence} | ${file.page}`);
   } else {

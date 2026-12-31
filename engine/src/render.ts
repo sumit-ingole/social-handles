@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium } from "playwright-core";
+import { launch } from "./browser.ts";
 
 type Slide = { type: string } & Record<string, string | string[]>;
 
@@ -20,16 +20,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 function readJson(path: string) {
   if (!existsSync(path)) throw new Error(`Missing file: ${path}`);
   return JSON.parse(readFileSync(path, "utf8"));
-}
-
-async function launch() {
-  try {
-    return await chromium.launch();
-  } catch (error) {
-    if (!String(error).includes("Executable doesn't exist")) throw error;
-    // No Playwright browser (the Mac): use the installed Google Chrome.
-    return await chromium.launch({ channel: "chrome" });
-  }
 }
 
 // Runs in the page: builds one slide from its <template>, then reports any problems.
@@ -96,8 +86,8 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
     const value = slide[name];
     unused.delete(name);
     const rows = (Array.isArray(value) ? value : []).map((row) => row.split("|").map((part) => part.trim()));
-    if (rows.length < 2 || rows.length > 5 || rows.some((row) => row.length !== 2 || !row[0] || !row[1])) {
-      problems.push(`"${name}" needs 2 to 5 rows written as "label | value"`);
+    if (rows.length < 2 || rows.length > 6 || rows.some((row) => row.length !== 2 || !row[0] || !row[1])) {
+      problems.push(`"${name}" needs 2 to 6 rows written as "label | value"`);
       continue;
     }
     const numbers = rows.map((row) => parseFloat(row[1].replace(/[^\d.]/g, "")));

@@ -14,7 +14,7 @@ Facts
 - Say who reported or claimed something. A company's claim about itself is a claim. Word anything pending as pending, in titles too.
 - Put the source name in a slide's `source` field when the slide states a fact.
 
-Slides: use a chart when numbers are compared, a timeline for dates, and a photo when the post is about a person. Otherwise use words. 5 to 8 slides, one idea each, with no more than two of the same type in a row
+Slides: follow the post's `recipe` in `design-system.md`. Use a chart when numbers are compared, a timeline for dates, and a photo when the post is about a person. Otherwise use words. 5 to 8 slides, one idea each, with no more than two of the same type in a row
 - `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words, or 6 if `look` in `post.json` is `alert` or `dark`). It must make sense alone and be fully true.
 - `point`: `title` (up to 8 words), `body` (up to 32 words), optional `kicker` and `source`.
 - `stat`: `value` (up to 5 characters), `title`, optional `body` and `source`.
@@ -22,6 +22,7 @@ Slides: use a chart when numbers are compared, a timeline for dates, and a photo
 - `chart`: `title`, `measure` (what is being compared, up to 20 words), `bars` (2 to 5 rows written "label | value", all the same measure and unit) and `source`. Never mix studies or measures in one chart.
 - `timeline`: `title`, `steps` (2 to 5 rows written "date | what happens") and `source`.
 - `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence", plus event and year), optional `kicker`, `body` (up to 20 words), `source` and `focus` (such as "50% 20%", the part to keep in view). Name the person in the title or body.
+- `cards`: `title`, `cards` (3 to 6 rows written "label | text") and optional `source`. FlickBriefs: tickets, "day | film". Current Byte: patch notes, "one-word tag | change". Progress Notes: a planning card filled in as an example, "prompt | answer".
 - `outro`: `title` and `body`. Give a reason to save it or send it to someone. No begging for likes.
 - Slide 2 must also work as an opening, because Instagram may show it to people who skipped the cover.
 - Leave out optional fields you don't use. Put `*asterisks*` around one key phrase in a title at most.

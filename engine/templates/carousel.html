@@ -35,6 +35,15 @@
   <footer data-slot="source"></footer>
 </template>
 
+<template id="cards">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <ol class="cards" data-steps="cards"></ol>
+  </section>
+  <footer data-slot="source" data-optional></footer>
+</template>
+
 <template id="cover">
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>

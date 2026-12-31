@@ -30,3 +30,5 @@
 
 | File | Origin | Licence or permission |
 |---|---|---|
+| media/denzel-washington.jpg | Photo by Adam Chitayat, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Denzel_Washington_and_Pauletta_Washington_at_the_2024_Toronto_International_Film_Festival_01.jpg). Pictured: Denzel Washington and Pauletta Washington at the 2024 Toronto International Film Festival (for The Piano Lesson), 10 September 2024. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| media/daisy-edgar-jones.jpg | Photo by SWinxy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_571.jpg). Pictured: Daisy Edgar-Jones at the 2026 Met Gala, 4 May 2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
