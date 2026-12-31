@@ -1,77 +1,43 @@
-/* Colours (--background, --surface, ...) are set from brand.json by the renderer. */
+/* Current Byte. Signature: byte cells, Space Grotesk, the reading robot. */
 @font-face {
   font-family: "Space Grotesk";
   src: url("../../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2");
   font-weight: 300 700;
 }
-@font-face {
-  font-family: "Inter";
-  src: url("../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
-  font-weight: 100 900;
-}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-#stage {
-  position: relative;
-  width: 1080px;
-  height: 1350px;
-  padding: 80px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--surface);
-  color: var(--text);
-  font: 500 48px/1.42 "Inter";
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-/* One cell per slide, filled up to the current one. */
-.cells { display: flex; gap: 8px; }
-.cells i { width: 22px; height: 22px; border: 3px solid currentColor; }
-.cells .on { background: currentColor; }
-
-section {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
-  gap: 40px;
-}
-
-h1, h2, .value {
-  font-family: "Space Grotesk";
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
+h1, h2, .value { font-family: "Space Grotesk"; font-weight: 700; letter-spacing: -0.03em; }
 h1 { font-size: 118px; line-height: 1; }
 h2 { font-size: 96px; line-height: 1.04; }
-.body { text-wrap: pretty; }
-.kicker { font-size: 36px; font-weight: 600; line-height: 1.2; }
-mark { background: none; color: var(--background); }
+mark { color: var(--background); }
 
-footer { font-size: 28px; line-height: 1.35; padding-top: 28px; border-top: 3px solid var(--primary); }
+/* One cell per slide, filled up to the current one. */
+.progress { gap: 8px; }
+.progress i { width: 22px; height: 22px; border: 3px solid currentColor; }
+.progress .on { background: currentColor; }
 
-ul { list-style: none; }
-li { padding: 30px 0; border-top: 3px solid var(--primary); }
-li:last-child { padding-bottom: 0; }
-
-/* Cover and outro share the logo's blue, so the robot sits straight on the page. */
-#stage.cover, #stage.outro { background: var(--background); color: var(--surface); }
-.cover mark, .outro mark, .cover .kicker { color: var(--accent); }
-.cover section, .outro section { flex: none; height: 640px; margin-top: 60px; justify-content: flex-start; }
-.robot { position: absolute; width: 760px; right: -40px; bottom: -130px; }
-
-#stage.stat { background: var(--accent); }
+.art { width: 760px; right: -40px; bottom: -130px; }
 .stat .value { font-size: 285px; line-height: 0.85; margin-left: -12px; }
+#stage.stat { background: var(--accent); }
 .stat mark { color: inherit; }
+
+/* Looks */
+.look-blue:is(.cover, .outro)#stage { background: var(--background); color: var(--surface); }
+.look-night:is(.cover, .outro)#stage { background: var(--primary); color: var(--surface); }
+.look-night.stat#stage { background: var(--highlight); }
+:is(.look-blue, .look-night):is(.cover, .outro) mark,
+:is(.look-blue, .look-night) .kicker:has(+ h1) { color: var(--accent); }
+.look-night:is(.cover, .outro) mark { color: var(--highlight); }
+
+/* Alert: type only, with the byte cells blown up along the bottom. */
+.look-alert:is(.cover, .outro)#stage { background: var(--accent); }
+.look-alert.stat#stage { background: var(--background); color: var(--surface); }
+.look-alert .art { display: none; }
+.look-alert:is(.cover, .outro) section { height: 860px; }
+.look-alert h1 { font-size: 150px; line-height: 0.96; }
+.look-alert:is(.cover, .outro)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 80px;
+  height: 200px;
+  background: repeating-linear-gradient(90deg, var(--primary) 0 120px, transparent 120px 160px) 0 0 / 100% 120px no-repeat;
+}

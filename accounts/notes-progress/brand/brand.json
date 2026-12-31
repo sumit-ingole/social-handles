@@ -14,5 +14,10 @@
     "heading": "Fraunces",
     "body": "Inter"
   },
+  "looks": {
+    "olive": "Default. Psychology and mindset",
+    "paper": "Productivity, habits and frameworks",
+    "clay": "Career, money, books and life lessons"
+  },
   "voice": "Warm, practical, specific. One usable idea per post."
 }

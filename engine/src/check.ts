@@ -24,6 +24,21 @@ if (post.scheduledFor && !/T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(post.
   problems.push("post.json: scheduledFor needs a time and UTC offset");
 }
 
+// The look must exist, and differ from the account's previous post so the grid stays varied.
+const accountDir = resolve(import.meta.dirname, "../../accounts", post.account || "missing");
+if (existsSync(accountDir)) {
+  const { looks } = JSON.parse(readFileSync(join(accountDir, "brand/brand.json"), "utf8"));
+  if (!Object.hasOwn(looks, post.look)) problems.push(`post.json: look must be one of ${Object.keys(looks).join(", ")}`);
+  const folders = readdirSync(join(accountDir, "posts"), { recursive: true, encoding: "utf8" })
+    .filter((path) => path.endsWith("post.json"))
+    .map((path) => join(accountDir, "posts", path))
+    .sort();
+  const previous = folders[folders.indexOf(join(dir, "post.json")) - 1];
+  if (previous && JSON.parse(readFileSync(previous, "utf8")).look === post.look) {
+    problems.push(`post.json: the previous post also used the "${post.look}" look, choose another`);
+  }
+}
+
 const caption = read("caption.txt").trim();
 if (!caption) problems.push("caption.txt is empty");
 if (caption.length > 2200) problems.push(`caption.txt is ${caption.length} characters, the limit is 2200`);

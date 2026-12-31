@@ -14,11 +14,13 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `accounts/<name>/content-plan.json` - topic mix and weekly slots
 - `accounts/<name>/watchlist.json` - accounts to watch for topics
 - `accounts/<name>/posts/YYYY/MM/YYYY-MM-DD-slug` - one folder per post
-- `accounts/<name>/templates` - slide designs (Current Byte only so far)
+- `accounts/<name>/templates` - the account's slide design
+- `design-system.md` - what stays fixed and what varies in each account's design
+- `engine/templates` - slide layout shared by all accounts
 - `engine/src/render.ts` - turns a post's `slides.json` into 1080x1350 JPEGs
 - `engine/src/check.ts` - checks a finished post for mechanical mistakes
 - `.claude/skills/run-posts` - the orchestrator: runs a post from topic to review
-- `.claude/agents` - researcher, writer, designer and verifier
+- `.claude/agents` - researcher, writer, designer, verifier and art director
 - `engine` - breaking news, publish, analytics (to be built)
 - `ready-to-post` - approved posts
 - `editorial-rules.md` - read before drafting any post
@@ -39,7 +41,8 @@ npm run render -- accounts/current-byte/posts/YYYY/MM/YYYY-MM-DD-slug
 
 The JPEGs go in the post's `slides` folder. Nothing is saved if text doesn't fit or a required field is empty.
 Slide types are `cover`, `point`, `stat`, `list` and `outro`. Put `*asterisks*` around words to highlight them.
-See `engine/examples/current-byte` for a sample, and render it with `npm run render:sample`.
+Set `look` in `post.json` to one of the looks in the account's `brand.json`.
+See `engine/examples` for a sample of each account, and render them with `npm run render:samples`.
 
 Post status: idea > draft > review > approved > scheduled > published
 

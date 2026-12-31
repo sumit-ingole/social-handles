@@ -1,0 +1,78 @@
+/* Progress Notes. Signature: one line that starts tangled and ends clear, Fraunces, the underline. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2");
+  font-weight: 100 900;
+}
+
+#stage { --line: var(--text); --dot: var(--accent); background: var(--background); }
+h1, h2, .value {
+  font-family: "Fraunces";
+  font-weight: 640;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.025em;
+}
+h1 { font-size: 138px; line-height: 1; }
+h2 { font-size: 98px; line-height: 1.06; }
+.kicker { color: var(--primary); }
+mark { text-decoration: underline var(--accent) 12px; text-underline-offset: 14px; text-decoration-skip-ink: none; }
+
+/* One dot per slide, climbing the curve from the logo. The current one is orange. */
+.progress { gap: 12px; height: 84px; margin-top: -54px; align-items: flex-end; }
+.progress i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.3;
+  translate: 0 calc(-44px * pow(var(--at), 1.8));
+}
+.progress .on { opacity: 1; }
+.progress .now { background: var(--dot); scale: 1.9; }
+
+/* The line. Each piece meets the next at the slide edge, so it runs on as you swipe:
+   tangled on the cover, steady in the middle, climbing to the dot at the end. */
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1080 1350%22%3E%3Cpath d=%22M-20 1130C180 1130 260 1062 420 1062S700 1166 840 1166S1000 1130 1100 1130%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+#stage.cover::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1080 1350%22%3E%3Cpath d=%22M110 1130C50 900 330 860 340 1070S130 1310 230 1250S520 850 570 1010S390 1310 510 1255S770 900 800 1040S690 1260 810 1225S980 1130 1100 1130%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#stage.outro::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1080 1350%22%3E%3Cpath d=%22M-20 1130C260 1130 430 1190 570 1080S760 900 870 850%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#stage.outro::after {
+  content: "";
+  position: absolute;
+  left: 806px;
+  top: 770px;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.art { display: none; }
+
+/* Keep text clear of the line. */
+section { flex: none; height: 850px; margin-bottom: 0; }
+.cover section { height: 670px; }
+.outro section { height: 560px; }
+footer { margin-top: auto; padding-top: 0; border: 0; }
+
+.stat .value { font-size: 330px; line-height: 0.85; }
+
+/* Looks */
+.look-olive:is(.cover, .outro)#stage { background: var(--primary); color: var(--background); --line: var(--background); }
+.look-olive.stat#stage { background: var(--accent); --dot: var(--background); }
+
+.look-paper#stage { --line: var(--accent); }
+.look-paper.stat#stage { background: var(--primary); color: var(--background); }
+.look-paper.outro#stage { --dot: var(--primary); }
+
+.look-clay:is(.cover, .outro)#stage { background: var(--accent); --dot: var(--background); }
+.look-clay#stage { --line: var(--primary); }
+.look-clay:is(.cover, .outro)#stage { --line: var(--text); }
+.look-clay.stat#stage { background: var(--primary); color: var(--background); --line: var(--background); }
+
+:is(.look-olive, .look-clay):is(.cover, .outro) .kicker { color: inherit; }
+:is(.look-olive.stat, .look-clay.cover, .look-clay.outro) mark { text-decoration-color: var(--background); }

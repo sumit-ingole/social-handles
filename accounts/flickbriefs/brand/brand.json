@@ -14,5 +14,10 @@
     "heading": "Archivo",
     "body": "Inter"
   },
+  "looks": {
+    "red": "Default. Celebrity and industry news",
+    "gold": "Film and OTT releases, trailers and what to watch",
+    "dark": "Reviews, box office and breaking news"
+  },
   "voice": "Quick, playful, fair. Fun about the news, never cruel about people."
 }

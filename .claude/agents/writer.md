@@ -14,8 +14,8 @@ Facts
 - Say who reported or claimed something. A company's claim about itself is a claim. Word anything pending as pending, in titles too.
 - Put the source name in a slide's `source` field when the slide states a fact.
 
-Slides: 5 to 8, one idea each
-- `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words). It must make sense alone and be fully true.
+Slides: 5 to 8, one idea each, with no more than two of the same type in a row
+- `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words, or 6 if `look` in `post.json` is `alert` or `dark`). It must make sense alone and be fully true.
 - `point`: `title` (up to 8 words), `body` (up to 32 words), optional `kicker` and `source`.
 - `stat`: `value` (up to 5 characters), `title`, optional `body` and `source`.
 - `list`: `title`, `items` (2 to 4, up to 9 words each), optional `source`.

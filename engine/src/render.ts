@@ -28,8 +28,8 @@ async function launch() {
 }
 
 // Runs in the page: builds one slide from its <template>, then reports any problems.
-async function buildSlide({ slide, index, total, brand }: {
-  slide: Slide; index: number; total: number;
+async function buildSlide({ slide, index, total, look, art, brand }: {
+  slide: Slide; index: number; total: number; look: string; art: string;
   brand: { handle: string; colors: Record<string, string> };
 }): Promise<string[]> {
   const template = document.querySelector<HTMLTemplateElement>(`template#${CSS.escape(slide.type)}`);
@@ -39,8 +39,9 @@ async function buildSlide({ slide, index, total, brand }: {
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = slide.type;
+  stage.className = `${slide.type} look-${look}`;
   stage.replaceChildren(template.content.cloneNode(true));
+  for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
   // *word* marks a highlighted phrase. Text is never parsed as HTML.
   // A number stays on the same line as the word after it.
@@ -78,7 +79,8 @@ async function buildSlide({ slide, index, total, brand }: {
   for (const el of stage.querySelectorAll("[data-progress]")) {
     el.replaceChildren(...Array.from({ length: total }, (_, i) => {
       const cell = document.createElement("i");
-      if (i <= index) cell.className = "on";
+      if (i <= index) cell.className = i === index ? "on now" : "on";
+      cell.style.setProperty("--at", String(total > 1 ? i / (total - 1) : 1)); // 0 at the first slide, 1 at the last
       return cell;
     }));
   }
@@ -90,8 +92,14 @@ async function buildSlide({ slide, index, total, brand }: {
   await Promise.all([...stage.querySelectorAll("img")].map((img) =>
     img.decode().catch(() => problems.push(`image failed to load: ${img.getAttribute("src")}`))));
 
-  // Text must stay inside [data-fit]; long copy gets shortened, not squeezed.
+  // Text must stay inside [data-fit]. Headings may shrink to 65%; beyond that the copy needs shortening.
   for (const box of stage.querySelectorAll<HTMLElement>("[data-fit]")) {
+    const headings = [...box.querySelectorAll<HTMLElement>("h1, h2, .value")]
+      .map((el) => ({ el, size: parseFloat(getComputedStyle(el).fontSize) }));
+    const overflows = () => box.scrollHeight - box.clientHeight > 1 || box.scrollWidth - box.clientWidth > 1;
+    for (let scale = 95; scale >= 65 && overflows(); scale -= 5) {
+      for (const { el, size } of headings) el.style.fontSize = `${size * scale / 100}px`;
+    }
     const overY = box.scrollHeight - box.clientHeight;
     const overX = box.scrollWidth - box.clientWidth;
     if (overY > 1) problems.push(`text is ${overY}px too tall, shorten it`);
@@ -104,7 +112,7 @@ async function main() {
   const arg = process.argv[2];
   if (!arg) throw new Error("Usage: npm run render -- <post folder>");
   const postDir = resolve(arg);
-  const { account } = readJson(join(postDir, "post.json"));
+  const { account, look: wanted } = readJson(join(postDir, "post.json"));
   if (!account) throw new Error('post.json needs an "account"');
   const slides: Slide[] = readJson(join(postDir, "slides.json"));
   if (!Array.isArray(slides) || !slides.length || slides.length > MAX_SLIDES) {
@@ -112,17 +120,22 @@ async function main() {
   }
   const accountDir = join(root, "accounts", account);
   const brand = readJson(join(accountDir, "brand/brand.json"));
-  const template = join(accountDir, "templates/carousel.html");
-  if (!existsSync(template)) throw new Error(`No template yet: ${relative(root, template)}`);
+  const looks = Object.keys(brand.looks);
+  const look = wanted || looks[0];
+  if (!looks.includes(look)) throw new Error(`post.json: look "${look}" is not one of ${looks.join(", ")}`);
+  const styles = join(accountDir, "templates/carousel.css");
+  if (!existsSync(styles)) throw new Error(`No template yet: ${relative(root, styles)}`);
+  const art = pathToFileURL(join(accountDir, "templates/art.svg")).href;
 
   const browser = await launch();
   try {
     const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
-    await page.goto(pathToFileURL(template).href);
+    await page.goto(pathToFileURL(join(root, "engine/templates/carousel.html")).href);
+    await page.addStyleTag({ url: pathToFileURL(styles).href });
     const images: Buffer[] = [];
     const problems: string[] = [];
     for (const [index, slide] of slides.entries()) {
-      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, brand });
+      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, look, art, brand });
       problems.push(...found.map((problem) => `Slide ${index + 1}: ${problem}`));
       images.push(await page.screenshot({ type: "jpeg", quality: 92 }));
     }

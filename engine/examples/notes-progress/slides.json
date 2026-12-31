@@ -1,0 +1,7 @@
+[
+  { "type": "cover", "kicker": "Habits", "title": "Make the first step *too small* to skip" },
+  { "type": "point", "kicker": "Try this", "title": "Shrink it until it feels *easy*", "body": "Want to read more? Open the book and read one page. Stopping there still counts as done." },
+  { "type": "stat", "value": "1", "title": "page is enough for today", "body": "On a good day you'll read more. On a bad day you still kept the habit." },
+  { "type": "list", "title": "Three *small starts*", "items": ["Put your shoes on and step outside", "Write one sentence", "Clear one corner of the desk"], "source": "Sample slide. Real posts name their source here." },
+  { "type": "outro", "title": "Save this for a *slow day*", "body": "One usable idea every Monday, Wednesday and Friday." }
+]

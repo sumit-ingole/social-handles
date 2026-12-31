@@ -8,10 +8,12 @@ const post = "accounts/[\\w-]+/posts/\\d{4}/\\d{2}/[\\w-]+/";
 const owns = {
   researcher: new RegExp(`^${post}sources\\.md$`),
   writer: new RegExp(`^${post}(slides\\.json|caption\\.txt)$`),
-  designer: /^accounts\/[^/]+\/templates\/[^/]+$/,
+  designer: /^(?!)/, // renders only
+  "art-director": /^(design-system\.md|accounts\/[\w-]+\/templates\/[\w.-]+)$/,
   verifier: new RegExp(`^${post}check\\.md$`),
 };
-const renderOnly = new RegExp(`^npm run (-s )?render -- ${post.slice(0, -1)}/?$`);
+const renderOnly = new RegExp(`^npm run (-s )?render -- (${post.slice(0, -1)}|engine/examples/[\\w-]+)/?$`);
+const mayRender = ["designer", "art-director"];
 
 const block = (message) => {
   console.error(message);
@@ -22,8 +24,8 @@ try {
   const { agent_type: agent, tool_name: tool, tool_input: input, cwd } = JSON.parse(readFileSync(0, "utf8"));
   if (Object.hasOwn(owns, agent ?? "")) {
     if (tool === "Bash") {
-      if (agent !== "designer" || !renderOnly.test(input.command.trim())) {
-        block(`${agent} may only run: npm run render -- <post folder>, and only as designer`);
+      if (!mayRender.includes(agent) || !renderOnly.test(input.command.trim())) {
+        block(`Blocked for ${agent}. Only ${mayRender.join(" and ")} may use Bash, and only for: npm run render -- <folder>`);
       }
     } else {
       const root = process.env.CLAUDE_PROJECT_DIR ?? cwd;

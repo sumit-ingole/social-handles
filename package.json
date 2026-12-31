@@ -8,9 +8,11 @@
   "scripts": {
     "check": "node engine/src/check.ts",
     "render": "node engine/src/render.ts",
-    "render:sample": "node engine/src/render.ts engine/examples/current-byte"
+    "render:samples": "node engine/src/render.ts engine/examples/current-byte && node engine/src/render.ts engine/examples/flickbriefs && node engine/src/render.ts engine/examples/notes-progress"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "6.0.2",
+    "@fontsource-variable/fraunces": "6.0.3",
     "@fontsource-variable/inter": "6.0.2",
     "@fontsource-variable/space-grotesk": "6.0.2",
     "playwright-core": "1.63.0"

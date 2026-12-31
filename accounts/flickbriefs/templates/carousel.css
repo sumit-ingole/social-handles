@@ -1,0 +1,43 @@
+/* FlickBriefs. Signature: clapper stripes, condensed poster capitals, the clapperboard. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+}
+
+h1, h2, .value {
+  font-family: "Archivo";
+  font-weight: 850;
+  font-stretch: 62%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+h1 { font-size: 176px; line-height: 0.95; }
+h2 { font-size: 126px; line-height: 0.92; }
+mark { color: var(--background); }
+
+/* The top edge is a clapper stick. One stripe per slide, lit up to the current one. */
+#stage { padding-top: 156px; }
+.progress { position: absolute; inset: 0 -30px auto; height: 100px; background: var(--primary); border-bottom: 14px solid var(--primary); }
+.progress i { flex: 1; transform: skewX(-22deg); border-right: 14px solid var(--primary); background: #5b3a3c; }
+.progress .on { background: var(--surface); }
+.progress .now { background: var(--accent); }
+
+.art { width: 800px; right: -10px; bottom: -190px; }
+.stat .value { font-size: 420px; line-height: 0.8; margin-left: -10px; }
+#stage.stat { background: var(--accent); }
+.stat mark { color: inherit; }
+
+/* Looks */
+.look-red:is(.cover, .outro)#stage { background: var(--background); color: var(--surface); }
+.look-red:is(.cover, .outro) mark { color: var(--accent); }
+.look-gold:is(.cover, .outro)#stage { background: var(--accent); }
+.look-gold.stat#stage { background: var(--background); color: var(--surface); }
+
+/* Dark: type only, like a poster in a dark hall. */
+.look-dark:is(.cover, .outro)#stage { background: var(--primary); color: var(--surface); }
+.look-dark:is(.cover, .outro) mark { color: var(--accent); }
+.look-dark .art { display: none; }
+.look-dark:is(.cover, .outro) section { height: auto; flex: 1; justify-content: safe flex-end; }
+.look-dark h1 { font-size: 224px; line-height: 0.93; padding-bottom: 0.14em; }

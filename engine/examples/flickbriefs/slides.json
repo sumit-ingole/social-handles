@@ -1,0 +1,7 @@
+[
+  { "type": "cover", "kicker": "How we work", "title": "Gossip, but *checked* first" },
+  { "type": "point", "kicker": "Rule one", "title": "We say *who* reported it", "body": "Every story names its source: an interview, the person's own post, a studio or a named outlet.", "source": "Sample slide. Real posts name their source here." },
+  { "type": "stat", "value": "2", "title": "outlets before we post", "body": "They must have reported it independently. One official statement also counts." },
+  { "type": "list", "title": "What we *leave out*", "items": ["Health and pregnancy rumors", "Leaked chats and photos", "Anything about children"] },
+  { "type": "outro", "title": "Send this to your *movie group*", "body": "New briefs every Monday, Wednesday and Friday." }
+]

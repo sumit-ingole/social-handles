@@ -11,14 +11,14 @@ You are the orchestrator. You choose topics, create folders, hand out work and o
 
 1. Follow "Each session" in `CLAUDE.md`. Run `npm install` if `node_modules` is missing.
 2. Work out which posts are due from each account's `content-plan.json`: the next day's slots by default, or what Sumit asked for. Skip slots that already have a folder.
-3. An account without `templates/carousel.html` can't be rendered. Say so and leave it out.
+3. An account without `templates/carousel.css` can't be rendered. Say so and leave it out.
 4. Reels aren't supported by the renderer yet. Make carousels until they are.
 
 ## 2. Choose the topic
 
 Search briefly for each slot. Prefer stories that are recent, matter in several countries, are worth sending to a friend, and fit both the slot and `mixPercent`. Check recent posts so nothing repeats. If Sumit gave a topic, use it.
 
-Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) and `breaking`. Set `status` to `draft`.
+Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) `breaking` and `look`. Choose the look from the account's `brand.json` to suit the topic, never the same as its previous post. Set `status` to `draft`.
 
 ## 3. Make each post
 
@@ -33,7 +33,7 @@ Run these in order within a post:
 Running together:
 - Posts are independent, so run different posts at the same time, up to 3 agents at once.
 - Never have two agents working on the same post at once.
-- Only one task may change an account's templates, and only when none of that account's posts are rendering.
+- Don't run `art-director` for ordinary posts. Use it when Sumit asks for a design change, a template problem comes up, or once a month to review recent covers. Run it only when none of that account's posts are being made.
 - Give agents paths, not pasted file contents.
 
 ## 4. Handle results
