@@ -15,6 +15,8 @@ Run `git status` and read the diff before each commit. Never force push.
 
 ## Making posts
 
+Read `workflow-plan.md` for the schedule, current status and next steps. Keep its status up to date.
+
 Use the `run-posts` skill. It is the orchestrator and hands work to the agents in `.claude/agents`.
 Each file in a post has one owner, enforced by `.claude/hooks/file-owner.mjs`.
 

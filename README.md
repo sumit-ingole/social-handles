@@ -15,6 +15,7 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `accounts/<name>/watchlist.json` - accounts to watch for topics
 - `accounts/<name>/posts/YYYY/MM/YYYY-MM-DD-slug` - one folder per post
 - `accounts/<name>/templates` - the account's slide design
+- `workflow-plan.md` - posting days and times, current status and what to build next
 - `design-system.md` - what stays fixed and what varies in each account's design
 - `engine/templates` - slide layout shared by all accounts
 - `engine/src/render.ts` - turns a post's `slides.json` into 1080x1350 JPEGs
