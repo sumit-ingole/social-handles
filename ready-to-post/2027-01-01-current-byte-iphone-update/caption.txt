@@ -1,0 +1,25 @@
+📱 Update your iPhone now: hackers are testing an attack on iPhones without Apple's latest fix, security firms say.
+
+The firms, iVerify and Report URI, call the attack "d0wnp0ur". If it works, just opening a website that hackers have changed could be enough. They could then get into your accounts without your password.
+
+🌍 iVerify estimates that up to 350 million iPhones had not been updated. The number may be lower now as more people update.
+
+✅ iVerify has not seen the attack steal anyone's personal data, and says it is still unreliable. But hackers have been testing it on real visitors to some websites.
+
+🔧 Apple fixed the problem on December 14, 2026. To block this attack, you need at least:
+• iPhone: iOS 27.3
+• iPad: iPadOS 27.3
+• Older iPads that cannot get iPadOS 27: iPadOS 26.7.4
+
+⚙️ To update, open Settings, tap General, then tap Software Update. Always install the newest update you see, even if you already have iOS 27.3.
+
+🔎 Updating blocks this attack. It cannot tell you if your phone was already attacked, says Scott Helme of Report URI.
+
+Apple did not respond to requests for comment from reporters.
+
+💾 Save this for the steps, and send it to someone who always skips updates. Follow @current.byte for tech news in plain English.
+
+Sources: CBS News, The Independent
+File photos: Ahmad Ali Karim (CC0). iPhone 17 launch, Malaysia, 2025
+
+#iPhone #iOS27 #Apple #CyberSecurity #TechNews
