@@ -1,0 +1,20 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.12); } }
+@keyframes show { from { opacity: 0; } }
+.hand { transform-box: view-box; transform-origin: 460px 96px; animation: tick 5s 0.4s linear both; }
+.eyes { animation: look 3s 0.5s ease-in-out infinite; }
+.now { animation: drop 0.7s 0.3s cubic-bezier(.3,1.5,.5,1) both; }
+.later { animation: drop 0.7s 3.1s cubic-bezier(.3,1.5,.5,1) both; } .later2 { animation-delay: 3.4s; }
+.l1 { animation: show 0.5s 0.9s both; } .l2 { animation: show 0.5s 3.6s both; }
+@keyframes tick { to { transform: rotate(360deg); } }
+@keyframes look { 0%, 30%, 100% { transform: translateX(-20px); } 50%, 80% { transform: translateX(20px); } }
+@keyframes drop { from { transform: translateY(-150px); opacity: 0; } }
+</style>
+<circle cx="460" cy="96" r="82" fill="var(--ground)" stroke="var(--ink)" stroke-width="12"/><path d="M460 34v12M460 146v12M398 96h12M510 96h12" stroke="var(--ink)" stroke-width="8"/><path class="hand" d="M460 96V48" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/><circle cx="460" cy="96" r="10" fill="var(--ink)"/>
+<g transform="translate(460 400)"><path d="M-190 260Q-180 130 0 130T190 260Z" fill="var(--primary)"/><circle r="140" fill="color-mix(in srgb, var(--accent) 58%, var(--surface))"/>
+<path d="M-144 6Q-160-150 0-158Q160-150 144 6Q120-64 40-84Q-40-60-144 6Z" fill="var(--ink)"/><path d="M-10-150q-10-44 34-56" stroke="var(--ink)" stroke-width="18" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="-50" cy="20" r="15" fill="var(--ink)"/><circle cx="50" cy="20" r="15" fill="var(--ink)"/></g><path d="M-26 76Q0 88 26 76" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/></g><path d="M30 560H890" stroke="var(--ink)" stroke-width="22" stroke-linecap="round"/><path d="M130 570V716M790 570V716" stroke="var(--ink)" stroke-width="22"/>
+<g class="now"><g transform="translate(150 476)"><g transform="scale(1)"><path d="M-72-34V40Q-72 72 0 72T72 40V-34Z" fill="color-mix(in srgb, var(--background) 62%, var(--accent) 12%)"/><path d="M-72-34V40Q-72 72 0 72T72 40V-34Z" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/><ellipse cy="-34" rx="72" ry="27" fill="color-mix(in srgb, var(--background) 94%, var(--accent))" stroke="var(--ink)" stroke-width="8"/></g></g></g>
+<g class="later"><g transform="translate(700 476)"><g transform="scale(1)"><path d="M-72-34V40Q-72 72 0 72T72 40V-34Z" fill="color-mix(in srgb, var(--background) 62%, var(--accent) 12%)"/><path d="M-72-34V40Q-72 72 0 72T72 40V-34Z" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/><ellipse cy="-34" rx="72" ry="27" fill="color-mix(in srgb, var(--background) 94%, var(--accent))" stroke="var(--ink)" stroke-width="8"/></g></g></g><g class="later later2"><g transform="translate(836 476)"><g transform="scale(0.94)"><path d="M-72-34V40Q-72 72 0 72T72 40V-34Z" fill="color-mix(in srgb, var(--background) 62%, var(--accent) 12%)"/><path d="M-72-34V40Q-72 72 0 72T72 40V-34Z" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/><ellipse cy="-34" rx="72" ry="27" fill="color-mix(in srgb, var(--background) 94%, var(--accent))" stroke="var(--ink)" stroke-width="8"/></g></g></g>
+<text class="l1 big" x="150" y="352" text-anchor="middle" style="font-size:48px">Now</text><text class="l2 big" x="768" y="352" text-anchor="middle" style="font-size:48px">If you wait</text>
+</svg>

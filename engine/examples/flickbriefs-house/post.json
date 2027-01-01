@@ -1,0 +1,14 @@
+{
+  "account": "flickbriefs",
+  "slug": "films-2027-house-sample",
+  "pillar": "Movie and OTT releases",
+  "format": "carousel",
+  "look": "gold",
+  "recipe": "tickets",
+  "style": "house",
+  "status": "sample",
+  "breaking": false,
+  "scheduledFor": "2027-01-01T11:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false
+}

@@ -1,0 +1,26 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.12); } }
+@keyframes show { from { opacity: 0; } }
+.reel { animation: spin 2.4s linear infinite; }
+.beam { animation: show 0.4s 0.6s both, flicker 0.35s 1s steps(2) 12; }
+.sweep { stroke-dasharray: 628; animation: sweep 1s 0.8s linear 3 both, hide 0.1s 3.8s both; }
+.n { opacity: 0; animation: count 1s linear; } .n2 { animation-delay: 0.8s; } .n1 { animation-delay: 1.8s; } .n0 { animation-delay: 2.8s; }
+.year { animation: year 0.6s 3.8s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes flicker { 50% { opacity: .7; } }
+@keyframes sweep { from { stroke-dashoffset: 628; } to { stroke-dashoffset: 0; } }
+@keyframes hide { to { opacity: 0; } }
+@keyframes count { 0%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes year { from { transform: scale(.2); opacity: 0; } }
+</style>
+<path class="beam" d="M300 560L330 20H910V440Z" fill="var(--accent)" opacity=".5"/>
+<rect x="330" y="14" width="580" height="426" fill="var(--primary)"/><rect x="352" y="36" width="536" height="382" fill="var(--surface)"/>
+<g stroke="var(--primary)" stroke-width="4" opacity=".35"><path d="M352 227H888M620 36V418"/></g>
+<circle cx="620" cy="227" r="146" fill="none" stroke="var(--primary)" stroke-width="5" opacity=".4"/>
+<g transform="translate(620 227) rotate(-90)"><circle class="sweep" r="100" fill="none" stroke="var(--background)" stroke-width="22"/></g>
+<g class="big" style="font-size:170px;color:var(--text)"><text class="big n n2" x="620" y="286" text-anchor="middle" style="font-size:170px">3</text><text class="big n n1" x="620" y="286" text-anchor="middle" style="font-size:170px">2</text><text class="big n n0" x="620" y="286" text-anchor="middle" style="font-size:170px">1</text></g>
+<g class="year"><rect x="352" y="36" width="536" height="382" fill="var(--background)"/><text class="big" x="620" y="318" text-anchor="middle" style="font-size:290px;fill:var(--surface)">2027</text></g>
+<g class="reel"><g transform="translate(80 370)"><circle r="80" fill="var(--primary)"/><circle cx="44" cy="0" r="19" fill="var(--ground)"/><circle cx="14" cy="42" r="19" fill="var(--ground)"/><circle cx="-36" cy="26" r="19" fill="var(--ground)"/><circle cx="-36" cy="-26" r="19" fill="var(--ground)"/><circle cx="14" cy="-42" r="19" fill="var(--ground)"/><circle r="11" fill="var(--accent)"/></g></g><g class="reel"><g transform="translate(214 392)"><circle r="60" fill="var(--primary)"/><circle cx="33" cy="0" r="14" fill="var(--ground)"/><circle cx="10" cy="31" r="14" fill="var(--ground)"/><circle cx="-27" cy="19" r="14" fill="var(--ground)"/><circle cx="-27" cy="-19" r="14" fill="var(--ground)"/><circle cx="10" cy="-31" r="14" fill="var(--ground)"/><circle r="8" fill="var(--accent)"/></g></g>
+<path d="M30 462H262V640H30Z" fill="var(--background)" stroke="var(--primary)" stroke-width="10"/><path d="M262 510H316V590H262Z" fill="var(--primary)"/><circle cx="92" cy="550" r="36" fill="var(--accent)" stroke="var(--primary)" stroke-width="9"/><path d="M158 526h70M158 556h70M158 586h46" stroke="var(--surface)" stroke-width="10"/><path d="M80 640L40 716M212 640L252 716" stroke="var(--primary)" stroke-width="18"/>
+</svg>

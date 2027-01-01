@@ -1,0 +1,7 @@
+[
+  {"type": "scene", "seconds": 5, "drawing": "art/drive.svg", "show": "A car with an empty driver's seat crosses a city", "title": "Half a million rides a week, *nobody driving*", "source": "Waymo, via TechCrunch. US cities."},
+  {"type": "scene", "drawing": "art/versions.svg", "show": "Two cars with the cabin visible. In London a safety operator sits inside, in Abu Dhabi the seat is empty", "title": "Driverless comes in *two versions*", "source": "TechCrunch", "seconds": 5},
+  {"type": "scene", "drawing": "art/lanes.svg", "show": "Seen from above, a robotaxi drifts past the cones into a closed highway lane while other traffic passes", "title": "Closed highway lanes *exposed a blind spot*", "source": "CNBC. Waymo recalled nearly 4,500 US vehicles. It reported no collisions or injuries.", "seconds": 6},
+  {"type": "scene", "seconds": 6, "drawing": "art/route.svg", "show": "A road links six cities and marks which are driverless, which carry an operator and which are planned", "title": "The map is *filling in*", "source": "TechCrunch, CNBC. Service covers parts of each city."},
+  {"type": "outro", "seconds": 4, "title": "Would you *take the back seat?*", "body": "Follow @current.byte for the tech that is changing ordinary days."}
+]
