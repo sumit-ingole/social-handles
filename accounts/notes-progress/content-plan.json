@@ -1,6 +1,6 @@
 {
   "postsPerWeek": 7,
-  "breakingPerWeekMax": 0,
+  "breakingNews": false,
   "reelsPerWeek": 1,
   "postTime": "10:00",
   "timeZone": "America/New_York",

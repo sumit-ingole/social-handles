@@ -103,7 +103,7 @@ if (openIssues) {
 let unhealthy = false;
 for (const account of readdirSync("accounts")) {
   const plan = `accounts/${account}/content-plan.json`;
-  if (!existsSync(plan) || !JSON.parse(readFileSync(plan, "utf8")).breakingPerWeekMax) continue;
+  if (!existsSync(plan) || !JSON.parse(readFileSync(plan, "utf8")).breakingNews) continue;
   const { feeds, minOutlets } = JSON.parse(readFileSync(`accounts/${account}/watchlist.json`, "utf8"));
 
   const results = await Promise.allSettled(feeds.map((feed) => readFeed(feed)));

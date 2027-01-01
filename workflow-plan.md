@@ -22,7 +22,7 @@ Times are fixed to New York. India times below are for winter; they are one hour
 Posts are made the evening before, every day at 6:10 pm India time. Sumit reviews them that evening.
 Make them in the table's order, left to right, so if the Pro limit is reached, the earliest post is already done.
 Automatic: the scheduled task "Make social-handles posts" does this, starting on Saturday 2 January 2027.
-Breaking news: up to 2 extra posts a week each for Current Byte and FlickBriefs.
+Breaking news for Current Byte and FlickBriefs comes on top of the daily posts, with no weekly limit: check on schedule, and for a story worth it, make the post, open a pull request, get Sumit's approval, then send a reminder with everything needed to publish.
 The scheduled task "Check social-handles breaking news" searches the trusted feeds without AI at 8:43 am and 1:43 pm India time, then drafts the good stories. A free GitHub workflow also searches, but its hourly timer isn't reliable.
 Sumit publishes from their phone until automatic publishing is built.
 
@@ -59,9 +59,9 @@ Making, checking and storing posts all happens in cloud sessions, with everythin
 | One post | about 5% | about 0.5% |
 | Evening run, 3 posts | about 15%, allow 20% | about 1.5% |
 | Breaking-news check with no alerts | under 1% | under 0.1% |
-| Full week: 21 posts, up to 4 breaking posts, 14 checks | spread over the week | about 14%, allow 25% |
+| Full week: 21 posts, 4 breaking posts, 14 checks | spread over the week | about 14%, allow 25% |
 
-These are estimates from the Snap post on 31 December 2026. A three-post run on 1 January 2027 used about 20 million tokens, about 15 million of them cached, while the weekly meter stayed at 2%, so the meter may not count this work. Correct the table after the runs on 2 and 3 January.
+These are estimates from the Snap post on 31 December 2026. A three-post run on 1 January 2027 used about 20 million tokens, about 15 million of them cached, while the weekly meter stayed at 2%, so the meter may not count this work. Correct the table after the runs on 2 and 3 January. Breaking posts have no limit, so each one beyond 4 adds about 0.5%.
 
 Keep every run lean:
 
