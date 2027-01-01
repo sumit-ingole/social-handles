@@ -49,6 +49,11 @@ mark { color: var(--background); }
     repeating-linear-gradient(90deg, transparent 0 120px, var(--ground) 120px 160px, transparent 160px 240px) 0 0 / 100% 40px no-repeat;
 }
 
+/* Tall photo: the text starts just under the 920px picture and fills the space down to the footer. */
+.photo.tall section { flex: 1; height: auto; margin: 834px 0 20px; }
+.photo.tall h2 { font-size: 80px; }
+.photo.tall .body { font-size: 38px; line-height: 1.3; }
+
 /* Bars are rows of byte cells. A marked row keeps the strong colour and the rest go plain. */
 .bars, .steps { font-size: 42px; line-height: 1.3; }
 .bars b, .steps b { font-family: "Space Grotesk"; letter-spacing: -0.03em; }
@@ -81,3 +86,29 @@ ol.cards li:nth-child(even) b { background: var(--highlight); }
 ol.cards span { font-size: 42px; line-height: 1.25; }
 .look-night.cards#stage { background: var(--background); color: var(--surface); }
 .look-night.cards#stage mark { color: var(--accent); }
+
+/* Compare, flow, icon, share and next: boxes with a byte cell breaking off the corner, and stepped pixel arrows. */
+:is(ol.sides, ol.flow) li { --edge: currentColor; position: relative; }
+:is(ol.sides, ol.flow) li:last-child { --edge: var(--key); }
+.look-night :is(ol.sides, ol.flow) li:last-child { color: var(--primary); }
+:is(ol.sides, ol.flow) li::before {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 48px;
+  height: 48px;
+  border: solid var(--edge);
+  border-width: 0 0 5px 5px;
+  background: linear-gradient(var(--edge) 0 0) 100% 0 / 28px 28px no-repeat var(--ground);
+}
+:is(ol.sides, ol.flow) b, .next { font-family: "Space Grotesk"; letter-spacing: -0.02em; }
+ol.sides li { min-height: 290px; }
+ol.sides b { padding-right: 32px; font-size: 62px; }
+ol.flow b { margin-bottom: 8px; }
+:is(ol.sides, ol.flow) span { display: block; }
+:is(ol.sides, ol.flow) mark { color: inherit; }
+ol.flow li:not(:last-child)::after { bottom: -46px; width: 50px; height: 30px; margin-left: -25px; mask: none; clip-path: polygon(0 0, 100% 0, 100% 10px, 40px 10px, 40px 20px, 30px 20px, 30px 100%, 20px 100%, 20px 20px, 10px 20px, 10px 10px, 0 10px); }
+.next::after { width: 24px; height: 30px; margin-left: 14px; vertical-align: -5px; mask: none; clip-path: polygon(0 0, 8px 0, 8px 6px, 16px 6px, 16px 12px, 100% 12px, 100% 18px, 16px 18px, 16px 24px, 8px 24px, 8px 100%, 0 100%); }
+.icon { background: var(--background); clip-path: polygon(0 52px, 26px 52px, 26px 26px, 52px 26px, 52px 0, 100% 0, 100% 208px, 234px 208px, 234px 234px, 208px 234px, 208px 100%, 0 100%); }
+.people i { border-width: 5px; }

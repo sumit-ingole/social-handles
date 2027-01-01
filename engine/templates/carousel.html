@@ -13,7 +13,7 @@
     <h2 data-slot="title"></h2>
     <p class="body" data-slot="body" data-optional></p>
   </section>
-  <footer><span data-slot="source" data-optional></span><span class="credit" data-slot="credit"></span></footer>
+  <footer><span><span data-slot="source" data-optional></span><span class="credit" data-slot="credit"></span></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="chart">
@@ -23,7 +23,7 @@
     <p class="measure" data-slot="measure"></p>
     <ol class="bars" data-bars="bars"></ol>
   </section>
-  <footer data-slot="source"></footer>
+  <footer><span data-slot="source"></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="timeline">
@@ -32,7 +32,37 @@
     <h2 data-slot="title"></h2>
     <ol class="steps" data-steps="steps"></ol>
   </section>
-  <footer data-slot="source"></footer>
+  <footer><span data-slot="source"></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<!-- "chart" in data-family gives a slide the look's strong colour (key) and bar colour, as charts have. -->
+<template id="compare" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <ol class="sides" data-steps="sides"></ol>
+  </section>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<template id="share" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="value" data-slot="count"></p>
+    <h2 data-slot="title"></h2>
+    <div class="people" data-people="count"></div>
+    <p class="measure" data-slot="measure"></p>
+  </section>
+  <footer><span data-slot="source"></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<template id="flow" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <h2 data-slot="title"></h2>
+    <ol class="flow" data-steps="steps"></ol>
+  </section>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="cards">
@@ -41,7 +71,7 @@
     <h2 data-slot="title"></h2>
     <ol class="cards" data-steps="cards"></ol>
   </section>
-  <footer data-slot="source" data-optional></footer>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="cover">
@@ -56,11 +86,12 @@
 <template id="point">
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>
+    <div class="icon" data-icon="icon"></div>
     <p class="kicker" data-slot="kicker" data-optional></p>
     <h2 data-slot="title"></h2>
     <p class="body" data-slot="body"></p>
   </section>
-  <footer data-slot="source" data-optional></footer>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="stat">
@@ -70,7 +101,7 @@
     <h2 data-slot="title"></h2>
     <p class="body" data-slot="body" data-optional></p>
   </section>
-  <footer data-slot="source" data-optional></footer>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="list">
@@ -79,7 +110,7 @@
     <h2 data-slot="title"></h2>
     <ul data-slot="items"></ul>
   </section>
-  <footer data-slot="source" data-optional></footer>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
 <template id="outro">

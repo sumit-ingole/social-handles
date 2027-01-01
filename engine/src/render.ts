@@ -23,8 +23,8 @@ function readJson(path: string) {
 }
 
 // Runs in the page: builds one slide from its <template>, then reports any problems.
-async function buildSlide({ slide, index, total, look, art, brand, postUrl, moving }: {
-  slide: Slide; index: number; total: number; look: string; art: string; postUrl: string; moving: boolean;
+async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon, moving }: {
+  slide: Slide; index: number; total: number; look: string; art: string; postUrl: string; icon: string; moving: boolean;
   brand: { handle: string; colors: Record<string, string> };
 }): Promise<string[]> {
   const template = document.querySelector<HTMLTemplateElement>(`template#${CSS.escape(slide.type)}`);
@@ -34,7 +34,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} look-${look}${moving ? " moving" : ""}`;
+  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size === "tall" ? " tall" : ""}${moving ? " moving" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -82,6 +82,30 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
     if (typeof slide.crop === "string") img.style.setProperty("object-view-box", `inset(${slide.crop})`);
     unused.delete("focus");
     unused.delete("crop");
+    if (slide.size && slide.size !== "tall") problems.push('"size" can only be "tall", or left out');
+    unused.delete("size");
+  }
+  // Icons are our own files from engine/icons, so their markup is safe to use.
+  for (const el of stage.querySelectorAll<HTMLElement>("[data-icon]")) {
+    unused.delete("icon");
+    if (!slide.icon) el.remove();
+    else if (icon) el.innerHTML = icon;
+    else problems.push(`no icon called "${slide.icon}", choose one from engine/icons`);
+  }
+  // "7 in 10" draws 10 figures with 7 filled in.
+  for (const el of stage.querySelectorAll<HTMLElement>("[data-people]")) {
+    const [, some, all] = String(slide.count ?? "").match(/^(\d+) in (\d+)$/) ?? [];
+    if (!all || +some > +all || ![5, 10, 20, 100].includes(+all)) {
+      problems.push('"count" must be written like "7 in 10", out of 5, 10, 20 or 100');
+      continue;
+    }
+    el.dataset.of = all;
+    el.replaceChildren(...Array.from({ length: +all }, (_, n) => {
+      const figure = document.createElement("i");
+      if (n < +some) figure.className = "on";
+      figure.style.setProperty("--n", String(n * 10 / +all));
+      return figure;
+    }));
   }
   // Rows are "label | value". Bars are drawn to scale from zero; the values are what readers see.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-bars], [data-steps]")) {
@@ -93,6 +117,8 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
       problems.push(`"${name}" needs 2 to 6 rows written as "label | value"`);
       continue;
     }
+    if (slide.type === "compare" && rows.length !== 2) problems.push('"sides" needs exactly 2 rows');
+    if (slide.type === "flow" && rows.length > 4) problems.push('"steps" needs 2 to 4 rows');
     const numbers = rows.map((row) => parseFloat(row[1].replace(/[^\d.]/g, "")));
     if (el.dataset.bars && (numbers.some((n) => !(n >= 0)) || new Set(rows.map((row) => row[1].replace(/[\d.,\s]/g, ""))).size > 1)) {
       problems.push(`"${name}" values must be positive numbers in the same unit`);
@@ -115,6 +141,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
   }
   for (const name of unused) problems.push(`"${name}" is not used by the ${slide.type} slide`);
 
+  for (const footer of stage.querySelectorAll("footer")) if (!footer.textContent) footer.remove();
   for (const el of stage.querySelectorAll("[data-handle]")) el.textContent = brand.handle;
   for (const el of stage.querySelectorAll("[data-progress]")) {
     el.replaceChildren(...Array.from({ length: total }, (_, i) => {
@@ -131,6 +158,13 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, movi
   }
   await Promise.all([...stage.querySelectorAll("img")].map((img) =>
     img.decode().catch(() => problems.push(`image failed to load: ${img.getAttribute("src")}`))));
+
+  // A longer footer would run into the slide's design, such as the line on Progress Notes.
+  const footer = stage.querySelector<HTMLElement>("footer");
+  const line = footer && parseFloat(getComputedStyle(footer).lineHeight);
+  if (footer && !slide.image && [...footer.children].some((el) => el.getBoundingClientRect().height > line! * 2.5)) {
+    problems.push('"source" and "next" may take 2 lines at most, shorten one');
+  }
 
   // Text must stay inside [data-fit]. Headings may shrink to 65%; beyond that the copy needs shortening.
   for (const box of stage.querySelectorAll<HTMLElement>("[data-fit]")) {
@@ -168,6 +202,10 @@ async function main() {
   const postUrl = pathToFileURL(postDir).href + "/";
   const motion = process.argv[3] === "--motion" ? Number(process.argv[4]) : 0;
   if (process.argv[3] && !slides[motion - 1]) throw new Error(`--motion needs a slide number from 1 to ${slides.length}`);
+  const icon = (slide: Slide) => {
+    const path = join(root, "engine/icons", `${slide.icon}.svg`);
+    return typeof slide.icon === "string" && /^[a-z0-9-]+$/.test(slide.icon) && existsSync(path) ? readFileSync(path, "utf8") : "";
+  };
   const art = pathToFileURL(join(accountDir, "templates/art.svg")).href;
 
   const browser = await launch();
@@ -176,7 +214,7 @@ async function main() {
     await page.goto(pathToFileURL(join(root, "engine/templates/carousel.html")).href);
     await page.addStyleTag({ url: pathToFileURL(styles).href });
     if (motion) {
-      const found = await page.evaluate(buildSlide, { slide: slides[motion - 1], index: motion - 1, total: slides.length, look, art, brand, postUrl, moving: true });
+      const found = await page.evaluate(buildSlide, { slide: slides[motion - 1], index: motion - 1, total: slides.length, look, art, brand, postUrl, icon: icon(slides[motion - 1]), moving: true });
       if (found.length) throw new Error(`Nothing saved.\n${found.join("\n")}`);
       const frames = mkdtempSync(join(tmpdir(), "motion-"));
       try {
@@ -200,7 +238,7 @@ async function main() {
     const images: Buffer[] = [];
     const problems: string[] = [];
     for (const [index, slide] of slides.entries()) {
-      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, look, art, brand, postUrl, moving: false });
+      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, look, art, brand, postUrl, icon: icon(slide), moving: false });
       problems.push(...found.map((problem) => `Slide ${index + 1}: ${problem}`));
       images.push(await page.screenshot({ type: "jpeg", quality: 92 }));
     }

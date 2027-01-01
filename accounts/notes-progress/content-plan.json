@@ -1,6 +1,6 @@
 {
-  "postsPerWeek": 3,
-  "breakingPerWeekMax": 0,
+  "postsPerWeek": 7,
+  "breakingNews": false,
   "reelsPerWeek": 1,
   "postTime": "10:00",
   "timeZone": "America/New_York",
@@ -13,7 +13,11 @@
   },
   "weekly": {
     "Mon": "Psychology lesson",
+    "Tue": "Money habit",
     "Wed": "Productivity framework",
-    "Fri": "Career or life lesson"
+    "Thu": "Book or life lesson",
+    "Fri": "Career or life lesson",
+    "Sat": "Productivity or habit",
+    "Sun": "Psychology lesson"
   }
 }

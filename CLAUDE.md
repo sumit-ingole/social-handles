@@ -29,12 +29,12 @@ Each file in a post has one owner, enforced by `.claude/hooks/file-owner.mjs`.
 ## Content rules
 
 - Read `editorial-rules.md` before drafting. It covers sourcing, gossip and image rights.
-- Follow `design-system.md` for design. Only the art director agent changes templates.
+- Follow `design-system.md` for design. Plan each post as a first-time reader, by "The reader's journey". Only the art director agent changes templates.
 - Follow the account's `brand/brand.json` for colours, fonts and voice, and `content-plan.json` for topics.
 - Start each post from `engine/post-template` in a new `posts/YYYY/MM/YYYY-MM-DD-slug` folder.
 - Every factual claim needs a link in the post's `sources.md`.
 - The audience is global. Follow the global rules in `editorial-rules.md`, and ask Sumit about any restriction you are unsure of.
-- Use up to 5 hashtags.
+- Write full captions with 3 to 5 hashtags and 3 to 10 emojis. The rules are in `.claude/agents/writer.md`.
 - Watchlists are for topic ideas only. Never copy or repost media.
 - Never publish to Instagram without Sumit's explicit approval of that post.
 

@@ -1,0 +1,9 @@
+award badge-check ban banknote battery-charging bell-off bell bike book-open bot brain briefcase bug 
+building-2 calendar-check calendar camera car chart-line circle-alert circle-help clapperboard clock coffee 
+cpu credit-card database door-open dumbbell eye-off eye file-text film flag flame footprints gavel gift globe 
+goal graduation-cap hand-coins handshake headphones heart hourglass house key landmark laptop layers leaf 
+lightbulb link list-checks lock-open lock mail map-pin megaphone message-circle mic monitor-play moon 
+mountain music newspaper notebook-pen package pause pen-line phone piggy-bank plane play popcorn puzzle 
+repeat rocket scale school scissors search send server shield-check shopping-cart smartphone sparkles sprout 
+star sun target thumbs-down thumbs-up ticket timer trash-2 trending-down trending-up trophy tv user-check 
+user users video wallet wifi-off wrench zap

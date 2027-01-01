@@ -3,7 +3,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { photoLicences } from "./licences.ts";
+import { photoLicences, shareAlike } from "./licences.ts";
+import { styles } from "./styles.ts";
 
 const arg = process.argv[2];
 if (!arg) {
@@ -45,7 +46,14 @@ const caption = read("caption.txt").trim();
 if (!caption) problems.push("caption.txt is empty");
 if (caption.length > 2200) problems.push(`caption.txt is ${caption.length} characters, the limit is 2200`);
 const hashtags = caption.match(/(?<![\w&/])#[\p{L}\p{N}_]+/gu) ?? [];
-if (hashtags.length > 5) problems.push(`caption.txt has ${hashtags.length} hashtags, the limit is 5`);
+if (hashtags.length < 3 || hashtags.length > 5) problems.push(`caption.txt has ${hashtags.length} hashtags, use 3 to 5`);
+const lines = caption.split("\n");
+if (!/^#[\p{L}\p{N}_]+( #[\p{L}\p{N}_]+)*$/u.test(lines.at(-1)!) || lines.at(-1)!.split(" ").length !== hashtags.length) {
+  problems.push("caption.txt: put all the hashtags on the last line, and nothing else there");
+}
+if (lines[0].length > 125) problems.push(`caption.txt: the first line is ${lines[0].length} characters, the limit is 125`);
+const emojis = caption.match(/\p{RGI_Emoji}/gv) ?? [];
+if (emojis.length < 3 || emojis.length > 10) problems.push(`caption.txt has ${emojis.length} emojis, use 3 to 10`);
 
 // Every row in the Sources table needs a link.
 const sources = read("sources.md").split(/^# /m).find((part) => part.startsWith("Sources")) ?? "";
@@ -65,7 +73,7 @@ for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
     continue;
   }
   const proof = JSON.parse(read(`media/${file}.licence.json`));
-  if (!photoLicences.test(proof.licence)) problems.push(`media/${file}: licence "${proof.licence}" is not allowed`);
+  if (!photoLicences.test(proof.licence) && !shareAlike.test(proof.licence)) problems.push(`media/${file}: licence "${proof.licence}" is not allowed`);
   if (createHash("sha256").update(readFileSync(join(dir, "media", file))).digest("hex") !== proof.sha256) {
     problems.push(`media/${file} changed after its licence was checked`);
   }
@@ -74,8 +82,56 @@ for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
 for (const [i, slide] of slides.entries()) {
   if (!slide.image) continue;
   if (!existsSync(join(dir, slide.image))) problems.push(`Slide ${i + 1}: ${slide.image} is missing`);
-  if (!slide.credit) problems.push(`Slide ${i + 1}: the photo has no credit`);
+  if (!slide.credit) {
+    problems.push(`Slide ${i + 1}: the photo has no credit`);
+    continue;
+  }
+  if (!media.includes(`${slide.image.slice("media/".length)}.licence.json`)) continue;
+  const { taken, licence, title = "" } = JSON.parse(read(`${slide.image}.licence.json`));
+  // The year shows readers how old a photo is, so it can't pass for a picture of today's news.
+  // Wikimedia may give the upload date, so an earlier year is fine. A camera clock can also be wrong,
+  // so the year in the photo's own title counts too.
+  const year = taken?.match(/\b(19|20)\d\d\b/)?.[0];
+  const given: string[] = slide.credit.match(/\b(19|20)\d\d\b/g) ?? [];
+  if (year && !given.some((text) => text <= year || title.includes(text))) problems.push(`Slide ${i + 1}: the credit must give the photo's year, ${year} or earlier`);
+  const day = Date.parse(taken?.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
+  const fresh = Math.abs(Date.parse(post.scheduledFor) - day) < 3 * 24 * 60 * 60 * 1000;
+  if (post.breaking && !fresh && !slide.credit.startsWith("File photo:")) {
+    problems.push(`Slide ${i + 1}: this photo is older than the news, so its credit must start with "File photo:"`);
+  }
+  if (shareAlike.test(licence) && !slide.credit.includes(`Slide: ${licence}`)) {
+    problems.push(`Slide ${i + 1}: a share-alike photo needs "Slide: ${licence}" in the credit`);
+  }
 }
+
+// The reader's journey, from design-system.md: show more than we tell, and lead from each slide to the next.
+if (slides.length && (slides.length < 5 || slides.length > 8)) problems.push(`slides.json has ${slides.length} slides, use 5 to 8`);
+if (slides.length && slides.at(-1).type !== "outro") problems.push("The last slide must be an outro");
+const wordsOnly = (slide: any) => slide?.type === "list" || (slide?.type === "point" && !slide.icon);
+const wordy = slides.flatMap((slide: any, i: number) => wordsOnly(slide) ? [i + 1] : []);
+if (wordy.length > 2) problems.push(`Slides ${wordy.join(", ")} are words only, the limit is 2. Draw one, or give a point an icon`);
+for (const n of wordy) if (wordy.includes(n + 1)) problems.push(`Slides ${n} and ${n + 1} are both words only, show one as a picture`);
+const words = (text = "") => text.split(/\s+/).filter(Boolean).length;
+const seenNext = new Set<string>();
+for (const [i, slide] of slides.entries()) {
+  if (slide.type === "point" && words(slide.body) > 25) problems.push(`Slide ${i + 1}: the body has ${words(slide.body)} words, the limit is 25`);
+  if (slide.next) {
+    if (words(slide.next) > 6) problems.push(`Slide ${i + 1}: "next" has more than 6 words`);
+    if (seenNext.has(slide.next)) problems.push(`Slide ${i + 1}: "next" repeats an earlier one`);
+    seenNext.add(slide.next);
+  } else if (slide.type !== "cover" && i < slides.length - 2) {
+    problems.push(`Slide ${i + 1}: add "next", what the following slide answers`);
+  }
+}
+
+// The mixed style carries a photo on at least half the slides. A missing photo never blocks a post, but it needs a reason.
+if (!styles.includes(post.style)) problems.push(`post.json: style must be one of ${styles.join(", ")}`);
+const photos = slides.filter((slide: any) => slide.type === "photo").length;
+const wanted = Math.floor(slides.length / 2);
+if (post.style === "mixed" && photos < wanted && !post.fewPhotosReason) {
+  problems.push(`${photos} of ${slides.length} slides have a photo, the mixed style needs ${wanted}. Add photos, or give the reason in "fewPhotosReason" in post.json`);
+}
+
 const slidesDir = join(dir, "slides");
 const images = existsSync(slidesDir) ? readdirSync(slidesDir).filter((file) => file.endsWith(".jpg")) : [];
 if (images.length !== slides.length) problems.push(`${slides.length} slides written but ${images.length} rendered`);
@@ -87,5 +143,5 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`OK: ${slides.length} slides, ${caption.length} character caption, ${hashtags.length} hashtags, ${rows.length} sources`);
+  console.log(`OK: ${slides.length} slides, ${caption.length} character caption, ${hashtags.length} hashtags, ${emojis.length} emojis, ${rows.length} sources`);
 }

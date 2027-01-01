@@ -1,5 +1,17 @@
 # Design system
 
+## Post style
+
+Record it as `style` in `post.json`, so results can be compared.
+
+| Style | What it is | Used |
+|---|---|---|
+| `journey` | Polished wording, each slide answers the next question, charts and icons, few photos | Posts for 2 January 2027 |
+| `simple` | Everyday words, one fact per slide, a large photo on most slides | New-style posts for 1 January 2027 |
+| `mixed` | The wording and journey of the first, the large photos of the second, clear on the first read | Every planned post from 3 January 2027 |
+
+Use `mixed` unless Sumit asks otherwise. Fonts, colours and signatures are the same in all three. The writing rules are in `.claude/agents/writer.md`.
+
 Each account has a fixed signature, so people recognise it before reading the handle, and three looks, so the grid doesn't repeat itself.
 
 ## Fixed: never changes from post to post
@@ -27,11 +39,11 @@ The handle is always at the top left. Colours come only from the account's `bran
 
 - Pick the look that suits the topic, but never the same one twice in a row on an account. `npm run check` enforces this.
 - Covers in a big-type look need a title of 6 words or fewer. Other covers take up to 9.
-- Vary the slide types too: point, stat and list. Avoid three of the same type in a row.
+- Vary the slide types too. See "The reader's journey".
 
 ### Photo, chart and timeline slides
 
-Use one only when a picture, a comparison or a run of dates explains the point better than words.
+Show it when a picture, a comparison or a run of dates explains the point better than words.
 
 | | Current Byte | FlickBriefs | Progress Notes |
 |---|---|---|---|
@@ -43,6 +55,8 @@ Use one only when a picture, a comparison or a run of dates explains the point b
 - Bars share one colour. Mark at most one row's label with `*asterisks*` to make its bar stand out.
 - Bars and dots need 3 to 1 contrast with the slide. No red on yellow for FlickBriefs, and no orange bars on paper for Progress Notes.
 - Values stay in the text colour. Photo slides always show the credit.
+- Add `"size": "tall"` to a `photo` slide whenever the photo is good enough to carry it. The picture then fills about two thirds of the slide.
+- On a tall photo, keep the title to 7 words and the body to 14. A two-line title leaves room for one short line of body.
 
 ## Post recipes
 
@@ -61,8 +75,50 @@ Our own formats. Pick the one that suits the story, record it as `recipe` in `po
 | Progress Notes | `book-in-a-line` | A lesson from a book | The idea in our own words, where it fits, where it doesn't |
 
 - `cards` is each account's calling card: tickets, patch notes or a planning card. Use it at most once per post, near the end, as the slide worth saving.
-- One slide per post may move, as a silent 6-second clip.
-- Once a month, compare saves, shares, reach and follows by recipe, using `results` in `post.json`. Do more of what works after at least 4 posts of a recipe, and replace the weakest.
+- Once a month, compare results by recipe, using `results` in `post.json` (see "Style trial" in `workflow-plan.md`). Do more of what works after at least 4 posts of a recipe, and replace the weakest.
+
+## The reader's journey
+
+Plan every post as someone who has never heard of us, is half busy, and can leave at any swipe. Each slide must pay back the last swipe and give an honest reason for the next one.
+
+| Slide | What the reader is thinking | What the slide does |
+|---|---|---|
+| 1, cover | Is this for me? | One true, surprising or useful point, with a picture where it helps. Names the subject |
+| 2 | Why should I care? | The strongest fact or the effect on the reader, shown, not explained. Also works as an opening |
+| 3 to 4 | How? Since when? Compared with what? | One question per slide, answered with the picture that fits it |
+| Next to last but one | What's the catch? | The honest limit, or what is still unknown |
+| Next to last | What do I keep? | The slide worth saving: a card, checklist, dates or steps |
+| Last | What now? | One specific person to send it to, or one thing to do |
+
+- Before writing, list the questions a reader would ask, in order. Each becomes a slide. Cut any slide that answers a question nobody asks.
+- `next` at the foot of a slide names what the following slide answers, in up to 6 words. It must be answered straight away. Never "wait for it", "you won't believe" or "swipe".
+- Put the strongest material on slides 1 to 3. Never save the main fact for the end.
+- In the mixed style, a photo is on at least half the slides (3 of 7, 4 of 8), found by the image rules, with a tall photo wherever one is good enough. The other slides carry the argument: a chart, comparison, flow, timeline or cards. Use different photos, not one photo cropped twice.
+- If free photos are poor, pick another topic or angle first. If the topic is worth it anyway, give the reason in `fewPhotosReason` in `post.json`. `npm run check` enforces this.
+- Choose topics people in many countries know by name.
+- One idea per slide, readable in about 3 seconds. If it takes longer, draw it or split it.
+
+### Show it, don't tell it
+
+| The content is | Use |
+|---|---|
+| Amounts on one measure | `chart` |
+| "7 in 10 people" | `share`, only when the source gives a count out of 5, 10, 20 or 100 |
+| Before and after, two sides, two choices | `compare` |
+| How one thing leads to another, or how to do it | `flow` |
+| Dates | `timeline` |
+| One number that matters | `stat` |
+| A person, film, product or place | `photo`, by the image rules in `editorial-rules.md` |
+| Things to keep | `cards` |
+| A single point with no data | `point` with an `icon` from `engine/icons` that shows its meaning |
+
+- At most two slides per post may be words only (`list`, or `point` without an icon), and never two in a row. `npm run check` enforces this.
+- A picture must carry meaning. No icon that only decorates, and no chart for numbers the source doesn't compare.
+
+### Movement
+
+- Make one silent 6-second clip (`--motion`) when movement explains something: bars growing, steps in order, people filling in, or a slow move across a cover photo. Pick the slide that gains most. Skip it when nothing would be lost by standing still.
+- At most one per post. The still image must work alone, because automatic publishing handles images only for now.
 
 ## Standing out
 
