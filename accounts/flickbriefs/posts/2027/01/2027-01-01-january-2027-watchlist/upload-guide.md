@@ -6,16 +6,16 @@
 
 Button names can differ a little between phones.
 
-1. Save the 8 images to your phone, then open Instagram and check you are on @flickbriefs.
-2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap the images in this order:
-   1. 01.jpg: "Six Netflix dates for your January calendar"
+1. Save the 7 images and the clip to your phone, then open Instagram and check you are on @flickbriefs.
+2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap them in this order:
+   1. 01.mp4: "A heist, aliens and Squid Game"
    2. 02.jpg: "3 Body Problem starts season 2"
-   3. 03.jpg: "The Take plans a Manhattan bank heist"
-   4. 04.jpg: "Two series return in the same week"
-   5. 05.jpg: "Squid Game: The VIP Challenge"
+   3. 03.jpg: "The Take targets Manhattan's richest bank"
+   4. 04.jpg: "Two returns, two days apart"
+   5. 05.jpg: "VIPs join a new Squid Game contest"
    6. 06.jpg: "Just Picture It sees the future"
    7. 07.jpg: "Six tickets for January"
-   8. 08.jpg: "Save the dates, then check Netflix"
+   8. 08.jpg: "Which one are you watching first?"
 3. Keep the full portrait shape (4:5), so no text is cut off. Tap **Next**.
 4. Add no filter, text or stickers. If the order is wrong, hold an image and drag it. Tap **Next**.
 5. Music: **none**. Instagram says its song library is for [personal, non-commercial use](https://help.instagram.com/402084904469945), so skipping it is safest for the account. Never add a song to the files yourself.
@@ -24,7 +24,7 @@ Button names can differ a little between phones.
 8. Alt text, if you see it under accessibility or advanced settings: paste the lines below. It is optional.
 9. Check the account name and the first image once more, then tap **Share**.
 
-Optional: 01.mp4 is a silent moving version of image 1. You can select it in place of that image. Instagram doesn't allow music on a carousel with a video.
+01.mp4 is a silent 6-second clip that takes the place of image 1. If it won't upload, use 01.jpg instead. Instagram doesn't allow music on a carousel with a video.
 
 ## Caption to copy
 
@@ -42,11 +42,11 @@ Optional: 01.mp4 is a silent moving version of image 1. You can select it in pla
 
 🌍 Check Netflix in your country before you plan a night in. The articles don't say whether every title or date applies everywhere, and they don't give release times or time zones.
 
-Save the dates, send this to the person who shares your sofa, and follow @flickbriefs for more film and series news.
+Which one are you watching first? Save the dates, send this to the person who shares your sofa, and follow @flickbriefs for more film and series news.
 
 Sources: Netflix's own site, Tudum, in articles dated December 1 and December 30, 2026. This is our selection, not the full January lineup.
 
-Photos: Adam Chitayat (CC BY 4.0), SWinxy (CC BY 4.0), cropped.
+Photos: Adam Chitayat (CC BY 4.0), SWinxy (CC BY 4.0), Laviru Koruwakankanamge (CC BY 4.0), cropped.
 
 #Netflix #NewOnNetflix #3BodyProblem #BlueEyeSamurai #GinnyAndGeorgia
 ```
@@ -62,11 +62,11 @@ Hashtags: these fit the post, but Claude can't see Instagram's live trends. To c
 
 ## Alt text (optional)
 
-1. Photo slide. Watchlist. Six Netflix dates for your January calendar. Denzel Washington, pictured, stars in The Take on January 15.
-2. January 14. 3 Body Problem starts season 2. Netflix's January lineup has humanity preparing for an alien invasion. One scientist's mind holds a secret that might be the only hope for survival. No pressure.
-3. Photo slide. January 15. The Take plans a Manhattan bank heist. Daisy Edgar-Jones, pictured, stars with Denzel Washington and Robert Pattinson.
-4. Two series return in the same week. January 19: Blue Eye Samurai, season 2. January 21: Ginny & Georgia, season 4.
-5. January 27. Squid Game: The VIP Challenge. This is a new version of Squid Game: The Challenge. Netflix says eight VIP players with their own agenda join new contestants competing for a prize.
-6. January 29. Just Picture It sees the future. Millie Bobby Brown and Gabriel LaBelle play college students in this romantic dramedy. Their phones start showing photos from 10 years ahead. They are married with kids.
+1. Photo slide. New on Netflix: January 2027. A heist, aliens and Squid Game. Six dates to save. Denzel Washington, pictured, stars in The Take.
+2. January 14. 3 Body Problem starts season 2. Humanity prepares for an alien invasion. One scientist's mind holds a secret that might be the only hope. No pressure.
+3. Photo slide. January 15. The Take targets Manhattan's richest bank. Daisy Edgar-Jones, pictured, stars with Denzel Washington and Robert Pattinson.
+4. Two returns, two days apart. January 19: Blue Eye Samurai, season 2. Mizu takes her revenge to London. January 21: Ginny & Georgia, season 4. The Millers are broke again.
+5. 8. VIPs join a new Squid Game contest. Squid Game: The VIP Challenge, January 27. Netflix says they bring their own agenda.
+6. Photo slide. January 29. Just Picture It sees the future. Two students' phones show them married with kids. Millie Bobby Brown, pictured, stars.
 7. Six tickets for January. 14: 3 Body Problem. 15: The Take. 19: Blue Eye Samurai. 21: Ginny & Georgia. 27: Squid Game: The VIP Challenge. 29: Just Picture It.
-8. Save the dates, then check Netflix. Look up each title on Netflix in your country, because availability may differ. Then send this to the person who shares your sofa.
+8. Which one are you watching first? Send this to the person who shares your sofa. Check each title on Netflix in your country first.

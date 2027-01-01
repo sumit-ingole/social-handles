@@ -11,7 +11,7 @@
   - Licensed older films and series on the same page are left out on purpose.
   - Unopened support only: web search results from Variety agreed on 15 January (The Take) and 29 January (Just Picture It), and a search summary of other outlets agreed on the dates for 3 Body Problem, Ginny & Georgia and Squid Game: The VIP Challenge.
   - Source files: the two Netflix pages were read from text copies downloaded by the coordinating session on 31 December 2026.
-  - Images: two CC BY 4.0 photos are used (see Images and video). No Netflix artwork or trailer frames are used.
+  - Images: three CC BY 4.0 photos are used (see Images and video). No Netflix artwork or trailer frames are used.
 
 # Sources
 

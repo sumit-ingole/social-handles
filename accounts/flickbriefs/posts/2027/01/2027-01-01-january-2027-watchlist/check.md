@@ -2,38 +2,37 @@
 
 Result: PASS
 
-Third check, 31 Dec 2026. It covered only the slide 1 crop, wording and credit, and the brief in `sources.md`. Other results are carried over from the first two checks.
+Check of the rebuilt post, 1 January 2027, then a recheck of three fixes the same day: slide 4's next line, the photo count in `sources.md`, and the approval fields in `post.json`. Everything else is from the first pass.
 
-"Listing" is https://www.netflix.com/tudum/articles/new-on-netflix (30 Dec 2026). "Take page" is https://www.netflix.com/tudum/articles/the-take-release-date-cast-news (1 Dec 2026). Both were read as text copies downloaded from netflix.com on 31 Dec 2026, not opened live by the checker.
+Both Netflix pages and all three Wikimedia Commons pages opened through WebFetch, which returns a summary with short quotes, not the full page.
+
+"Listing" is https://www.netflix.com/tudum/articles/new-on-netflix (30 Dec 2026). "Take page" is https://www.netflix.com/tudum/articles/the-take-release-date-cast-news (1 Dec 2026).
 
 | Claim | Where | Verdict | Evidence |
 |---|---|---|---|
-| Six Netflix dates in January | Slides 1 and 7, caption | Confirmed | Six titles, each dated in Listing or Take page |
-| 14: 3 Body Problem | Slides 2 and 7, caption | Confirmed | Listing: January 14, Season 2 |
-| 15: The Take | Slides 1, 3 and 7 | Confirmed | Take page: "select theaters and coming to Netflix Jan. 15" |
-| 19: Blue Eye Samurai | Slides 4 and 7 | Confirmed | Listing: January 19, Season 2. One search summary said TVLine lists January 14, but TVLine could not be opened. Another summary gave January 19. Netflix's own date stands. |
-| 21: Ginny & Georgia | Slides 4 and 7 | Confirmed | Listing: January 21, Season 4 |
-| 27: Squid Game: The VIP Challenge | Slides 5 and 7 | Confirmed | Listing: January 27 |
-| 29: Just Picture It | Slides 6 and 7, caption | Confirmed | Listing: January 29 |
-| Synopses of 3 Body Problem, Squid Game: The VIP Challenge and Just Picture It | Slides 2, 5 and 6 | Confirmed | Listing |
-| Two series return in the same week | Slide 4 | Confirmed | January 19 and 21, 2027 are a Tuesday and a Thursday |
-| Washington, Edgar-Jones and Pattinson star; Manhattan bank heist | Slides 1 and 3 | Confirmed | Take page |
-| Meirelles directs, Kinberg wrote it; select theaters, countries not named | Caption | Confirmed | Take page |
-| Mizu takes her quest for revenge to London | Caption | Confirmed | Listing |
-| Articles are dated December 1 and 30, 2026, and don't settle country coverage, release times or time zones | Caption | Confirmed | Both pages |
-| Slide 1 photo: Denzel Washington, Toronto film festival, 2024 | Slide 1 | Matches the saved record | Licence record: Toronto International Film Festival, 10 Sep 2024 |
-| Slide 3 photo: Daisy Edgar-Jones, Met Gala, 2026 | Slide 3 | Matches the saved record | Licence record: named, 4 May 2026 |
-| Both photos are CC BY 4.0, by Adam Chitayat and SWinxy | Slides 1 and 3, caption | Matches the saved records | Both `.licence.json` files, `sources.md`, slide credits and caption agree. The caption also says "cropped". |
+| Six dates; a heist, aliens and Squid Game | Slide 1, caption | Confirmed | Listing (five titles), Take page (one) |
+| 14: 3 Body Problem, season 2; alien invasion; a scientist's secret | Slides 2 and 7, caption | Confirmed | Listing: "might be the only hope for survival" |
+| 15: The Take; Manhattan's richest bank | Slides 3 and 7, caption | Confirmed | Take page: "coming to Netflix Jan. 15", "robbing the richest bank in Manhattan". The Listing gives no date for it |
+| Washington, Pattinson and Edgar-Jones star | Slides 1 and 3, caption | Confirmed | Take page |
+| Meirelles directs, Kinberg wrote it; select theaters, no countries named | Caption | Confirmed | Take page |
+| 19: Blue Eye Samurai, season 2; Mizu's revenge quest goes to London | Slides 4 and 7, caption | Confirmed | Listing |
+| 21: Ginny & Georgia, season 4; the Millers are broke again | Slides 4 and 7, caption | Confirmed | Listing: "the Millers are broke again" |
+| Two returns, two days apart | Slide 4 | Confirmed | January 19 and 21 |
+| 27: Squid Game: The VIP Challenge; eight VIPs with their own agenda | Slides 4 (next line), 5 and 7, caption | Confirmed | Listing: "eight VIP players strategizing toward their own agenda" |
+| 29: Just Picture It; two students' phones show them married with kids | Slides 6 and 7, caption | Confirmed | Listing |
+| Millie Bobby Brown and Gabriel LaBelle star | Slide 6, caption | Confirmed | Listing |
+| Article dates; no country list, release times or time zones | Caption | Confirmed | Both pages |
+| New photo: Millie Bobby Brown, fan convention, 2023, CC BY 4.0 | Slide 6, caption | Confirmed | Commons page: Stranger Things convention in Paris, 30 April 2023, by Laviru Koruwakankanamge. Licence record, slide credit and caption agree |
+| Denzel Washington, Toronto, 2024, CC BY 4.0 | Slide 1, caption | Confirmed | Commons page: 10 September 2024, by Adam Chitayat |
+| Daisy Edgar-Jones, Met Gala, 2026, CC BY 4.0 | Slide 3, caption | Confirmed | Commons page: 4 May 2026, by SWinxy |
 
 Other checks:
 
-- Slide 1 was viewed: only Denzel Washington is visible, the text says "pictured", and the credit gives the event and year.
-- The brief in `sources.md` now lists the two CC BY 4.0 photos and notes the crop.
-- The names of the people pictured rest on the licence records. The Wikimedia Commons pages could not be opened live.
-- Two searches in the first check surfaced no delay. Only search summaries were seen.
-- Language: no spelling or grammar errors found.
-
-For Sumit at review: no source confirms the dates country by country. Slide 7 says dates may differ, and slide 8 and the caption tell readers to check locally.
+- All 8 rendered slides were viewed in the first pass. After the new render, only slide 4 was viewed again. Each photo shows one person, and its words and credit don't pass it off as a film still. Who is pictured rests on the Commons descriptions.
+- No posters, stills or clips. No language errors. The 5 hashtags fit, and the 9 emojis are signposts.
+- One search showed no date change. TVLine and What's on Netflix could not be opened. From the earlier check: a search summary said TVLine lists Blue Eye Samurai on January 14. Netflix's own page says January 19.
+- No source confirms the dates country by country. Slides 7 and 8 and the caption tell readers this or ask them to check.
+- `post.json` is at `review` with `approvedBySumit: false`, so this version still needs Sumit's approval.
 
 ## Problems
 
