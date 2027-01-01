@@ -1,7 +1,9 @@
 [
-  { "type": "cover", "kicker": "How we work", "title": "Gossip, but *checked* first" },
-  { "type": "point", "kicker": "Rule one", "title": "We say *who* reported it", "body": "Every story names its source: an interview, the person's own post, a studio or a named outlet.", "source": "Sample slide. Real posts name their source here." },
-  { "type": "stat", "value": "2", "title": "outlets before we post", "body": "They must have reported it independently. One official statement also counts." },
-  { "type": "list", "title": "What we *leave out*", "items": ["Health and pregnancy rumors", "Leaked chats and photos", "Anything about children"] },
-  { "type": "outro", "title": "Send this to your *movie group*", "body": "New briefs every Monday, Wednesday and Friday." }
+  {"type": "cover", "kicker": "Watchlist", "title": "Six Netflix dates for *January*"},
+  {"type": "point", "icon": "hourglass", "kicker": "January 14", "title": "*3 Body Problem* starts season 2", "body": "Humanity prepares for an alien invasion. One scientist's mind holds a secret that might save us.", "source": "Netflix Tudum, December 30, 2026", "next": "Two returns in one week"},
+  {"type": "compare", "title": "Two returns, *one week*", "sides": ["January 19 | Blue Eye Samurai, season 2", "January 21 | Ginny & Georgia, season 4"], "source": "Netflix Tudum, December 30, 2026", "next": "Eight VIPs want to win"},
+  {"type": "share", "count": "8 in 20", "title": "Share slide *sample*", "measure": "Use this only when the source gives a count out of 5, 10, 20 or 100.", "source": "Sample numbers, not a real claim", "next": "The one about the future"},
+  {"type": "point", "icon": "smartphone", "kicker": "January 29", "title": "*Just Picture It* sees the future", "body": "Two college students' phones show photos from 10 years ahead. They are married with kids.", "source": "Netflix Tudum, December 30, 2026", "next": "All six, on one slide"},
+  {"type": "cards", "title": "Six tickets for *January*", "cards": ["14 | 3 Body Problem", "15 | The Take", "19 | Blue Eye Samurai", "21 | Ginny & Georgia", "27 | Squid Game: The VIP Challenge", "29 | Just Picture It"], "source": "Netflix Tudum, December 2026. Dates may differ by country."},
+  {"type": "outro", "title": "Send this to your *sofa partner*", "body": "Pick one date together. Check each title on Netflix in your country first."}
 ]

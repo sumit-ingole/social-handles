@@ -93,3 +93,24 @@ ol.cards li {
 ol.cards li:nth-child(4n + 2), ol.cards li:nth-child(4n + 3) { background: var(--background); color: var(--surface); }
 ol.cards b { font: 850 112px/1 "Archivo"; font-stretch: 62%; text-align: center; }
 ol.cards span { align-self: stretch; display: flex; align-items: center; padding: 16px 14px 16px 24px; border-left: 5px dashed currentColor; font: 800 46px/1 "Archivo"; font-stretch: 66%; text-transform: uppercase; }
+
+/* Compare, flow, icon, share and next: solid panels cut on the clapper's slant, and people as cinema seats. */
+#stage.chart { --ink: var(--text); --paper: var(--surface); }
+.look-dark.chart#stage { --ink: var(--surface); --paper: var(--text); }
+:is(ol.sides, ol.flow) b, .next { font-family: "Archivo"; font-weight: 850; font-stretch: 62%; text-transform: uppercase; }
+:is(ol.sides, ol.flow) span { display: block; }
+:is(ol.sides, ol.flow) mark { color: inherit; }
+:is(ol.sides, ol.flow) li:is(li, :last-child) { border: 0; color: var(--paper); }
+ol.sides { gap: 0; }
+ol.sides li { margin-right: -22px; padding-right: 84px; background: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 64px) 100%, 0 100%); }
+ol.sides li:last-child { margin: 0 0 0 -22px; padding-left: 92px; clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%); }
+ol.sides b { font-size: 92px; line-height: 0.92; }
+ol.flow li:is(li, :last-child) { isolation: isolate; padding-inline: 44px; background: none; }
+ol.flow li::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-8deg); background: var(--ink); }
+ol.flow li:last-child::before { background: var(--key); }
+ol.flow li:not(:last-child)::after { bottom: -48px; background: var(--ink); }
+ol.flow b { font-size: 64px; line-height: 1; }
+.next { font-size: 34px; line-height: 1.1; }
+.icon { width: 320px; padding-inline: 80px; color: var(--accent); clip-path: polygon(60px 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
+.people i { border: 0; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.5 11V6a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v5M2 11h3.5v4h13v-4H22v10H2z%22/%3E%3C/svg%3E") center / contain no-repeat; }
+.people .on { background: var(--bar); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.5 12V6a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v6zM2 11h3.5v4h13v-4H22v10H2z%22/%3E%3C/svg%3E"); }
