@@ -112,3 +112,9 @@ ol.flow li:not(:last-child)::after { bottom: -46px; width: 50px; height: 30px; m
 .next::after { width: 24px; height: 30px; margin-left: 14px; vertical-align: -5px; mask: none; clip-path: polygon(0 0, 8px 0, 8px 6px, 16px 6px, 16px 12px, 100% 12px, 100% 18px, 16px 18px, 16px 24px, 8px 24px, 8px 100%, 0 100%); }
 .icon { background: var(--background); clip-path: polygon(0 52px, 26px 52px, 26px 26px, 52px 26px, 52px 0, 100% 0, 100% 208px, 234px 208px, 234px 234px, 208px 234px, 208px 100%, 0 100%); }
 .people i { border-width: 5px; }
+
+/* Scene: drawings on the look's ground. Video: a byte-blue panel with a stepped edge wipes between scenes. */
+.look-night.scene#stage { --ground: var(--primary); --ink: var(--surface); }
+.look-alert.scene#stage { --ground: var(--accent); }
+.drawing .big { font-family: "Space Grotesk"; letter-spacing: -0.03em; }
+.wipe { --wipe: var(--background); clip-path: polygon(0 0, 92% 0, 92% 12.5%, 96% 12.5%, 96% 25%, 92% 25%, 92% 37.5%, 96% 37.5%, 96% 50%, 92% 50%, 92% 62.5%, 96% 62.5%, 96% 75%, 92% 75%, 92% 87.5%, 96% 87.5%, 96% 100%, 0 100%); }

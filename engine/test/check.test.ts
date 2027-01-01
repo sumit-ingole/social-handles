@@ -34,6 +34,27 @@ test("a mixed post has a photo on half its slides, or says why not", () => {
   assert.match(style({}, 3), /style must be one of/);
 });
 
+test("a house post has photos or drawings on half its slides, and some of each", () => {
+  const run = (types: string[], post = {}, video: object[] = []) => {
+    const dir = mkdtempSync(join(tmpdir(), "check-"));
+    try {
+      writeFileSync(join(dir, "post.json"), JSON.stringify({ style: "house", ...post }));
+      writeFileSync(join(dir, "slides.json"), JSON.stringify(types.map((type) => ({ type }))));
+      if (video.length) writeFileSync(join(dir, "video.json"), JSON.stringify(video));
+      return spawnSync(process.execPath, [resolve("engine/src/check.ts"), dir], { encoding: "utf8" }).stderr;
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
+  };
+  assert.doesNotMatch(run(["photo", "scene", "scene", "chart", "cards", "outro"]), /house style needs|No slide has/);
+  assert.match(run(["photo", "scene", "chart", "chart", "cards", "outro"]), /2 of 6 slides .* needs 3/);
+  assert.match(run(["scene", "scene", "scene", "chart", "cards", "outro"]), /No slide has a photo/);
+  assert.match(run(["photo", "photo", "photo", "chart", "cards", "outro"]), /No slide has a drawing/);
+  assert.doesNotMatch(run(["photo", "photo", "photo", "chart", "cards", "outro"], { noSceneReason: "Breaking news" }), /No slide has a drawing/);
+  const video = run(["photo", "outro"], {}, [{ type: "scene", seconds: 5 }]);
+  for (const message of [/lasts 5 seconds/, /last scene must be an outro/, /isn't rendered/, /add "show"/]) assert.match(video, message);
+});
+
 function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", breaking = false, source = "", caption = "", creditDateReason = "" } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "check-"));
   try {

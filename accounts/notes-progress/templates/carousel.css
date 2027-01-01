@@ -133,3 +133,17 @@ ol.flow li:not(:last-child)::after { bottom: -47px; width: 38px; height: 38px; m
 .next { align-self: flex-end; } /* drops below the line when the source takes 2 lines */
 .icon { border-radius: 50%; padding: 62px; color: var(--background); }
 .people i { border-width: 5px; border-radius: 50%; }
+
+/* Scene: the drawing stands clear above the line. Video: the line runs along the foot of the frame. */
+#stage.scene { --ground: var(--background); --key: var(--primary); }
+.scene section { height: auto; flex: 1; margin-bottom: 176px; }
+.scene:not(.video) .drawing { width: 715px; height: 560px; margin: 30px auto 0; }
+.scene h2 { font-size: 66px; }
+.scene .body { font-size: 36px; }
+.scene mark { text-decoration-thickness: 9px; text-underline-offset: 9px; }
+.drawing .big { font-family: "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 0; }
+#stage.video::before { inset: auto 0 0; height: 1350px; translate: 0 90px; }
+.video.outro#stage::after { top: 1430px; }
+.video.scene section { margin-bottom: 20px; }
+.video.scene h2 { font-size: 92px; }
+.wipe { --wipe: var(--accent); border-radius: 0 50% 50% 0 / 0 50% 50% 0; }

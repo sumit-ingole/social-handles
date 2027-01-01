@@ -16,6 +16,18 @@
   <footer><span><span data-slot="source" data-optional></span><span class="credit" data-slot="credit"></span></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
+<!-- Our own animated drawing of the point, from the post's art folder. Large, with a short title under it. -->
+<template id="scene" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <figure class="drawing" data-drawing="drawing"></figure>
+  <section data-fit>
+    <p class="kicker" data-slot="kicker" data-optional></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body" data-optional></p>
+  </section>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
 <template id="chart">
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>

@@ -15,11 +15,13 @@ const caption = read(join(dir, "caption.txt")).trim();
 const { handle } = JSON.parse(read(join(import.meta.dirname, "../../accounts", post.account, "brand/brand.json")));
 const clip = existsSync(join(dir, "motion")) ? readdirSync(join(dir, "motion")).find((file) => file.endsWith(".mp4")) : undefined;
 
+const explainer = existsSync(join(dir, "video/explainer.mp4"));
+
 const plain = (text: string) => text.replaceAll("*", "").replace(/\s+/g, " ").trim();
 const time = (timeZone: string) => new Date(post.scheduledFor).toLocaleString("en-US", { timeZone, weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
 const sentence = (text: string) => /[.!?]$/.test(text) ? text : `${text}.`;
 // The words on the slide, so people using a screen reader get the same content.
-const alt = (slide: any) => [slide.image && "Photo slide", slide.kicker, slide.value, slide.count, slide.title, slide.body, slide.measure,
+const alt = (slide: any) => [slide.image && "Photo slide", slide.show && `Illustration: ${slide.show}`, slide.kicker, slide.value, slide.count, slide.title, slide.body, slide.measure,
   ...(slide.items ?? slide.bars ?? slide.steps ?? slide.sides ?? slide.cards ?? []).map((row: string) => row.replace(" | ", ": "))]
   .filter(Boolean).map((text) => sentence(plain(text))).join(" ");
 
@@ -43,6 +45,16 @@ ${slides.map((slide: any, i: number) => `   ${i + 1}. ${clip && Number.parseInt(
 9. Check the account name and the first image once more, then tap **Share**.
 ${clip ? `
 ${clip} is a silent 6-second clip that takes the place of image ${Number.parseInt(clip)}. If it won't upload, use ${clip.replace("mp4", "jpg")} instead. Instagram doesn't allow music on a carousel with a video.
+` : ""}${explainer ? `
+## The explainer video
+
+explainer.mp4 tells the same story as a short, silent, vertical video. Post it as a Reel at least 4 hours after the carousel.
+
+1. Tap **Create (+)**, **Reel**, and choose explainer.mp4. Tap **Next**.
+2. Sound: leave it silent, record your own voice over it, or use a track from Meta's Sound Collection. Never use the song library.
+3. Cover: pick a frame from the first scene, once its drawing is complete.
+4. Caption: the first two paragraphs of the caption below, then its hashtag line.${/Photos?:/.test(caption) ? " Keep the photo credit line if the video shows a photo." : ""}
+5. Check the account name, then tap **Share**.
 ` : ""}
 ## Caption to copy
 

@@ -137,3 +137,36 @@ ol.cards b { display: block; }
 .moving :is(ol.sides li, ol.flow li) { animation: rise 0.6s calc(0.7s + var(--n) * 0.7s) both; }
 .moving .people i { animation: rise 0.35s calc(0.7s + var(--n) * 0.18s) both; }
 .moving .art { animation: rise 0.9s 0.5s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* Scene: our own drawing on top, the point below it. --ground and --ink are the slide's own two colours. */
+#stage.scene { --ground: var(--surface); --ink: var(--text); }
+.drawing { flex: none; width: 920px; height: 720px; margin-top: 24px; }
+.drawing svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.drawing text { font: 700 34px "Inter"; fill: currentColor; }
+.drawing * { transform-box: fill-box; transform-origin: center; }
+.scene section { margin: 20px 0; gap: 18px; justify-content: flex-start; }
+.scene h2 { font-size: 72px; }
+.scene .body { font-size: 38px; line-height: 1.32; }
+
+/* Video: 1080x1920. Words first, drawing in the middle. The top 200px and bottom 300px stay clear, where Instagram puts its buttons. */
+#stage.video { height: 1920px; padding-top: 200px; padding-bottom: 300px; }
+.video .next { display: none; }
+.video.scene section { order: 1; padding-bottom: 16px; flex: none; height: 400px; margin: 20px 0 10px; justify-content: flex-end; }
+.video .drawing { order: 2; width: 1000px; height: 783px; margin: 20px -40px 0; }
+.video footer { order: 3; margin-top: auto; }
+.video.scene h2 { font-size: 104px; }
+.video .body { font-size: 44px; }
+.video.photo .shot, .video.photo.tall .shot { top: 0; height: 1180px; }
+.video.photo.tall section { flex: none; height: 360px; margin: auto 0 20px; }
+.video.photo footer { margin-top: 0; }
+.video.chart:not(.scene) section { flex: 1; height: auto; gap: 56px; }
+.video .bars { font-size: 46px; }
+/* The first frame is what people see before it plays, so its words are there from the start. */
+.video:not(:has(.wipe.open)) :is(.kicker, h2, .body) { animation: none; }
+.video.photo.tall h2 { font-size: 100px; }
+.video.outro section { height: 640px; }
+.wipe { position: absolute; z-index: 5; inset: 0 -240px; background: var(--wipe, var(--primary)); }
+.wipe.open { animation: wipe-open 0.4s cubic-bezier(.6, 0, .3, 1) both; }
+.wipe.close { animation: wipe-close 0.3s calc(var(--length) - 0.3s) cubic-bezier(.6, 0, .3, 1) both; }
+@keyframes wipe-open { from { transform: var(--wipe-shape, none); } to { transform: translateX(110%) var(--wipe-shape, translateX(0)); } }
+@keyframes wipe-close { from { transform: translateX(-110%) var(--wipe-shape, translateX(0)); } to { transform: var(--wipe-shape, none); } }

@@ -15,3 +15,7 @@ dist/
 
 # macOS
 .DS_Store
+
+# Sample videos can be rendered again with --video and --motion
+engine/examples/*/video/
+engine/examples/*/motion/

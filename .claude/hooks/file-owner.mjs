@@ -8,12 +8,13 @@ const post = "accounts/[\\w-]+/posts/\\d{4}/\\d{2}/[\\w-]+/";
 const owns = {
   researcher: new RegExp(`^${post}sources\\.md$`),
   writer: new RegExp(`^${post}(slides\\.json|caption\\.txt)$`),
+  illustrator: new RegExp(`^${post}(art/[\\w-]+\\.svg|video\\.json)$`),
   designer: /^(?!)/, // renders only
   "art-director": /^(design-system\.md|accounts\/[\w-]+\/templates\/[\w.-]+)$/,
   verifier: new RegExp(`^${post}check\\.md$`),
 };
-const renderOnly = new RegExp(`^npm run (-s )?render -- (${post.slice(0, -1)}|engine/examples/[\\w-]+)/?$`);
-const mayRender = ["designer", "art-director"];
+const renderOnly = new RegExp(`^npm run (-s )?render -- (${post.slice(0, -1)}|engine/examples/[\\w-]+)/?( --(video|(motion|peek) \\d{1,2}))?$`);
+const mayRender = ["designer", "illustrator", "art-director"];
 
 const block = (message) => {
   console.error(message);
