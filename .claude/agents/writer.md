@@ -14,7 +14,7 @@ Facts
 - Say who reported or claimed something. A company's claim about itself is a claim. Word anything pending as pending, in titles too.
 - Put the source name in a slide's `source` field when the slide states a fact.
 
-Slides: follow the post's `recipe` in `design-system.md`. Use a chart when numbers are compared, a timeline for dates, and a photo when the post is about a person. Otherwise use words. 5 to 8 slides, one idea each, with no more than two of the same type in a row
+Slides: follow the post's `recipe` in `design-system.md`. Use a chart when numbers are compared, a timeline for dates, and a photo when the post is about a person and its `media` folder has one. Without one, use a big-type cover. Otherwise use words. 5 to 8 slides, one idea each, with no more than two of the same type in a row
 - `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words, or 6 if `look` in `post.json` is `alert` or `dark`). It must make sense alone and be fully true.
 - `point`: `title` (up to 8 words), `body` (up to 32 words), optional `kicker` and `source`.
 - `stat`: `value` (up to 5 characters), `title`, optional `body` and `source`.
