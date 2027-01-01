@@ -47,6 +47,15 @@ Checked on 1 January 2027, from summaries of the rulings, not the full judgments
 - Instagram itself [recommends reposting](https://help.instagram.com/1800814370401535/) for other people's content, because the owner keeps the credit.
 - Bollywood Hungama's own event photos on Wikimedia Commons are free to use with credit and a link to the photo's page on its site, but [not posters or screenshots](https://commons.wikimedia.org/wiki/Template:BollywoodHungama) from its site.
 
+### Keeping the account safe
+
+Sumit's priority is that no account gets blocked. Other pages posting clips doesn't make it safe: we can't see who has permission or who has been reported.
+
+- After a copyright report Instagram can remove a post without asking first, and [may disable an account](https://help.instagram.com/1445818549016877) that infringes repeatedly. It can also [stop an account posting for a while](https://transparency.meta.com/reports/intellectual-property/protecting-intellectual-property-rights/).
+- Safe ways to show official content, best first: [repost](https://help.instagram.com/1743992069496286/) the studio's or star's own post, share it to our Story, or get the owner's permission [in writing](https://help.instagram.com/354736791367645) before uploading it. Keep permission messages out of this public repo.
+- Repost only from the official account, never from a fan or news page. Keep reposts fewer than our own posts.
+- If a post is ever reported or removed, stop using that kind of material and tell Sumit the same day.
+
 ## Keeping evidence
 
 This repo is public, so storing something here is publishing it.
