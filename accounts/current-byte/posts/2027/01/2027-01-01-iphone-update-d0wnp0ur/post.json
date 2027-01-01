@@ -1,0 +1,27 @@
+{
+  "account": "current-byte",
+  "slug": "iphone-update-d0wnp0ur",
+  "pillar": "AI news",
+  "format": "carousel",
+  "look": "night",
+  "style": "simple",
+  "recipe": "explain-it",
+  "status": "published",
+  "breaking": true,
+  "scheduledFor": "2027-01-01T12:30:00-05:00",
+  "publishedUrl": "https://www.instagram.com/p/Dhp4pDgHoAI/",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
