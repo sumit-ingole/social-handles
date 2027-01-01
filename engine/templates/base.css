@@ -45,7 +45,7 @@ h1, h2, .value { text-wrap: balance; }
 .body { text-wrap: pretty; }
 .kicker { font-size: 36px; font-weight: 600; line-height: 1.2; }
 mark { background: none; color: inherit; }
-footer { font-size: 28px; line-height: 1.35; padding-top: 28px; border-top: 3px solid currentColor; }
+footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 36px; font-size: 28px; line-height: 1.35; padding-top: 28px; border-top: 3px solid currentColor; }
 
 ul { list-style: none; }
 li { padding: 30px 0; border-top: 3px solid currentColor; }
@@ -57,6 +57,15 @@ li:last-child { padding-bottom: 0; }
 .cover section, .outro section { flex: none; height: 640px; margin: 60px 0 0; justify-content: flex-start; }
 .art { position: absolute; }
 
+/* The "next" line says what the following slide answers. It sits at the bottom right, where the thumb swipes. */
+.next { flex: none; max-width: 420px; margin-left: auto; font-size: 30px; line-height: 1.25; font-weight: 700; text-align: right; }
+.next::after { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-left: 0.3em; vertical-align: -0.2em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14M12 5l7 7-7 7%22/%3E%3C/svg%3E") center / contain no-repeat; }
+.credit { display: block; }
+
+/* Icon: one large drawing that shows the point before the words are read. */
+.icon { align-self: flex-start; width: 260px; height: 260px; padding: 50px; background: var(--primary); color: var(--surface); }
+.icon svg { display: block; width: 100%; height: 100%; }
+
 /* Photo: the picture fills the top, the words sit below. The credit is always on the slide. */
 .shot { position: absolute; inset: 0 0 auto; height: 760px; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
@@ -64,7 +73,7 @@ li:last-child { padding-bottom: 0; }
 .photo section { flex: none; height: 430px; margin: auto 0 24px; justify-content: flex-start; gap: 24px; }
 .photo h2 { font-size: 88px; }
 .photo .body { font-size: 42px; }
-.photo footer { display: flex; flex-direction: column; font-size: 24px; padding-top: 20px; margin: 0; }
+.photo footer { font-size: 24px; padding-top: 20px; margin: 0; }
 
 /* Bar chart: one measure, one colour, every bar from zero. */
 .measure { font-size: 36px; line-height: 1.35; }
@@ -82,6 +91,30 @@ li:last-child { padding-bottom: 0; }
 .steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 27px; bottom: -27px; width: 6px; background: currentColor; }
 .steps b { display: block; font-size: 52px; line-height: 1.15; font-weight: 700; }
 
+/* Compare: two sides of one thing. The second side is the one that matters, so it is filled in. */
+ol.sides { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+ol.sides li { padding: 36px 32px; min-height: 380px; border: 5px solid currentColor; }
+ol.sides li:last-child { padding: 36px 32px; background: var(--key); border-color: var(--key); color: var(--surface); }
+ol.sides b { display: block; margin-bottom: 20px; font-size: 54px; line-height: 1.05; }
+ol.sides span { font-size: 40px; line-height: 1.3; }
+
+/* Share: a count of people or things, drawn one by one. */
+.share section { gap: 32px; }
+.share .value { font-size: 190px; line-height: 0.9; }
+.people { display: grid; gap: 14px; grid-template-columns: repeat(10, 1fr); }
+.people[data-of="5"] { grid-template-columns: repeat(5, 1fr); max-width: 620px; }
+.people[data-of="100"] { grid-template-columns: repeat(20, 1fr); gap: 10px; }
+.people i { aspect-ratio: 1; border: 4px solid currentColor; }
+.people .on { background: var(--bar, currentColor); border-color: var(--bar, currentColor); }
+
+/* Flow: how one thing leads to the next. */
+ol.flow { list-style: none; display: grid; gap: 52px; }
+ol.flow li { position: relative; padding: 26px 32px; border: 5px solid currentColor; }
+ol.flow li:last-child { padding: 26px 32px; background: var(--key); border-color: var(--key); color: var(--surface); }
+ol.flow li:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: -51px; width: 44px; height: 44px; margin-left: -22px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5v14M19 12l-7 7-7-7%22/%3E%3C/svg%3E") center / contain no-repeat; }
+ol.flow b { display: block; font-size: 48px; line-height: 1.15; }
+ol.flow span { font-size: 38px; line-height: 1.3; }
+
 /* Cards: rows of "label | text". Each account gives them its own shape, so this slide is its calling card. */
 ol.cards { list-style: none; display: grid; gap: 22px; }
 ol.cards li { padding: 0; border: 0; }
@@ -96,4 +129,7 @@ ol.cards b { display: block; }
 .moving :is(.body, .measure) { animation-delay: 0.55s; }
 .moving .bars i { animation: grow 1.1s calc(0.7s + var(--n) * 0.25s) cubic-bezier(.2, .8, .2, 1) both; }
 .moving :is(.bars :is(span, b), .steps li, ol.cards li) { animation: rise 0.6s calc(0.6s + var(--n) * 0.3s) both; }
+.moving .icon { animation: rise 0.7s both; }
+.moving :is(ol.sides li, ol.flow li) { animation: rise 0.6s calc(0.7s + var(--n) * 0.7s) both; }
+.moving .people i { animation: rise 0.35s calc(0.7s + var(--n) * 0.18s) both; }
 .moving .art { animation: rise 0.9s 0.5s cubic-bezier(.2, .8, .2, 1) both; }

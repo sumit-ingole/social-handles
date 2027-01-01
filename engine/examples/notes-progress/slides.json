@@ -1,7 +1,9 @@
 [
-  { "type": "cover", "kicker": "Habits", "title": "Make the first step *too small* to skip" },
-  { "type": "point", "kicker": "Try this", "title": "Shrink it until it feels *easy*", "body": "Want to read more? Open the book and read one page. Stopping there still counts as done." },
-  { "type": "stat", "value": "1", "title": "page is enough for today", "body": "On a good day you'll read more. On a bad day you still kept the habit." },
-  { "type": "list", "title": "Three *small starts*", "items": ["Put your shoes on and step outside", "Write one sentence", "Clear one corner of the desk"], "source": "Sample slide. Real posts name their source here." },
-  { "type": "outro", "title": "Save this for a *slow day*", "body": "One usable idea every Monday, Wednesday and Friday." }
+  {"type": "cover", "kicker": "Fresh starts", "title": "January 1 isn't your *only* start date"},
+  {"type": "chart", "title": "The new year came *last*", "measure": "Rise in the chance of a gym visit, compared with baseline", "bars": ["New semester | 47.1%", "*New week* | 33.4%", "New month | 14.4%", "New year | 11.6%"], "source": "Dai, Milkman and Riis, 2014. One US university.", "next": "Does the name matter?"},
+  {"type": "compare", "title": "Same date, *two names*", "sides": ["Third Thursday in March | 7.23% picked it for a goal reminder", "First day of spring | 25.61% picked it"], "source": "Dai, Milkman and Riis, 2015. 165 people.", "next": "The catch"},
+  {"type": "point", "icon": "door-open", "kicker": "The limit", "title": "Starting is *only the first part*", "body": "The studies show people starting. They don't show that anyone reached a goal.", "source": "Dai, Milkman and Riis, 2014 and 2015", "next": "So plan one step more"},
+  {"type": "flow", "title": "Make the start *carry on*", "steps": ["Pick a date | Next Monday will do", "Shrink the step | Walk for ten minutes", "Plan for a miss | Pick another date"], "source": "Our suggestion, not a study result", "next": "Your card to save"},
+  {"type": "cards", "title": "Your *fresh start* card", "cards": ["My start date | Next Monday", "My first step | Walk for ten minutes", "If I miss a day | I pick another date"], "source": "An example. Save it and write your own."},
+  {"type": "outro", "title": "Save the card for *next Sunday*", "body": "Fill in your three lines the evening before your week starts."}
 ]

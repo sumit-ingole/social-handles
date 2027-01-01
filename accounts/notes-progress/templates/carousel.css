@@ -106,3 +106,19 @@ ol.cards { gap: 0; padding: 14px 44px 34px; border: 6px solid var(--text); borde
 ol.cards li { padding: 22px 0 10px; border-bottom: 4px solid var(--accent); }
 ol.cards b { font-size: 32px; line-height: 1.3; font-weight: 600; color: var(--primary); }
 ol.cards span { font: 600 50px/1.25 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 0; }
+
+/* Compare, flow, icon, share and next: round and soft like the line. Filled shapes take paper-coloured text, as tan is too weak. */
+:is(ol.sides, ol.flow) b, .next { font-family: "Fraunces"; font-weight: 640; font-variation-settings: "SOFT" 100, "WONK" 0; letter-spacing: -0.015em; }
+:is(ol.sides, ol.flow) span { display: block; }
+:is(ol.sides, ol.flow) li:last-child { color: var(--background); }
+:is(ol.sides, ol.flow) mark { text-decoration-thickness: 6px; text-underline-offset: 8px; }
+ol.sides li { border-width: 6px; border-radius: 56px; }
+ol.sides li:is(li, :last-child) { padding: 44px 36px; }
+ol.sides b { font-size: 58px; }
+ol.flow { gap: 44px; }
+ol.flow li { border-width: 6px; border-radius: 64px; }
+ol.flow li:is(li, :last-child) { padding: 16px 52px 18px; }
+ol.flow li:not(:last-child)::after { bottom: -47px; width: 38px; height: 38px; margin-left: -19px; }
+.next { align-self: flex-end; } /* drops below the line when the source takes 2 lines */
+.icon { border-radius: 50%; padding: 62px; color: var(--background); }
+.people i { border-width: 5px; border-radius: 50%; }

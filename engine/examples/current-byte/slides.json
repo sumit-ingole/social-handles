@@ -1,7 +1,9 @@
 [
-  { "type": "cover", "kicker": "AI tools", "title": "Before you trust an *AI demo*, ask this" },
-  { "type": "point", "kicker": "First question", "title": "Was it *live* or edited?", "body": "A cut video can hide long waits and failed attempts. Look for one unbroken take, or try the tool yourself." },
-  { "type": "stat", "value": "5×", "title": "Run your own prompt five times", "body": "One good answer can be luck. Five tells you what using it every day will feel like." },
-  { "type": "list", "title": "Check the small print", "items": ["Which plan includes it?", "Is it available in your country?", "What happens to the data you upload?"], "source": "Sample slide. Real posts name their source here." },
-  { "type": "outro", "title": "Save this for the next *big launch*", "body": "New posts every Monday, Wednesday and Friday." }
+  {"type": "cover", "kicker": "Teen safety", "title": "Snapchat plans *new limits* for US teens"},
+  {"type": "compare", "title": "Two things *on by default*", "sides": ["All day | Daily time limits", "At night | Limited access"], "source": "Planned for ages 13 to 17. Snap SEC filing.", "next": "What about school?"},
+  {"type": "point", "icon": "bell-off", "kicker": "At school", "title": "Fewer pings in *school hours*", "body": "Snap plans to send fewer notifications while school is on. This still needs court approval.", "source": "Snap SEC filing", "next": "What parents would see"},
+  {"type": "point", "icon": "bell", "kicker": "For parents", "title": "Parents would get *more alerts*", "body": "Snap says its parental tool will flag when a teen befriends an adult, or searches for something worrying.", "source": "Snap", "next": "How it becomes real"},
+  {"type": "flow", "title": "Three steps *still to go*", "steps": ["Courts approve | One decision in each settling state", "1 February 2027 | Due to take effect, if approved", "August 2027 | Daily limits and night rules due"], "source": "Snap SEC filing. August is our count.", "next": "The price for Snap"},
+  {"type": "chart", "title": "What Snap *would pay*", "measure": "Approximate total in US dollars, over eight annual installments", "bars": ["If all US states and territories join | $500M", "*With current participants* | $350M"], "source": "Snap", "next": "Who should see this"},
+  {"type": "outro", "title": "Send this to a *parent in the US*", "body": "The plan covers participating states, territories and Washington, DC. Save it for February 1."}
 ]
