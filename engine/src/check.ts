@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { drawingProblems } from "./drawing.ts";
 import { photoLicences, shareAlike } from "./licences.ts";
 import { styles } from "./styles.ts";
 
@@ -136,11 +137,35 @@ if (post.style === "mixed" && photos < wanted && !post.fewPhotosReason) {
   problems.push(`${photos} of ${slides.length} slides have a photo, the mixed style needs ${wanted}. Add photos, or give the reason in "fewPhotosReason" in post.json`);
 }
 
+// The house style shows the point: photos and our own drawings carry at least half the slides, with one or more of each.
+const scenes = slides.filter((slide: any) => slide.type === "scene");
+if (post.style === "house") {
+  if (photos + scenes.length < wanted) problems.push(`${photos + scenes.length} of ${slides.length} slides have a photo or drawing, the house style needs ${wanted}`);
+  if (!photos && !post.fewPhotosReason) problems.push('No slide has a photo. Add one, or give the reason in "fewPhotosReason" in post.json');
+  if (!scenes.length && !post.noSceneReason) problems.push('No slide has a drawing. Add a scene, or give the reason in "noSceneReason" in post.json');
+}
+const video = existsSync(join(dir, "video.json")) ? JSON.parse(read("video.json")) : [];
+for (const slide of [...slides, ...video]) {
+  if (slide.type !== "scene") continue;
+  problems.push(...drawingProblems(dir, slide.drawing));
+  if (!slide.show) problems.push(`${slide.drawing}: add "show", what the drawing demonstrates`);
+}
+if (video.length) {
+  const seconds = video.reduce((sum: number, scene: any) => sum + scene.seconds, 0);
+  if (!(seconds >= 15 && seconds <= 35)) problems.push(`video.json lasts ${seconds} seconds, use 15 to 35`);
+  if (video.at(-1).type !== "outro") problems.push("video.json: the last scene must be an outro");
+  const file = join(dir, "video/explainer.mp4");
+  if (!existsSync(file)) problems.push("video.json is written but the video isn't rendered: run npm run render -- <post folder> --video");
+  else if (["video.json", ...readdirSync(join(dir, "art")).map((name) => join("art", name))].some((name) => statSync(join(dir, name)).mtimeMs > statSync(file).mtimeMs)) {
+    problems.push("video.json or a drawing changed after the video was rendered, render it again");
+  }
+}
+
 const slidesDir = join(dir, "slides");
 const images = existsSync(slidesDir) ? readdirSync(slidesDir).filter((file) => file.endsWith(".jpg")) : [];
 if (images.length !== slides.length) problems.push(`${slides.length} slides written but ${images.length} rendered`);
-if (images.some((file) => statSync(join(slidesDir, file)).mtimeMs < statSync(join(dir, "slides.json")).mtimeMs)) {
-  problems.push("slides.json changed after rendering, render again");
+if (images.some((file) => statSync(join(slidesDir, file)).mtimeMs < Math.max(...["slides.json", ...scenes.map((slide: any) => slide.drawing)].filter((name) => existsSync(join(dir, String(name)))).map((name) => statSync(join(dir, name)).mtimeMs)))) {
+  problems.push("slides.json or a drawing changed after rendering, render again");
 }
 
 if (problems.length) {

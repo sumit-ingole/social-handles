@@ -1,0 +1,7 @@
+[
+  {"type": "scene", "seconds": 5, "drawing": "art/projector.svg", "show": "A projector counts down from three and reveals the year 2027", "title": "Five films to *plan your year around*"},
+  {"type": "scene", "drawing": "art/calendar.svg", "show": "A film strip of twelve months. Dates stamp in for January, February, May and June, then a line runs 170 days to December 17", "title": "Four arrive by June, *then comes the wait*", "source": "Our count, from the announced dates.", "seconds": 6},
+  {"type": "scene", "drawing": "art/sofa.svg", "show": "A line travels from a cinema on February 12 to a living-room sofa on April 2, 49 days later", "title": "Narnia: cinema to sofa *in 49 days*", "source": "Netflix, TechCrunch. Where Netflix is available.", "seconds": 5},
+  {"type": "photo", "seconds": 4, "size": "tall", "image": "media/downey.jpg", "crop": "8% 48% 42% 12%", "kicker": "December 17", "title": "Robert Downey Jr. *closes the year*", "body": "Avengers: Secret Wars", "credit": "Photo: nagi usano / CC BY-SA 2.0. Scene: CC BY-SA 2.0", "source": "ABC News"},
+  {"type": "outro", "seconds": 4, "title": "Who gets *the seat beside you?*", "body": "Follow @flickbriefs for the dates worth keeping."}
+]

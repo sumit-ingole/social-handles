@@ -25,7 +25,7 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `engine/src/breaking.ts` - finds breaking stories in trusted news feeds, without AI
 - `.github/workflows/breaking-news.yml` - also runs it hourly when GitHub's timer works, and opens an issue for each story
 - `.claude/skills/run-posts` - the orchestrator: runs a post from topic to review
-- `.claude/agents` - researcher, writer, designer, verifier and art director
+- `.claude/agents` - researcher, writer, illustrator, designer, verifier and art director
 - `engine/src/publish.ts` - publishes one approved post through Instagram's official API, tested with `npm test`
 - `.github/workflows/publish.yml` - runs it, as a practice run unless told to publish
 - `engine` - analytics (to be built)
@@ -47,11 +47,11 @@ npm run render -- accounts/current-byte/posts/YYYY/MM/YYYY-MM-DD-slug
 ```
 
 The JPEGs go in the post's `slides` folder. Nothing is saved if text doesn't fit or a required field is empty.
-Slide types are `cover`, `point`, `stat`, `list`, `chart`, `timeline`, `photo`, `cards` and `outro`. Put `*asterisks*` around words to highlight them. Add `--motion <slide number>` to save one slide as a silent 6-second clip.
+Slide types are `cover`, `point`, `stat`, `list`, `chart`, `timeline`, `photo`, `scene`, `cards` and `outro`. A `scene` shows one of our own animated drawings from the post's `art` folder. Put `*asterisks*` around words to highlight them. Add `--motion <slide number>` to save one slide as a silent 6-second clip, `--video` to turn `video.json` into a silent vertical explainer, or `--peek <slide number>` to check a moving slide on one sheet.
 
 Find and save photos we are allowed to use, with proof of the licence, using `npm run photo -- find "<person or place>"`.
 Set `look` in `post.json` to one of the looks in the account's `brand.json`.
-See `engine/examples` for a sample of each account, and render them with `npm run render:samples`.
+See `engine/examples` for a sample of each account, and render them with `npm run render:samples`. The `-house` folders are full sample posts in the current style; their videos aren't stored, so render them with `--video`.
 
 Post status: idea > draft > review > approved > scheduled > published
 

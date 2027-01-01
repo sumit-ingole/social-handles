@@ -1,0 +1,7 @@
+[
+  {"type": "scene", "drawing": "art/choice.svg", "show": "A child behind a table looks from one marshmallow to the clock, until two more arrive", "title": "The marshmallow test measured *more than willpower*", "source": "Kidd et al.", "seconds": 6},
+  {"type": "scene", "drawing": "art/promise.svg", "show": "After a kept promise the waiting dial fills to 12 of 15 minutes. After a broken one it stops at 3", "title": "A kept promise *bought nine more minutes*", "source": "Kidd et al. 28 children, 15-minute limit.", "seconds": 6},
+  {"type": "scene", "drawing": "art/cloud.svg", "show": "A child closes their eyes and the marshmallow in their mind becomes a cloud", "title": "Some children turned the treat *into a cloud*", "source": "Mischel et al.", "seconds": 5},
+  {"type": "chart", "title": "Its power to predict *shrank by two-thirds*", "measure": "Strength of the link between waiting at four and school achievement at 15, in 552 US children", "bars": ["At first glance | 0.24", "*With home life weighed in* | 0.08"], "source": "Watts et al. Mothers had not finished college.", "seconds": 5},
+  {"type": "outro", "seconds": 4, "title": "Waiting is *easier by design*", "body": "Follow @notes.progress for one useful idea at a time."}
+]

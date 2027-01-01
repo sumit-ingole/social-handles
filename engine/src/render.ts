@@ -1,19 +1,26 @@
 // Renders a post's slides.json to 1080x1350 JPEGs, using its account's template.
 // Usage: npm run render -- accounts/<account>/posts/YYYY/MM/<post>
-// Add --motion <slide number> to save that slide as a silent 6-second MP4 instead (needs ffmpeg).
+// Instead of the slides, one of these can be saved (they need ffmpeg):
+//   --motion <slide number>  that slide as a silent 6-second clip, in motion/
+//   --video                  the scenes in video.json as one silent 1080x1920 explainer, in video/
+//   --peek <slide number>    six moments of a moving slide on one sheet, to check it. Saved in .cache/, never committed
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { launch } from "./browser.ts";
+import { drawingProblems } from "./drawing.ts";
 
-type Slide = { type: string } & Record<string, string | string[]>;
+type Slide = { type: string; seconds?: number } & Record<string, any>;
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
 const FPS = 25;
+const VIDEO_HEIGHT = 1920;
 const SECONDS = 6;
+const STILL = 5900; // a drawing must be complete by now: its still image is this moment, in milliseconds
+const VIDEO_TYPES = ["scene", "photo", "chart", "outro"]; // the types laid out for the tall format
 const MAX_SLIDES = 20; // Instagram's carousel limit
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -23,8 +30,8 @@ function readJson(path: string) {
 }
 
 // Runs in the page: builds one slide from its <template>, then reports any problems.
-async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon, moving }: {
-  slide: Slide; index: number; total: number; look: string; art: string; postUrl: string; icon: string; moving: boolean;
+async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon, drawing, moving, video }: {
+  slide: Slide; index: number; total: number; look: string; art: string; postUrl: string; icon: string; drawing: string; moving: boolean; video: boolean;
   brand: { handle: string; colors: Record<string, string> };
 }): Promise<string[]> {
   const template = document.querySelector<HTMLTemplateElement>(`template#${CSS.escape(slide.type)}`);
@@ -34,7 +41,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size === "tall" ? " tall" : ""}${moving ? " moving" : ""}`;
+  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size === "tall" ? " tall" : ""}${moving ? " moving" : ""}${video ? " video" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -50,7 +57,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
   };
 
   const problems: string[] = [];
-  const unused = new Set(Object.keys(slide).filter((key) => key !== "type"));
+  const unused = new Set(Object.keys(slide).filter((key) => !["type", "show", "seconds"].includes(key)));
   for (const el of stage.querySelectorAll<HTMLElement>("[data-slot]")) {
     const name = el.dataset.slot!;
     const value = slide[name];
@@ -91,6 +98,11 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     if (!slide.icon) el.remove();
     else if (icon) el.innerHTML = icon;
     else problems.push(`no icon called "${slide.icon}", choose one from engine/icons`);
+  }
+  // Drawings are our own SVG files, already checked by drawingProblems.
+  for (const el of stage.querySelectorAll<HTMLElement>("[data-drawing]")) {
+    unused.delete("drawing");
+    el.innerHTML = drawing;
   }
   // "7 in 10" draws 10 figures with 7 filled in.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-people]")) {
@@ -152,6 +164,14 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     }));
   }
 
+  // In a video, a panel in the account's colour wipes each scene in and out.
+  if (video) {
+    const length = slide.seconds ?? 5;
+    stage.style.setProperty("--length", `${length}s`);
+    if (index > 0) stage.append(Object.assign(document.createElement("div"), { className: "wipe open" }));
+    if (index < total - 1) stage.append(Object.assign(document.createElement("div"), { className: "wipe close" }));
+  }
+
   await document.fonts.ready;
   for (const font of document.fonts) {
     if (font.status === "error") problems.push(`font failed to load: ${font.family}`);
@@ -165,6 +185,9 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
   if (footer && !slide.image && [...footer.children].some((el) => el.getBoundingClientRect().height > line! * 2.5)) {
     problems.push('"source" and "next" may take 2 lines at most, shorten one');
   }
+
+  // Measure where text comes to rest, not where its animation starts.
+  for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = 2900; }
 
   // Text must stay inside [data-fit]. Headings may shrink to 65%; beyond that the copy needs shortening.
   for (const box of stage.querySelectorAll<HTMLElement>("[data-fit]")) {
@@ -200,11 +223,19 @@ async function main() {
   const styles = join(accountDir, "templates/carousel.css");
   if (!existsSync(styles)) throw new Error(`No template yet: ${relative(root, styles)}`);
   const postUrl = pathToFileURL(postDir).href + "/";
-  const motion = process.argv[3] === "--motion" ? Number(process.argv[4]) : 0;
-  if (process.argv[3] && !slides[motion - 1]) throw new Error(`--motion needs a slide number from 1 to ${slides.length}`);
+  const [mode, value] = process.argv.slice(3);
+  if (mode && !["--motion", "--peek", "--video"].includes(mode)) throw new Error(`Unknown option ${mode}`);
+  const chosen = mode && mode !== "--video" ? Number(value) : 0;
+  if (chosen !== 0 && !slides[chosen - 1] || mode && mode !== "--video" && !chosen) throw new Error(`${mode} needs a slide number from 1 to ${slides.length}`);
   const icon = (slide: Slide) => {
     const path = join(root, "engine/icons", `${slide.icon}.svg`);
     return typeof slide.icon === "string" && /^[a-z0-9-]+$/.test(slide.icon) && existsSync(path) ? readFileSync(path, "utf8") : "";
+  };
+  const drawing = (slide: Slide) => {
+    if (slide.type !== "scene") return "";
+    const found = drawingProblems(postDir, slide.drawing);
+    if (found.length) throw new Error(`Nothing saved.\n${found.join("\n")}`);
+    return readFileSync(join(postDir, slide.drawing), "utf8");
   };
   const art = pathToFileURL(join(accountDir, "templates/art.svg")).href;
 
@@ -213,23 +244,63 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     await page.goto(pathToFileURL(join(root, "engine/templates/carousel.html")).href);
     await page.addStyleTag({ url: pathToFileURL(styles).href });
-    if (motion) {
-      const found = await page.evaluate(buildSlide, { slide: slides[motion - 1], index: motion - 1, total: slides.length, look, art, brand, postUrl, icon: icon(slides[motion - 1]), moving: true });
-      if (found.length) throw new Error(`Nothing saved.\n${found.join("\n")}`);
-      const frames = mkdtempSync(join(tmpdir(), "motion-"));
-      try {
-        for (let frame = 0; frame < FPS * SECONDS; frame++) {
-          await page.evaluate((time) => {
-            for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = time; }
-          }, frame * 1000 / FPS);
-          await page.screenshot({ type: "jpeg", quality: 90, path: join(frames, `${String(frame).padStart(4, "0")}.jpg`) });
+    const build = (list: Slide[], index: number, moving: boolean, video = false) => page.evaluate(buildSlide, {
+      slide: list[index], index, total: list.length, look, art, brand, postUrl, icon: icon(list[index]), drawing: drawing(list[index]), moving, video,
+    });
+    const showMoment = (time: number) => page.evaluate(async (time) => {
+      const animations = document.getAnimations();
+      for (const animation of animations) animation.pause();
+      await Promise.all(animations.map((animation) => animation.ready)); // a time set before this can be lost
+      for (const animation of animations) animation.currentTime = time;
+    }, time);
+    const ffmpeg = (args: string[]) => {
+      const made = spawnSync("ffmpeg", ["-y", "-loglevel", "error", ...args], { encoding: "utf8" });
+      if (made.status !== 0) throw new Error(`ffmpeg failed: ${made.error?.message ?? made.stderr}`);
+    };
+    if (mode) {
+      const video = mode === "--video";
+      const scenes: Slide[] = video ? readJson(join(postDir, "video.json")) : slides;
+      const picked = video ? scenes.map((_, i) => i) : [chosen - 1];
+      if (video) {
+        for (const [i, { type, seconds }] of scenes.entries()) {
+          if (!VIDEO_TYPES.includes(type)) throw new Error(`Scene ${i + 1}: a video can use ${VIDEO_TYPES.join(", ")}`);
+          if (!(seconds! >= 3 && seconds! <= 8)) throw new Error(`Scene ${i + 1}: "seconds" must be from 3 to 8`);
         }
-        mkdirSync(join(postDir, "motion"), { recursive: true });
-        const out = join(postDir, "motion", `${String(motion).padStart(2, "0")}.mp4`);
-        const made = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(frames, "%04d.jpg"),
-          "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", out], { encoding: "utf8" });
-        if (made.status !== 0) throw new Error(`ffmpeg failed: ${made.error?.message ?? made.stderr}`);
-        console.log(`Saved a ${SECONDS}-second clip to ${relative(process.cwd(), out)}`);
+        await page.setViewportSize({ width: WIDTH, height: VIDEO_HEIGHT });
+      }
+      const frames = mkdtempSync(join(tmpdir(), "motion-"));
+      const sheet = join(root, ".cache", `${basename(postDir)}.jpg`);
+      mkdirSync(dirname(sheet), { recursive: true });
+      const tile = (count: number) => ffmpeg(["-i", join(frames, "peek-%02d.jpg"), "-vf", `scale=400:-2,tile=${Math.min(count, 6)}x${Math.ceil(count / 6)}`, "-frames:v", "1", "-update", "1", sheet]);
+      try {
+        let frame = 0;
+        let peeks = 0;
+        const snap = (path: string) => page.screenshot({ type: "jpeg", quality: 92, path: join(frames, path) });
+        const peek = () => snap(`peek-${String(++peeks).padStart(2, "0")}.jpg`);
+        for (const index of picked) {
+          const found = await build(scenes, index, true, video);
+          if (found.length) throw new Error(`Nothing saved.\n${found.map((problem) => `${video ? "Scene" : "Slide"} ${index + 1}: ${problem}`).join("\n")}`);
+          const length = video ? scenes[index].seconds! : SECONDS;
+          if (mode === "--peek") {
+            for (const time of [400, 1200, 2200, 3200, 4400, STILL]) { await showMoment(time); await peek(); }
+            continue;
+          }
+          for (let n = 0; n < FPS * length; n++) {
+            await showMoment(n * 1000 / FPS);
+            await snap(`${String(frame++).padStart(4, "0")}.jpg`);
+          }
+          if (video) for (const share of [0.45, 0.9]) { await showMoment(length * 1000 * share); await peek(); }
+        }
+        if (peeks) tile(peeks);
+        if (mode === "--peek") {
+          console.log(`Saved a sheet to ${relative(process.cwd(), sheet)}`);
+          return;
+        }
+        const out = video ? join(postDir, "video/explainer.mp4") : join(postDir, "motion", `${String(chosen).padStart(2, "0")}.mp4`);
+        mkdirSync(dirname(out), { recursive: true });
+        ffmpeg(["-framerate", String(FPS), "-i", join(frames, "%04d.jpg"),
+          "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", out]);
+        console.log(`Saved a ${frame / FPS}-second clip to ${relative(process.cwd(), out)}${video ? `, and a sheet of its scenes to ${relative(process.cwd(), sheet)}` : ""}`);
       } finally {
         rmSync(frames, { recursive: true });
       }
@@ -237,8 +308,9 @@ async function main() {
     }
     const images: Buffer[] = [];
     const problems: string[] = [];
-    for (const [index, slide] of slides.entries()) {
-      const found = await page.evaluate(buildSlide, { slide, index, total: slides.length, look, art, brand, postUrl, icon: icon(slide), moving: false });
+    for (const index of slides.keys()) {
+      const found = await build(slides, index, false);
+      await showMoment(STILL);
       problems.push(...found.map((problem) => `Slide ${index + 1}: ${problem}`));
       images.push(await page.screenshot({ type: "jpeg", quality: 92 }));
     }

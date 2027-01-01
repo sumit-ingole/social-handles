@@ -121,3 +121,12 @@ ol.flow b { font-size: 64px; line-height: 1; }
 .icon { width: 320px; padding-inline: 80px; color: var(--accent); clip-path: polygon(60px 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
 .people i { border: 0; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.5 11V6a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v5M2 11h3.5v4h13v-4H22v10H2z%22/%3E%3C/svg%3E") center / contain no-repeat; }
 .people .on { background: var(--bar); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.5 12V6a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v6zM2 11h3.5v4h13v-4H22v10H2z%22/%3E%3C/svg%3E"); }
+
+/* Scene: drawings on the look's ground. Video: a slanted red panel, like a clapper closing, wipes between scenes. */
+.look-dark.scene#stage { --ground: var(--primary); --ink: var(--surface); }
+.scene h2 { font-size: 86px; }
+.scene:not(.video) .drawing { width: 869px; height: 680px; margin-inline: auto; }
+.video.scene h2, .video.photo.tall h2 { font-size: 140px; }
+.video.photo.tall .shot { top: 100px; height: 1080px; }
+.drawing .big { font-family: "Archivo"; font-weight: 850; font-stretch: 62%; text-transform: uppercase; }
+.wipe { --wipe: var(--background); --wipe-shape: skewX(-8deg); }

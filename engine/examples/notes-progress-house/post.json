@@ -1,0 +1,14 @@
+{
+  "account": "notes-progress",
+  "slug": "marshmallow-house-sample",
+  "pillar": "Psychology lessons",
+  "format": "carousel",
+  "look": "olive",
+  "recipe": "show-the-data",
+  "style": "house",
+  "status": "sample",
+  "breaking": false,
+  "scheduledFor": "2027-01-01T10:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false
+}

@@ -28,7 +28,7 @@ Sumit publishes from their phone until automatic publishing is built.
 
 ## Style trial
 
-Two weeks, from Sunday 3 to Saturday 16 January 2027: 42 planned posts in the `mixed` style. Before it, each account has one `simple` post (1 January) and one `journey` post (2 January). What each style is: "Post style" in `design-system.md`.
+Two weeks, from Sunday 3 to Saturday 16 January 2027: 42 planned posts in the `house` style, which Sumit chose on 1 January in place of the planned `mixed` one. Before it, each account has one `simple` post (1 January) and one `journey` post (2 January). What each style is: "Post style" in `design-system.md`.
 
 1. Each post's `style` is recorded in its `post.json` when it is made.
 2. 7 days after posting, Sumit sends a screenshot of the post's Insights. Claude fills in `results`: views, reach, likes, comments, saves, shares, follows, and `measuredOn`, the date of the screenshot. Record only what the screenshot shows, and leave the rest `null`.
@@ -46,7 +46,7 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 - Friday 1 January 2027, Current Byte breaking post on the iPhone update: [published](https://www.instagram.com/p/Dhp4pDgHoAI/) at about 6:44 pm India.
 - Friday 1 January 2027, the new simpler, more visual style: three more posts (`robotaxis-around-the-world`, `marshmallow-test`, `big-films-2027`), approved and moved from Monday to tonight, in `ready-to-post/2027-01-01-<account>-new-style`.
 - Saturday 2 January 2027, all three accounts: the Snapchat, fresh start and Netflix posts, moved from 1 January so Sumit can compare their style with the newer one. Chosen by Sumit, in `ready-to-post/2027-01-02-*`.
-- Sunday 3 January onwards, all three accounts: made by the daily run the evening before.
+- Sunday 3 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
 
 ## Runs without the Mac
 
@@ -61,20 +61,20 @@ Making, checking and storing posts all happens in cloud sessions, with everythin
 | Breaking-news check with no alerts | under 1% | under 0.1% |
 | Full week: 21 posts, 4 breaking posts, 14 checks | spread over the week | about 14%, allow 25% |
 
-These are estimates from the Snap post on 31 December 2026. A three-post run on 1 January 2027 used about 20 million tokens, about 15 million of them cached, while the weekly meter stayed at 2%, so the meter may not count this work. Correct the table after the runs on 2 and 3 January. Breaking posts have no limit, so each one beyond 4 adds about 0.5%.
+These are estimates from the Snap post on 31 December 2026. A three-post run on 1 January 2027 used about 20 million tokens, about 15 million of them cached, while the weekly meter stayed at 2%, so the meter may not count this work. Drawings add to this, by an amount we haven't measured. Correct the table after the runs on 2 and 3 January. Breaking posts have no limit, so each one beyond 4 adds about 0.5%.
 
 Keep every run lean:
 
 - One short topic search per slot, and one topic. Look up photos before the full research, so a topic without free photos is dropped early.
 - Give agents paths. Don't read files an agent will read for you, and don't view slides the designer has already passed, except once before showing them.
-- One round of designer points, as in `run-posts`. A clip only when movement explains something, at most one a day across the accounts.
+- One round of designer points, as in `run-posts`. One moving slide per post, and at most one explainer video a day across the accounts. Rendering them needs no AI; drawing them does.
 - Report the run's token use in the final message if the session shows it.
-- If a limit gets close, drop the clip first, then the second designer pass, then the last account's post. Never the fact check. Tell Sumit the same day.
+- If a limit gets close, drop the explainer video first, then extra drawings beyond one per post, then the second designer pass, then the last account's post. Never the fact check. Tell Sumit the same day.
 
 ## Still to build, in order
 
 1. Measure the first daily runs on 2 and 3 January and correct the table above.
-2. Reels: one a week per account. Same rule as posts: our own motion and photos we may use, never film clips. Until then, a star photo slide can move (`--motion`), and Sumit reposts official trailers in the app.
+2. Explainer videos for Reels are built (`--video`) and silent. Next: decide with Sumit whether to add their recorded voice, and raise the number from one a day if results and usage allow. Sumit reposts official trailers in the app.
 3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
    - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.
    - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before adding accounts.

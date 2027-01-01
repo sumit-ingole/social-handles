@@ -1,0 +1,40 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+.wheel { animation: spin 1.2s linear infinite; }
+.ping { animation: ping 1.2s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ping { 50% { opacity: .15; } }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.12); } }
+@keyframes show { from { opacity: 0; } }
+.wheel { animation: none; }
+.one { animation: inl 0.8s 0.2s cubic-bezier(.2,.8,.2,1) both; }
+.two { animation: inr 0.8s 1.5s cubic-bezier(.2,.8,.2,1) both; }
+.operator { animation: show 0.5s 1s both; }
+.ring { stroke-dasharray: 16 12; animation: show 0.3s 2.5s both, march 1.4s linear infinite; }
+.tag1 { animation: pop 0.5s 1.1s both; } .tag2 { animation: pop 0.5s 2.6s both; }
+@keyframes inl { from { transform: translateX(-900px); } }
+@keyframes inr { from { transform: translateX(900px); } }
+@keyframes march { to { stroke-dashoffset: -56; } }
+</style>
+<path d="M-120 318H1040M-120 678H1040" stroke="var(--ink)" stroke-width="8"/>
+<g class="one"><g transform="translate(20 80)"><rect x="206" y="-26" width="70" height="26" rx="6" fill="var(--primary)" stroke="var(--ink)" stroke-width="5"/>
+<path class="ping" d="M222-44a30 30 0 0 1 38 0M206-64a56 56 0 0 1 70 0" fill="none" stroke="var(--key)" stroke-width="8" stroke-linecap="round"/>
+<path d="M0 190V146Q0 102 48 98L112 90L164 18Q176 0 198 0H300Q322 0 336 16L392 88L452 98Q490 106 490 150V190Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M136 92L182 30Q188 22 198 22H298Q310 22 318 32L362 92Z" fill="var(--highlight)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M192 110V74q0-12 12-12t12 12v24h34v12z" fill="var(--primary)" opacity=".85"/><path d="M284 110l-10-36" stroke="var(--primary)" stroke-width="9" stroke-linecap="round"/>
+<g class="operator"><circle cx="226" cy="52" r="17" fill="var(--accent)"/><path d="M200 112V92q0-20 22-20h8q20 0 20 20v20z" fill="var(--accent)"/><path d="M238 88l42 4" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g>
+<path d="M0 150H490" stroke="var(--ink)" stroke-width="5" opacity=".3"/><rect x="456" y="118" width="30" height="20" fill="var(--accent)"/><rect x="2" y="118" width="20" height="20" fill="var(--background)"/>
+<g class="wheel"><circle cx="108" cy="190" r="46" fill="var(--primary)" stroke="var(--ground)" stroke-width="8"/><path d="M108 166v48M84 190h48" stroke="var(--surface)" stroke-width="9"/></g>
+<g class="wheel"><circle cx="384" cy="190" r="46" fill="var(--primary)" stroke="var(--ground)" stroke-width="8"/><path d="M384 166v48M360 190h48" stroke="var(--surface)" stroke-width="9"/></g></g></g>
+<g class="two"><g transform="translate(20 440)"><rect x="206" y="-26" width="70" height="26" rx="6" fill="var(--primary)" stroke="var(--ink)" stroke-width="5"/>
+<path class="ping" d="M222-44a30 30 0 0 1 38 0M206-64a56 56 0 0 1 70 0" fill="none" stroke="var(--key)" stroke-width="8" stroke-linecap="round"/>
+<path d="M0 190V146Q0 102 48 98L112 90L164 18Q176 0 198 0H300Q322 0 336 16L392 88L452 98Q490 106 490 150V190Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M136 92L182 30Q188 22 198 22H298Q310 22 318 32L362 92Z" fill="var(--highlight)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M192 110V74q0-12 12-12t12 12v24h34v12z" fill="var(--primary)" opacity=".85"/><path d="M284 110l-10-36" stroke="var(--primary)" stroke-width="9" stroke-linecap="round"/>
+
+<path d="M0 150H490" stroke="var(--ink)" stroke-width="5" opacity=".3"/><rect x="456" y="118" width="30" height="20" fill="var(--accent)"/><rect x="2" y="118" width="20" height="20" fill="var(--background)"/>
+<g class="wheel"><circle cx="108" cy="190" r="46" fill="var(--primary)" stroke="var(--ground)" stroke-width="8"/><path d="M108 166v48M84 190h48" stroke="var(--surface)" stroke-width="9"/></g>
+<g class="wheel"><circle cx="384" cy="190" r="46" fill="var(--primary)" stroke="var(--ground)" stroke-width="8"/><path d="M384 166v48M360 190h48" stroke="var(--surface)" stroke-width="9"/></g></g><circle class="ring" cx="242" cy="510" r="66" fill="none" stroke="var(--background)" stroke-width="9"/></g>
+<g class="tag1"><text class="big" x="560" y="150" style="font-size:66px">London</text><text x="560" y="204">A safety operator</text><text x="560" y="246">rides along</text></g>
+<g class="tag2"><text class="big" x="560" y="510" style="font-size:66px;fill:var(--key)">Abu Dhabi</text><text x="560" y="564">No operator</text><text x="560" y="606">on board</text></g>
+</svg>
