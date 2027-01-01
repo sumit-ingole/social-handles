@@ -1,6 +1,6 @@
 {
-  "postsPerWeek": 3,
-  "breakingPerWeekMax": 2,
+  "postsPerWeek": 7,
+  "breakingNews": true,
   "reelsPerWeek": 1,
   "postTime": "11:00",
   "timeZone": "America/New_York",
@@ -13,7 +13,11 @@
   },
   "weekly": {
     "Mon": "Celebrity buzz",
+    "Tue": "Bollywood or Hollywood update",
     "Wed": "Movie or OTT update",
-    "Fri": "Trending entertainment"
+    "Thu": "Celebrity buzz",
+    "Fri": "Trending entertainment",
+    "Sat": "Bollywood or Hollywood update",
+    "Sun": "Review or box office"
   }
 }

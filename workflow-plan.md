@@ -2,28 +2,50 @@
 
 Agreed with Sumit on 31 December 2026. How to make a post is in `.claude/skills/run-posts/SKILL.md`; this file is when and what is next.
 
-## Weekly rhythm
+## Daily rhythm
 
-Every account posts every Monday, Wednesday and Friday, at its own time. That is 3 posts on each posting day and 9 a week.
+From Sunday 3 January 2027 every account posts once a day, at its own time: 3 posts a day, 21 a week.
 Times are fixed to New York. India times below are for winter; they are one hour earlier from mid-March to early November.
 
-| Account | New York | India | Monday | Wednesday | Friday |
-|---|---|---|---|---|---|
-| Current Byte | 8:30 am | 7:00 pm | AI news | AI tool or tutorial | Tech industry news |
-| Progress Notes | 10:00 am | 8:30 pm | Psychology lesson | Productivity framework | Career or life lesson |
-| FlickBriefs | 11:00 am | 9:30 pm | Celebrity buzz | Movie or OTT update | Trending entertainment |
+| | Current Byte | Progress Notes | FlickBriefs |
+|---|---|---|---|
+| New York | 8:30 am | 10:00 am | 11:00 am |
+| India | 7:00 pm | 8:30 pm | 9:30 pm |
+| Monday | AI news | Psychology lesson | Celebrity buzz |
+| Tuesday | Software engineering or future trends | Money habit | Bollywood or Hollywood update |
+| Wednesday | AI tool or tutorial | Productivity framework | Movie or OTT update |
+| Thursday | AI news | Book or life lesson | Celebrity buzz |
+| Friday | Tech industry news | Career or life lesson | Trending entertainment |
+| Saturday | AI tool or tutorial | Productivity or habit | Bollywood or Hollywood update |
+| Sunday | AI news | Psychology lesson | Review or box office |
 
-Posts are made the evening before: Sunday, Tuesday and Thursday at 6:10 pm India time. Sumit reviews them that evening.
-Make them in the table's order, so if the Pro limit is reached, the earliest post is already done.
-Automatic: the scheduled task "Make social-handles posts" does this. It starts on Sunday 3 January 2027.
-Breaking news: up to 2 extra posts a week each for Current Byte and FlickBriefs.
+Posts are made the evening before, every day at 6:10 pm India time. Sumit reviews them that evening.
+Make them in the table's order, left to right, so if the Pro limit is reached, the earliest post is already done.
+Automatic: the scheduled task "Make social-handles posts" does this, starting on Saturday 2 January 2027.
+Breaking news for Current Byte and FlickBriefs comes on top of the daily posts, with no weekly limit: check on schedule, and for a story worth it, make the post, open a pull request, get Sumit's approval, then send a reminder with everything needed to publish.
 The scheduled task "Check social-handles breaking news" searches the trusted feeds without AI at 8:43 am and 1:43 pm India time, then drafts the good stories. A free GitHub workflow also searches, but its hourly timer isn't reliable.
 Sumit publishes from their phone until automatic publishing is built.
 
+## Style trial
+
+Two weeks, from Sunday 3 to Saturday 16 January 2027: 42 planned posts in the `mixed` style. Before it, each account has one `simple` post (1 January) and one `journey` post (2 January). What each style is: "Post style" in `design-system.md`.
+
+1. Each post's `style` is recorded in its `post.json` when it is made.
+2. 7 days after posting, Sumit sends a screenshot of the post's Insights. Claude fills in `results`: views, reach, likes, comments, saves, shares, follows, and `measuredOn`, the date of the screenshot. Record only what the screenshot shows, and leave the rest `null`.
+3. `npm run results` (no AI) lists which posts are due and compares the styles, account by account.
+4. The last results arrive on Saturday 23 January. Then Sumit decides what to change, and whether to stay daily.
+
+Look first at saves and shares per 100 people reached, then follows, then reach. Likes matter least.
+
+- It can show: a large, steady gap, such as one account doing two or three times better with one kind of post; which slide designs, topics and recipes get saved; and whether daily posting holds up.
+- It can't show: that the style caused the result. `simple` and `journey` have one post each per account, on different days and topics, and a small account's reach jumps about by chance. Treat them as a first impression.
+- For a fair test later, alternate two styles day by day on similar topics for at least 2 weeks.
+
 ## Status
 
+- Friday 1 January 2027, the new simpler, more visual style: three more posts (`robotaxis-around-the-world`, `marshmallow-test`, `big-films-2027`), approved and moved from Monday to tonight, in `ready-to-post/2027-01-01-<account>-new-style`.
 - Saturday 2 January 2027, all three accounts: the Snapchat, fresh start and Netflix posts, moved from 1 January so Sumit can compare their style with the newer one. Chosen by Sumit, in `ready-to-post/2027-01-02-*`.
-- Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
+- Sunday 3 January onwards, all three accounts: made by the daily run the evening before.
 
 ## Runs without the Mac
 
@@ -31,20 +53,26 @@ Making, checking and storing posts all happens in cloud sessions, with everythin
 
 ## Token use
 
-Measured on the Snap post, 31 December 2026, from the usage percentages Claude Code records. Estimates until a full scheduled run is measured.
-
 | | Share of a 5-hour Pro window | Share of the Pro week |
 |---|---|---|
 | One post | about 5% | about 0.5% |
-| Evening run, 3 posts | about 15% | about 1.5% |
+| Evening run, 3 posts | about 15%, allow 20% | about 1.5% |
 | Breaking-news check with no alerts | under 1% | under 0.1% |
-| Full week: 9 posts, up to 4 breaking posts, 14 checks | spread over the week | about 8%, allow 15% |
+| Full week: 21 posts, 4 breaking posts, 14 checks | spread over the week | about 14%, allow 25% |
 
-The first-time reader check (1 January 2027) usually adds one more writer turn and one more look at the slides. Allow about 20% of a 5-hour window for 3 posts until the run on 3 January is measured. Charts, icons and clips are drawn by scripts, so they use no AI. If a run gets close to the limit, skip the clip and the second designer pass first, never the fact check.
+These are estimates from the Snap post on 31 December 2026. A three-post run on 1 January 2027 used about 20 million tokens, about 15 million of them cached, while the weekly meter stayed at 2%, so the meter may not count this work. Correct the table after the runs on 2 and 3 January. Breaking posts have no limit, so each one beyond 4 adds about 0.5%.
+
+Keep every run lean:
+
+- One short topic search per slot, and one topic. Look up photos before the full research, so a topic without free photos is dropped early.
+- Give agents paths. Don't read files an agent will read for you, and don't view slides the designer has already passed, except once before showing them.
+- One round of designer points, as in `run-posts`. A clip only when movement explains something, at most one a day across the accounts.
+- Report the run's token use in the final message if the session shows it.
+- If a limit gets close, drop the clip first, then the second designer pass, then the last account's post. Never the fact check. Tell Sumit the same day.
 
 ## Still to build, in order
 
-1. Measure the first full run on 3 January and correct the table above.
+1. Measure the first daily runs on 2 and 3 January and correct the table above.
 2. Reels: one a week per account. Same rule as posts: our own motion and photos we may use, never film clips. Until then, a star photo slide can move (`--motion`), and Sumit reposts official trailers in the app.
 3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
    - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.

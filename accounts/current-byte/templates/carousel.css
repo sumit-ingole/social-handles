@@ -49,6 +49,11 @@ mark { color: var(--background); }
     repeating-linear-gradient(90deg, transparent 0 120px, var(--ground) 120px 160px, transparent 160px 240px) 0 0 / 100% 40px no-repeat;
 }
 
+/* Tall photo: the text starts just under the 920px picture and fills the space down to the footer. */
+.photo.tall section { flex: 1; height: auto; margin: 834px 0 20px; }
+.photo.tall h2 { font-size: 80px; }
+.photo.tall .body { font-size: 38px; line-height: 1.3; }
+
 /* Bars are rows of byte cells. A marked row keeps the strong colour and the rest go plain. */
 .bars, .steps { font-size: 42px; line-height: 1.3; }
 .bars b, .steps b { font-family: "Space Grotesk"; letter-spacing: -0.03em; }

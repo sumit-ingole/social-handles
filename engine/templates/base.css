@@ -75,6 +75,10 @@ li:last-child { padding-bottom: 0; }
 .photo .body { font-size: 42px; }
 .photo footer { font-size: 24px; padding-top: 20px; margin: 0; }
 
+/* Tall photo: the picture takes two thirds of the slide, with a short title and at most one line or two below. */
+.photo.tall .shot { height: 920px; }
+.photo.tall section { height: 290px; margin-bottom: 20px; gap: 18px; }
+
 /* Bar chart: one measure, one colour, every bar from zero. */
 .measure { font-size: 36px; line-height: 1.35; }
 .bars, .steps { list-style: none; }

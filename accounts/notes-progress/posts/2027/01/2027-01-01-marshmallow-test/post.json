@@ -1,0 +1,27 @@
+{
+  "account": "notes-progress",
+  "slug": "marshmallow-test",
+  "pillar": "Psychology and mindset",
+  "format": "carousel",
+  "look": "olive",
+  "recipe": "show-the-data",
+  "style": "simple",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-01T10:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

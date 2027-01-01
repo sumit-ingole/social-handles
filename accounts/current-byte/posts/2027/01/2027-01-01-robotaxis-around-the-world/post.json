@@ -1,0 +1,27 @@
+{
+  "account": "current-byte",
+  "slug": "robotaxis-around-the-world",
+  "pillar": "AI news",
+  "format": "carousel",
+  "look": "night",
+  "recipe": "explain-it",
+  "style": "simple",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-01T08:30:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
