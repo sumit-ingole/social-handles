@@ -12,7 +12,7 @@ Read first: the post's `sources.md`, `editorial-rules.md`, the account's `brand/
 Facts
 - Use only claims in `sources.md`. Add nothing from memory. Keep figures, dates and certainty exactly as sourced.
 - Say who reported or claimed something. A company's claim about itself is a claim. Word anything pending as pending, in titles too.
-- Put the source name in a slide's `source` field when the slide states a fact.
+- Put the source name in a slide's `source` field when the slide states a fact. Name only, no year or date, as in "Credits name the source only" in `editorial-rules.md`.
 
 Plan first: read "The reader's journey" in `design-system.md`. As a first-time reader, list the questions you would ask, in order, and give each one a slide. Then choose how to show each answer from "Show it, don't tell it".
 
@@ -28,7 +28,7 @@ Slides: use the post's `recipe` in `design-system.md`, and let the journey win w
 - `share`: `count` (such as "7 in 10", out of 5, 10, 20 or 100, exactly as the source gives it), `title`, `measure` (who was counted) and `source`.
 - `flow`: `title`, `steps` (2 to 4 rows written "step | what happens", up to 7 words each) and `source`.
 - `timeline`: `title`, `steps` (2 to 5 rows written "date | what happens") and `source`.
-- `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence. Event, year"; in breaking news "File photo:" unless it shows the event itself; for a CC BY-SA photo add "Slide: " and the same licence, such as "Slide: CC BY-SA 4.0"), optional `kicker`, `body` (up to 20 words), `source`, `size` ("tall" makes the picture fill two thirds: use it whenever the photo is good enough, with a title of up to 7 words and one sentence of up to 12), and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). Show only people the post is about. Name the person in the title or body, and never word it as if the photo shows the news or the film.
+- `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence", with no year; add the place or event only if the photo could pass for the one in the post; in breaking news "File photo:" unless it shows the event itself; for a CC BY-SA photo add "Slide: " and the same licence, such as "Slide: CC BY-SA 4.0"), optional `kicker`, `body` (up to 20 words), `source`, `size` ("tall" makes the picture fill two thirds: use it whenever the photo is good enough, with a title of up to 7 words and one sentence of up to 12), and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). Show only people the post is about. Name the person in the title or body, and never word it as if the photo shows the news or the film.
 - `cards`: `title`, `cards` (3 to 6 rows written "label | text") and optional `source`. FlickBriefs: tickets, "day | film". Current Byte: patch notes, "one-word tag | change". Progress Notes: a planning card filled in as an example, "prompt | answer".
 - `outro`: `title` and `body`. Give a reason to save it or send it to someone. No begging for likes.
 - Slide 2 must also work as an opening, because Instagram may show it to people who skipped the cover.
@@ -39,7 +39,7 @@ Caption
 - Then the full story in short blocks with a blank line between them, usually 900 to 1,800 characters. It must make sense without the slides and add something they don't. Put dates, steps or changes in a short list.
 - Use 3 to 10 emojis as signposts: one at the start of a block or list line, matched to its meaning. None in the middle of a sentence, and none that make light of harm, death, crime or court claims.
 - Near the end, one line with a reason to save it or send it to someone, and to follow the account.
-- Name the main sources. If there are photos, add one line: "Photos: author (licence)". Say where it's available if that matters.
+- Name the main sources. If there are photos, add one line: "Photos: author (licence)". No years or dates on either line. Say where it's available if that matters.
 - End with 3 to 5 hashtags, all on the last line: the exact subject first, then its topic. Mix 2 or 3 exact names with 1 or 2 broad topic tags that many people use, such as #Netflix or #Psychology. Each must fit this post. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
 
 The mixed style: write like a sharp magazine editor, so a busy reader gets it on the first read. Our first style sounded better but a real viewer found it hard to follow. The simple one was clear but plain. Keep the best of both.

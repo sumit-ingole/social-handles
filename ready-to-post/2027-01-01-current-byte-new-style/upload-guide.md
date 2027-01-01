@@ -7,7 +7,7 @@
 Button names can differ a little between phones.
 
 1. Save the 8 images to your phone, then open Instagram and check you are on @current.byte.
-2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap the images in this order:
+2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap them in this order:
    1. 01.jpg: "No driver. Would you get in?"
    2. 02.jpg: "More than half a million rides a week"
    3. 03.jpg: "Dubai and Abu Dhabi have them too"

@@ -32,7 +32,9 @@ These rules cover all three accounts. Look for a photo when the story is about a
 | Another page's posts, paparazzi or agency photos | Never. "Credit to owner" is not permission |
 
 - A licence covers the photographer's rights only, not those of the person pictured. Use a photo only for news about that person, and never so it looks like they endorse us.
-- Say when and where a photo was taken if it could pass for the film or event in the post. The credit always gives the year.
+- Credits name the source only, on slides and in captions: the photographer and licence for a photo, the outlet or authors for a fact. No years or old dates, because they make current news look old. Dates that are part of the story stay.
+- Say where a photo was taken if it could pass for the film or event in the post. Add the date only if it would still mislead without one, or the licence or owner asks for it, and give the reason in `creditDateReason` in `post.json`.
+- The photo's date stays in its `.licence.json`, and source dates stay in `sources.md`.
 - Breaking news about a person: use their newest suitable photo. Unless it shows the event itself, its credit starts with "File photo:".
 - Disputes and controversies: choose a neutral photo of that person alone. No crying, angry or police-looking pictures, nobody else in the frame, and no words that tie the photo to the event. If none fits, use a big-type cover. The gossip rules above still decide whether we post at all.
 - Bollywood Hungama photos: the caption's photo line also gives the link to the photo's page on bollywoodhungama.com, saved as `source` in its `.licence.json`.

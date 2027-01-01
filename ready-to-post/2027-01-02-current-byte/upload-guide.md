@@ -49,7 +49,7 @@ Two more changes to know about:
 
 Is 90 minutes too much, too little or about right? Tell us below, send this to a parent in the US, and follow @current.byte for AI and tech news in plain English.
 
-Sources: Snap's announcement of 30 December 2026, its SEC filing and the settlement agreement, plus reports by ABC News, CBS News and Variety.
+Sources: Snap's announcement, its SEC filing and the settlement agreement, plus reports by ABC News, CBS News and Variety.
 
 #Snapchat #TeenSafety #OnlineSafety #Parenting #TechNews
 ```

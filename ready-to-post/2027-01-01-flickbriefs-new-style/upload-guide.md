@@ -7,7 +7,7 @@
 Button names can differ a little between phones.
 
 1. Save the 8 images to your phone, then open Instagram and check you are on @flickbriefs.
-2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap the images in this order:
+2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap them in this order:
    1. 01.jpg: "5 big films coming in 2027"
    2. 02.jpg: "Love & War"
    3. 03.jpg: "Narnia: The Magician's Nephew"
