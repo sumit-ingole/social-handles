@@ -6,17 +6,17 @@
   "look": "blue",
   "recipe": "explain-it",
   "style": "house",
-  "status": "review",
+  "status": "published",
   "breaking": false,
-  "scheduledFor": "2027-01-01T12:30:00-05:00",
-  "publishedUrl": "",
+  "scheduledFor": "2027-01-01T11:57:00-05:00",
+  "publishedUrl": "https://www.instagram.com/p/DhqSLJCnp0l/",
   "needsAiLabel": false,
   "checks": {
     "factsSourced": true,
     "imageRightsOk": true,
     "personRiskReviewed": true,
     "regionsReviewed": true,
-    "approvedBySumit": false
+    "approvedBySumit": true
   },
   "results": {
     "reach": null,
