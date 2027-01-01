@@ -56,5 +56,6 @@ This repo is public, so storing something here is publishing it.
 ## Every post
 
 - Each factual claim has a link in sources.md.
-- Up to 5 hashtags.
+- 3 to 5 specific hashtags on the last line of the caption. Instagram allows [5 at most](https://help.instagram.com/351460621611097), checked 1 January 2027.
+- 3 to 10 emojis in the caption, as signposts. Never to joke about harm, or to hint at something we can't source.
 - Sumit approves before publishing.

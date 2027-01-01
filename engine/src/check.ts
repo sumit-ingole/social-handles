@@ -45,7 +45,14 @@ const caption = read("caption.txt").trim();
 if (!caption) problems.push("caption.txt is empty");
 if (caption.length > 2200) problems.push(`caption.txt is ${caption.length} characters, the limit is 2200`);
 const hashtags = caption.match(/(?<![\w&/])#[\p{L}\p{N}_]+/gu) ?? [];
-if (hashtags.length > 5) problems.push(`caption.txt has ${hashtags.length} hashtags, the limit is 5`);
+if (hashtags.length < 3 || hashtags.length > 5) problems.push(`caption.txt has ${hashtags.length} hashtags, use 3 to 5`);
+const lines = caption.split("\n");
+if (!/^#[\p{L}\p{N}_]+( #[\p{L}\p{N}_]+)*$/u.test(lines.at(-1)!) || lines.at(-1)!.split(" ").length !== hashtags.length) {
+  problems.push("caption.txt: put all the hashtags on the last line, and nothing else there");
+}
+if (lines[0].length > 125) problems.push(`caption.txt: the first line is ${lines[0].length} characters, the limit is 125`);
+const emojis = caption.match(/\p{RGI_Emoji}/gv) ?? [];
+if (emojis.length < 3 || emojis.length > 10) problems.push(`caption.txt has ${emojis.length} emojis, use 3 to 10`);
 
 // Every row in the Sources table needs a link.
 const sources = read("sources.md").split(/^# /m).find((part) => part.startsWith("Sources")) ?? "";
@@ -87,5 +94,5 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`OK: ${slides.length} slides, ${caption.length} character caption, ${hashtags.length} hashtags, ${rows.length} sources`);
+  console.log(`OK: ${slides.length} slides, ${caption.length} character caption, ${hashtags.length} hashtags, ${emojis.length} emojis, ${rows.length} sources`);
 }
