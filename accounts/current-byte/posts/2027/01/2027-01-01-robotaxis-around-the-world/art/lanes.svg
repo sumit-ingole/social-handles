@@ -1,0 +1,31 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.12); } }
+@keyframes show { from { opacity: 0; } }
+.taxi { animation: stray 3.2s 0.4s cubic-bezier(.45,0,.3,1) both; }
+.radar { animation: radar 1s linear infinite; }
+.t1 { animation: flow 2.6s linear infinite; } .t2 { animation: flow 2.6s -1.3s linear infinite; }
+.alert { animation: pop 0.5s 3.5s both; } .pulse { animation: pulse 1s 3.6s ease-out infinite both; }
+.trail { stroke-dasharray: 1020; animation: trail 3.2s 0.4s cubic-bezier(.45,0,.3,1) both; }
+@keyframes stray { 0% { transform: translate(-620px, 150px); } 45% { transform: translate(-330px, 150px); } 75% { transform: translate(-120px, 0); } }
+@keyframes trail { from { stroke-dashoffset: 1020; } }
+@keyframes flow { from { transform: translateX(-320px); } to { transform: translateX(1080px); } }
+@keyframes radar { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes pulse { from { opacity: .8; transform: scale(.8); } to { opacity: 0; transform: scale(1.7); } }
+</style>
+<defs><clipPath id="frame"><rect x="-120" width="1160" height="720"/></clipPath><pattern id="stripe" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="44" height="44" fill="var(--surface)"/><rect width="22" height="44" fill="var(--accent)"/></pattern></defs>
+<g clip-path="url(#frame)">
+<rect x="-120" y="150" width="1160" height="470" fill="color-mix(in srgb, var(--primary) 86%, var(--surface))"/>
+<rect x="330" y="160" width="710" height="140" fill="var(--accent)" opacity=".2"/>
+<path d="M-120 156H1040M-120 614H1040" stroke="var(--surface)" stroke-width="10"/>
+<path d="M-120 305H330M-120 460H1040" stroke="var(--surface)" stroke-width="8" stroke-dasharray="52 38"/>
+<path class="trail" d="M-120 383H360C470 383 470 232 590 232" fill="none" stroke="var(--highlight)" stroke-width="12"/>
+<g transform="translate(350 182)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(392 214)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(560 300)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(640 300)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(720 300)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(800 300)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(880 300)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g><g transform="translate(960 300)"><rect x="-20" y="14" width="40" height="9" fill="var(--accent)"/><path d="M-14 14L-4-20H4L14 14Z" fill="var(--accent)"/><path d="M-9-2H9" stroke="var(--primary)" stroke-width="7"/></g>
+<g transform="translate(790 176)"><rect width="34" height="108" fill="url(#stripe)" stroke="var(--ink)" stroke-width="5"/></g>
+<g class="t1"><g transform="translate(0 502)"><rect width="150" height="76" rx="20" fill="color-mix(in srgb, var(--surface) 70%, var(--primary))" stroke="var(--ink)" stroke-width="5"/><rect x="92" y="12" width="26" height="52" rx="8" fill="var(--primary)"/><rect x="20" y="14" width="18" height="48" rx="6" fill="var(--primary)"/></g></g><g class="t2"><g transform="translate(0 502)"><rect width="150" height="76" rx="20" fill="color-mix(in srgb, var(--surface) 70%, var(--primary))" stroke="var(--ink)" stroke-width="5"/><rect x="92" y="12" width="26" height="52" rx="8" fill="var(--primary)"/><rect x="20" y="14" width="18" height="48" rx="6" fill="var(--primary)"/></g></g>
+<g class="taxi"><g transform="translate(580 194)"><rect width="150" height="76" rx="20" fill="var(--highlight)" stroke="var(--ink)" stroke-width="5"/><rect x="92" y="12" width="26" height="52" rx="8" fill="var(--primary)"/><rect x="20" y="14" width="18" height="48" rx="6" fill="var(--primary)"/><circle class="radar" cx="66" cy="38" r="46" fill="none" stroke="var(--surface)" stroke-width="6"/><circle cx="66" cy="38" r="15" fill="var(--background)"/></g></g>
+</g>
+<g class="alert"><circle class="pulse" cx="655" cy="82" r="58" fill="var(--background)"/><path d="M597 24h116v116h-38l-20 30l-20-30h-38z" fill="var(--background)"/><path d="M655 50v40M655 112v2" stroke="var(--surface)" stroke-width="16" stroke-linecap="round"/></g>
+<text class="big" x="0" y="116" style="font-size:54px">Lane closed</text>
+<g transform="translate(20 664)"><g transform="scale(.5)"></g><rect y="0" width="54" height="30" rx="8" fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"/><text x="74" y="27">Robotaxi</text><rect x="290" width="54" height="30" rx="8" fill="color-mix(in srgb, var(--surface) 70%, var(--primary))" stroke="var(--ink)" stroke-width="4"/><text x="364" y="27">Other traffic</text></g>
+</svg>
