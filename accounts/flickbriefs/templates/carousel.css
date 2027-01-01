@@ -106,7 +106,7 @@ ol.sides li { margin-right: -22px; padding-right: 84px; background: var(--ink); 
 ol.sides li:last-child { margin: 0 0 0 -22px; padding-left: 92px; clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%); }
 ol.sides b { font-size: 92px; line-height: 0.92; }
 ol.flow li:is(li, :last-child) { isolation: isolate; padding-inline: 44px; background: none; }
-ol.flow li::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-8deg); background: var(--ink); }
+ol.flow li::before { content: ""; position: absolute; inset: 0 18px; z-index: -1; transform: skewX(-8deg); background: var(--ink); }
 ol.flow li:last-child::before { background: var(--key); }
 ol.flow li:not(:last-child)::after { bottom: -48px; background: var(--ink); }
 ol.flow b { font-size: 64px; line-height: 1; }

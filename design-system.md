@@ -27,11 +27,11 @@ The handle is always at the top left. Colours come only from the account's `bran
 
 - Pick the look that suits the topic, but never the same one twice in a row on an account. `npm run check` enforces this.
 - Covers in a big-type look need a title of 6 words or fewer. Other covers take up to 9.
-- Vary the slide types too: point, stat and list. Avoid three of the same type in a row.
+- Vary the slide types too. See "The reader's journey".
 
 ### Photo, chart and timeline slides
 
-Use one only when a picture, a comparison or a run of dates explains the point better than words.
+Show it when a picture, a comparison or a run of dates explains the point better than words.
 
 | | Current Byte | FlickBriefs | Progress Notes |
 |---|---|---|---|
@@ -61,8 +61,47 @@ Our own formats. Pick the one that suits the story, record it as `recipe` in `po
 | Progress Notes | `book-in-a-line` | A lesson from a book | The idea in our own words, where it fits, where it doesn't |
 
 - `cards` is each account's calling card: tickets, patch notes or a planning card. Use it at most once per post, near the end, as the slide worth saving.
-- One slide per post may move, as a silent 6-second clip.
 - Once a month, compare saves, shares, reach and follows by recipe, using `results` in `post.json`. Do more of what works after at least 4 posts of a recipe, and replace the weakest.
+
+## The reader's journey
+
+Plan every post as someone who has never heard of us, is half busy, and can leave at any swipe. Each slide must pay back the last swipe and give an honest reason for the next one.
+
+| Slide | What the reader is thinking | What the slide does |
+|---|---|---|
+| 1, cover | Is this for me? | One true, surprising or useful point, with a picture where it helps. Names the subject |
+| 2 | Why should I care? | The strongest fact or the effect on the reader, shown, not explained. Also works as an opening |
+| 3 to 4 | How? Since when? Compared with what? | One question per slide, answered with the picture that fits it |
+| Next to last but one | What's the catch? | The honest limit, or what is still unknown |
+| Next to last | What do I keep? | The slide worth saving: a card, checklist, dates or steps |
+| Last | What now? | One specific person to send it to, or one thing to do |
+
+- Before writing, list the questions a reader would ask, in order. Each becomes a slide. Cut any slide that answers a question nobody asks.
+- `next` at the foot of a slide names what the following slide answers, in up to 6 words. It must be answered straight away. Never "wait for it", "you won't believe" or "swipe".
+- Put the strongest material on slides 1 to 3. Never save the main fact for the end.
+- One idea per slide, readable in about 3 seconds. If it takes longer, draw it or split it.
+
+### Show it, don't tell it
+
+| The content is | Use |
+|---|---|
+| Amounts on one measure | `chart` |
+| "7 in 10 people" | `share`, only when the source gives a count out of 5, 10, 20 or 100 |
+| Before and after, two sides, two choices | `compare` |
+| How one thing leads to another, or how to do it | `flow` |
+| Dates | `timeline` |
+| One number that matters | `stat` |
+| A person, film, product or place | `photo`, by the image rules in `editorial-rules.md` |
+| Things to keep | `cards` |
+| A single point with no data | `point` with an `icon` from `engine/icons` that shows its meaning |
+
+- At most two slides per post may be words only (`list`, or `point` without an icon), and never two in a row. `npm run check` enforces this.
+- A picture must carry meaning. No icon that only decorates, and no chart for numbers the source doesn't compare.
+
+### Movement
+
+- Make one silent 6-second clip (`--motion`) when movement explains something: bars growing, steps in order, people filling in, or a slow move across a cover photo. Pick the slide that gains most. Skip it when nothing would be lost by standing still.
+- At most one per post. The still image must work alone, because automatic publishing handles images only for now.
 
 ## Standing out
 

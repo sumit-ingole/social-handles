@@ -14,12 +14,19 @@ Facts
 - Say who reported or claimed something. A company's claim about itself is a claim. Word anything pending as pending, in titles too.
 - Put the source name in a slide's `source` field when the slide states a fact.
 
-Slides: follow the post's `recipe` in `design-system.md`. Use a chart when numbers are compared, a timeline for dates, and a photo when the post is about a person, film or series and its `media` folder has one: make it slide 1, in place of `cover`, unless the recipe is `box-office`. Without one, use a big-type cover. Otherwise use words. 5 to 8 slides, one idea each, with no more than two of the same type in a row
+Plan first: read "The reader's journey" in `design-system.md`. As a first-time reader, list the questions you would ask, in order, and give each one a slide. Then choose how to show each answer from "Show it, don't tell it".
+
+Slides: use the post's `recipe` in `design-system.md`, and let the journey win where they differ. If the `media` folder has a photo of the subject, make it slide 1, in place of `cover`, unless the story is a number or comparison. 5 to 8 slides, one idea each, with no more than two of the same type in a row, and at most two slides of words only, never together
+- `next`: on every slide except a type `cover`, the last slide before the outro, and the outro. Up to 6 words naming what the following slide answers, such as "What parents would see". An arrow is added for you. Never use the same one twice.
+- `source` and `next` may each take 2 lines at most, so keep sources short and put the detail in `sources.md`.
 - `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words, or 6 if `look` in `post.json` is `alert` or `dark`). It must make sense alone and be fully true.
-- `point`: `title` (up to 8 words), `body` (up to 32 words), optional `kicker` and `source`.
+- `point`: `title` (up to 8 words), `body` (up to 25 words), optional `kicker` and `source`, and `icon`: a name from `engine/icons/names.txt` that shows the meaning.
 - `stat`: `value` (up to 5 characters), `title`, optional `body` and `source`.
 - `list`: `title`, `items` (2 to 4, up to 9 words each), optional `source`.
 - `chart`: `title`, `measure` (what is being compared, up to 20 words), `bars` (2 to 5 rows written "label | value", all the same measure and unit) and `source`. Never mix studies or measures in one chart.
+- `compare`: `title`, `sides` (exactly 2 rows written "label | text", up to 10 words of text each) and `source`. The second side is highlighted, so make it the new or more important one.
+- `share`: `count` (such as "7 in 10", out of 5, 10, 20 or 100, exactly as the source gives it), `title`, `measure` (who was counted) and `source`.
+- `flow`: `title`, `steps` (2 to 4 rows written "step | what happens", up to 7 words each) and `source`.
 - `timeline`: `title`, `steps` (2 to 5 rows written "date | what happens") and `source`.
 - `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence. Event, year"; in breaking news "File photo:" unless it shows the event itself; for a CC BY-SA photo add "Slide: " and the same licence, such as "Slide: CC BY-SA 4.0"), optional `kicker`, `body` (up to 20 words), `source`, and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). Show only people the post is about. Name the person in the title or body, and never word it as if the photo shows the news or the film.
 - `cards`: `title`, `cards` (3 to 6 rows written "label | text") and optional `source`. FlickBriefs: tickets, "day | film". Current Byte: patch notes, "one-word tag | change". Progress Notes: a planning card filled in as an example, "prompt | answer".

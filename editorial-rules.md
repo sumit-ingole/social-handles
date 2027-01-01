@@ -13,7 +13,11 @@ This is a practical checklist, not legal advice.
 
 Use the picture that serves the post. Not every post needs one.
 
-For FlickBriefs, look for a picture when the story is about a person, film or series, because a known face stops people scrolling. Skip it when a number, list or chart is the story, or when the only photos are poor. For a film or series, try in this order: its stars, its director, a real place in the story, then our own illustration.
+These rules cover all three accounts. Look for a photo when the story is about a person, film, company, place or thing people know by sight, because a familiar sight stops people scrolling. Skip it when a number or comparison is the story, or when the only photos are poor. Try in this order, then use our own illustration:
+
+- FlickBriefs: the film or series' stars, its director, a real place in the story.
+- Current Byte: the person in the news, the product or device, the company's building.
+- Progress Notes: the researcher or author named in the post. Never a stranger's photo to stand for a feeling or a condition. Charts, icons and cards usually serve this account better.
 
 | What | Rule |
 |---|---|
