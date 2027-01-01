@@ -101,6 +101,27 @@ for (const [i, slide] of slides.entries()) {
     problems.push(`Slide ${i + 1}: a share-alike photo needs "Slide: ${licence}" in the credit`);
   }
 }
+
+// The reader's journey, from design-system.md: show more than we tell, and lead from each slide to the next.
+if (slides.length && (slides.length < 5 || slides.length > 8)) problems.push(`slides.json has ${slides.length} slides, use 5 to 8`);
+if (slides.length && slides.at(-1).type !== "outro") problems.push("The last slide must be an outro");
+const wordsOnly = (slide: any) => slide?.type === "list" || (slide?.type === "point" && !slide.icon);
+const wordy = slides.flatMap((slide: any, i: number) => wordsOnly(slide) ? [i + 1] : []);
+if (wordy.length > 2) problems.push(`Slides ${wordy.join(", ")} are words only, the limit is 2. Draw one, or give a point an icon`);
+for (const n of wordy) if (wordy.includes(n + 1)) problems.push(`Slides ${n} and ${n + 1} are both words only, show one as a picture`);
+const words = (text = "") => text.split(/\s+/).filter(Boolean).length;
+const seenNext = new Set<string>();
+for (const [i, slide] of slides.entries()) {
+  if (slide.type === "point" && words(slide.body) > 25) problems.push(`Slide ${i + 1}: the body has ${words(slide.body)} words, the limit is 25`);
+  if (slide.next) {
+    if (words(slide.next) > 6) problems.push(`Slide ${i + 1}: "next" has more than 6 words`);
+    if (seenNext.has(slide.next)) problems.push(`Slide ${i + 1}: "next" repeats an earlier one`);
+    seenNext.add(slide.next);
+  } else if (slide.type !== "cover" && i < slides.length - 2) {
+    problems.push(`Slide ${i + 1}: add "next", what the following slide answers`);
+  }
+}
+
 const slidesDir = join(dir, "slides");
 const images = existsSync(slidesDir) ? readdirSync(slidesDir).filter((file) => file.endsWith(".jpg")) : [];
 if (images.length !== slides.length) problems.push(`${slides.length} slides written but ${images.length} rendered`);

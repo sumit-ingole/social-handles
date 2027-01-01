@@ -41,6 +41,8 @@ Measured on the Snap post, 31 December 2026, from the usage percentages Claude C
 | Breaking-news check with no alerts | under 1% | under 0.1% |
 | Full week: 9 posts, up to 4 breaking posts, 14 checks | spread over the week | about 8%, allow 15% |
 
+The first-time reader check (1 January 2027) usually adds one more writer turn and one more look at the slides. Allow about 20% of a 5-hour window for 3 posts until the run on 3 January is measured. Charts, icons and clips are drawn by scripts, so they use no AI. If a run gets close to the limit, skip the clip and the second designer pass first, never the fact check.
+
 ## Still to build, in order
 
 1. Measure the first full run on 3 January and correct the table above.

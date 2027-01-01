@@ -5,7 +5,17 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 
-// Only the photo messages matter here: the rest of the post is left empty.
+// Only the messages under test matter here: the rest of the post is left empty.
+function slideProblems(slides: object[]) {
+  const dir = mkdtempSync(join(tmpdir(), "check-"));
+  try {
+    writeFileSync(join(dir, "slides.json"), JSON.stringify(slides));
+    return spawnSync(process.execPath, [resolve("engine/src/check.ts"), dir], { encoding: "utf8" }).stderr;
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+
 function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", breaking = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "check-"));
   try {
@@ -40,4 +50,12 @@ test("a share-alike photo puts its licence on the slide, and other licences stay
   assert.match(photoProblems("Photo: A / CC BY-SA 4.0. 2024", { licence: "CC BY-SA 4.0" }), /Slide: CC BY-SA 4.0/);
   assert.equal(photoProblems("Photo: A / CC BY-SA 4.0. 2024. Slide: CC BY-SA 4.0", { licence: "CC BY-SA 4.0" }), "");
   assert.match(photoProblems("Photo: A. 2024", { licence: "CC BY-NC-SA 4.0" }), /not allowed/);
+});
+
+test("a post shows more than it tells, and each slide leads to the next", () => {
+  const point = { type: "point", body: "Short." };
+  const good = slideProblems([{ type: "cover" }, { ...point, icon: "bell", next: "A" }, { ...point, next: "B" }, { type: "cards" }, { type: "outro" }]);
+  assert.doesNotMatch(good, /^Slide|outro|slides\.json has/m);
+  const bad = slideProblems([{ type: "cover" }, { ...point, next: "A" }, { type: "list", next: "A" }, { ...point, body: "word ".repeat(26) }, { type: "cards" }, { type: "cards" }]);
+  for (const message of [/Slides 2, 3, 4 are words only/, /Slides 2 and 3 are both/, /Slide 3: "next" repeats/, /Slide 4: add "next"/, /26 words, the limit is 25/, /must be an outro/]) assert.match(bad, message);
 });
