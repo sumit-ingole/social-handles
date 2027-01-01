@@ -8,9 +8,10 @@ Record it as `style` in `post.json`, so results can be compared.
 |---|---|---|
 | `journey` | Polished wording, each slide answers the next question, charts and icons, few photos | Posts for 2 January 2027 |
 | `simple` | Everyday words, one fact per slide, a large photo on most slides | New-style posts for 1 January 2027 |
-| `mixed` | The wording and journey of the first, the large photos of the second, clear on the first read | Every planned post from 3 January 2027 |
+| `mixed` | The wording of the first, made plainer, with the large photos of the second | Planned for 3 January 2027, replaced before use |
+| `house` | Our own: polished, assured wording, the reader's journey, large photos, and our own animated drawings that show the point happening | Every post from the run of 2 January 2027 |
 
-Use `mixed` unless Sumit asks otherwise. Fonts, colours and signatures are the same in all three. The writing rules are in `.claude/agents/writer.md`.
+Use `house` unless Sumit asks otherwise. Sumit chose it on 1 January 2027: sophisticated but easy to follow, and our own format instead of one borrowed from other channels. Samples of all three accounts are in `engine/examples/<account>-house`. Fonts, colours and signatures are the same in every style. The writing rules are in `.claude/agents/writer.md`.
 
 Each account has a fixed signature, so people recognise it before reading the handle, and three looks, so the grid doesn't repeat itself.
 
@@ -93,8 +94,8 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 - Before writing, list the questions a reader would ask, in order. Each becomes a slide. Cut any slide that answers a question nobody asks.
 - `next` at the foot of a slide names what the following slide answers, in up to 6 words. It must be answered straight away. Never "wait for it", "you won't believe" or "swipe".
 - Put the strongest material on slides 1 to 3. Never save the main fact for the end.
-- In the mixed style, a photo is on at least half the slides (3 of 7, 4 of 8), found by the image rules, with a tall photo wherever one is good enough. The other slides carry the argument: a chart, comparison, flow, timeline or cards. Use different photos, not one photo cropped twice.
-- If free photos are poor, pick another topic or angle first. If the topic is worth it anyway, give the reason in `fewPhotosReason` in `post.json`. `npm run check` enforces this.
+- Photos and our own drawings together carry at least half the slides (3 of 7, 4 of 8), with at least one of each. FlickBriefs leans on photos of stars, Progress Notes on drawings, Current Byte on both. Use different photos, not one photo cropped twice.
+- If free photos are poor, pick another topic or angle first. If the topic is worth it anyway, give the reason in `fewPhotosReason` in `post.json`. If nothing in the story can be shown happening, or breaking news can't wait, give it in `noSceneReason`. `npm run check` enforces both.
 - Choose topics people in many countries know by name.
 - One idea per slide, readable in about 3 seconds. If it takes longer, draw it or split it.
 
@@ -106,6 +107,7 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 | "7 in 10 people" | `share`, only when the source gives a count out of 5, 10, 20 or 100 |
 | Before and after, two sides, two choices | `compare` |
 | How one thing leads to another, or how to do it | `flow` |
+| Something that happens, moves, changes or is easier seen than explained | `scene`, our own drawing |
 | Dates | `timeline` |
 | One number that matters | `stat` |
 | A person, film, product or place | `photo`, by the image rules in `editorial-rules.md` |
@@ -115,10 +117,22 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 - At most two slides per post may be words only (`list`, or `point` without an icon), and never two in a row. `npm run check` enforces this.
 - A picture must carry meaning. No icon that only decorates, and no chart for numbers the source doesn't compare.
 
-### Movement
+### Drawings and explainers
 
-- Make one silent 6-second clip (`--motion`) when movement explains something: bars growing, steps in order, people filling in, or a slow move across a cover photo. Pick the slide that gains most. Skip it when nothing would be lost by standing still.
-- At most one per post. The still image must work alone, because automatic publishing handles images only for now.
+Our drawings demonstrate the point, as a good teacher would at a whiteboard. They are what makes a post ours. The illustrator agent draws them as animated SVG files in the post's `art` folder, so one file gives the still slide, the moving slide and the video.
+
+| | Made with | Use |
+|---|---|---|
+| Illustration | A `scene` slide | 1 to 3 per post, where seeing it happen explains more than words |
+| Moving slide, 6 seconds, 4:5 | `--motion <slide>` | One per post, for the drawing (or chart) that gains most from movement |
+| Explainer video, 20 to 30 seconds, 9:16 | `video.json` and `--video` | Stories with a process, a cause or a change over time. At most one a day across the accounts to start with, for the story that gains most |
+
+- Show an action with a result: before, what happens, after. A drawing that only decorates is cut.
+- The same hand on every post: flat shapes, thick outlines, the account's colours only. Current Byte is blocky, FlickBriefs slanted, Progress Notes round.
+- Everything works without sound. In the video, the words come first and the drawing proves them. Scenes change with a wipe in the account's own shape.
+- The video keeps the top 200 and bottom 300 pixels clear, where Instagram puts its buttons.
+- The still image must work alone, because automatic publishing handles images only for now.
+- No film clips, no characters or costumes from films, no recognisable drawing of a real person.
 
 ## Standing out
 

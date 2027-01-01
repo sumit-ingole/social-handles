@@ -21,7 +21,7 @@ These rules cover all three accounts. Look for a photo when the story is about a
 
 | What | Rule |
 |---|---|
-| Our own type, charts, illustration and motion | Always fine |
+| Our own type, charts, illustration and motion | Always fine. Never draw a recognisable real person, or a film's characters, costumes or logo |
 | Photos under CC BY, CC0 or public domain | Fine, saved with `npm run photo` so the proof is kept. Credit on the slide and in the caption |
 | CC BY-SA photos | Only if no photo above suits. We share that one slide under the same licence and say so in its credit. Tell Sumit when asking for approval |
 | NC and ND photos | Never. We are a business, and we crop |
@@ -72,7 +72,7 @@ This repo is public, so storing something here is publishing it.
 ## Global audience
 
 - Choose stories that matter in more than one country. Explain local names and terms.
-- Use plain English. Give US dollars, plus local currency where useful. Give dates with a country or time zone where it matters.
+- Write polished English that a reader anywhere follows on the first read. Give US dollars, plus local currency where useful. Give dates with a country or time zone where it matters.
 - Say where an AI tool, film or streaming release is available. Never imply worldwide availability without a source.
 - Name the country for release dates and age ratings.
 - Keep money and career advice general. No country-specific tax, legal or investment advice.
@@ -90,5 +90,5 @@ This repo is public, so storing something here is publishing it.
 - Each factual claim has a link in sources.md.
 - 3 to 5 specific hashtags on the last line of the caption. Instagram allows [5 at most](https://help.instagram.com/351460621611097), checked 1 January 2027.
 - 3 to 10 emojis in the caption, as signposts. Never to joke about harm, or to hint at something we can't source.
-- No music on carousels. Instagram's song library is for [personal, non-commercial use](https://help.instagram.com/402084904469945), and our accounts are media brands. For future reels, use only Meta's Sound Collection.
+- No music on carousels. Instagram's song library is for [personal, non-commercial use](https://help.instagram.com/402084904469945), and our accounts are media brands. On our own videos: silence, Sumit's own voice, or Meta's Sound Collection.
 - Sumit approves before publishing.

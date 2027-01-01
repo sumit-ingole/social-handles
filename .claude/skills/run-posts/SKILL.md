@@ -1,6 +1,6 @@
 ---
 name: run-posts
-description: Orchestrates the social-handles post workflow from topic to review - picks topics, runs the researcher, writer, designer and verifier agents, and asks Sumit to approve. Use to create, draft or prepare Instagram posts for any of the three accounts, for planned slots or breaking news.
+description: Orchestrates the social-handles post workflow from topic to review - picks topics, runs the researcher, writer, illustrator, designer and verifier agents, and asks Sumit to approve. Use to create, draft or prepare Instagram posts for any of the three accounts, for planned slots or breaking news.
 ---
 
 # Run posts
@@ -12,7 +12,7 @@ You are the orchestrator. You choose topics, create folders, hand out work and o
 1. Follow "Each session" in `CLAUDE.md`. Run `npm install` if `node_modules` is missing.
 2. Work out which posts are due from each account's `content-plan.json`: the next day's slots by default, or what Sumit asked for. Skip slots that already have a folder.
 3. An account without `templates/carousel.css` can't be rendered. Say so and leave it out.
-4. Reels aren't supported by the renderer yet. Make carousels until they are.
+4. Every post is a carousel. One a day may also get a short explainer video for Reels (step 3).
 
 ## 2. Choose the topic
 
@@ -25,13 +25,13 @@ Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug
 Run these in order within a post:
 
 1. `researcher`: give it the folder, account, topic and why you chose it.
-2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best ones: enough for half the slides in the mixed style, so usually 3 or 4. Use the order for the account in "Images and video" in `editorial-rules.md`, up to 4 names. In breaking news about a person, take the newest photo that suits. The date shown can be the upload date, above all for Bollywood Hungama photos, so confirm the event and year from the description or source page. Skip a "(cropped)" copy that is larger than its original: it was enlarged and the face may look smoothed. For a Bollywood Hungama photo, give the writer the "First published" link for the caption. A photo marked small is fine if the face still looks sharp on the slide. No posters, stills or clips. Share-alike photos are listed apart: use one only if no other suits, with `--share-alike` at the end of the save command. In a cloud session put `NODE_USE_ENV_PROXY=1` first. A search can take up to 2 minutes, because Wikimedia makes shared addresses wait, so search one name at a time. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. Check that it shows the right person, and not a statue or another guest. If nothing usable is found, make the post without a photo and give the reason in `fewPhotosReason` in `post.json`. If either command ends with exit code 2, Wikimedia was too busy: try once more a few minutes later, then go on without a photo. A missing photo never holds up or fails a post.
+2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best ones: usually 2 or 3, because our own drawings carry the other visual slides. Use the order for the account in "Images and video" in `editorial-rules.md`, up to 4 names. In breaking news about a person, take the newest photo that suits. The date shown can be the upload date, above all for Bollywood Hungama photos, so confirm the event and year from the description or source page. Skip a "(cropped)" copy that is larger than its original: it was enlarged and the face may look smoothed. For a Bollywood Hungama photo, give the writer the "First published" link for the caption. A photo marked small is fine if the face still looks sharp on the slide. No posters, stills or clips. Share-alike photos are listed apart: use one only if no other suits, with `--share-alike` at the end of the save command. In a cloud session put `NODE_USE_ENV_PROXY=1` first. A search can take up to 2 minutes, because Wikimedia makes shared addresses wait, so search one name at a time. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. Check that it shows the right person, and not a statue or another guest. If nothing usable is found, make the post without a photo and give the reason in `fewPhotosReason` in `post.json`. If either command ends with exit code 2, Wikimedia was too busy: try once more a few minutes later, then go on without a photo. A missing photo never holds up or fails a post.
 3. `writer`: give it the folder, account and the suggested angle. If there is no photo, say so: it then uses a big-type cover and no `photo` slide, whatever the recipe says.
-4. `designer`: give it the folder. It also reads the post as a first-time viewer. Send its points to the writer once, then render again. Don't repeat this for matters of taste.
-5. Run `npm run check -- <post folder>` yourself. It needs no AI.
-6. `verifier`: give it the folder.
-
-If movement would explain something (see "Movement" in `design-system.md`), also run `npm run render -- <post folder> --motion <slide>` after the check passes. It saves a silent 6-second clip of our own design, which can replace that slide in the carousel. At most one per post.
+4. `illustrator`: give it the folder, if `slides.json` has a `scene`. Ask for the explainer video too if this is the day's story that gains most from one (see "Drawings and explainers" in `design-system.md`): at most one a day across the accounts, and none for breaking news unless it is ready in time.
+5. `designer`: give it the folder. It also reads the post as a first-time viewer. Send its points to the writer once, then render again. Don't repeat this for matters of taste.
+6. Save the moving slide: `npm run render -- <post folder> --motion <slide>` for the drawing or chart that gains most from movement. It can replace that slide in the carousel. One per post, and none if nothing would be lost by standing still. If the post has a `video.json`, run `npm run render -- <post folder> --video` after the last change to it or its drawings.
+7. Run `npm run check -- <post folder>` yourself. It needs no AI.
+8. `verifier`: give it the folder.
 
 Running together:
 - Posts are independent, so run different posts at the same time, up to 3 agents at once.
@@ -50,18 +50,18 @@ Running together:
 
 Commit and push the branch. Then show each post in the chat, before asking anything:
 
-1. Show the slide images themselves with `SendUserFile`, `display` set to `render`: one call per post, every JPEG in slide order, then any clip in `motion`, with the account and posting time as the caption. Never send only links, file paths or a description instead. If the images can't be shown, say so and don't ask for approval yet.
+1. Show the slide images themselves with `SendUserFile`, `display` set to `render`: one call per post, every JPEG in slide order, then any clip in `motion` and `video`, with the account and posting time as the caption. Never send only links, file paths or a description instead. If the images can't be shown, say so and don't ask for approval yet.
 2. Below them, give the caption text, the source links and the posting time in New York and India. Say what the verifier couldn't confirm. Say if a slide uses a share-alike photo, because anyone may then reuse that slide with credit. If the researcher found an official trailer or poster, name the account and link, and suggest Sumit reposts it from the studio's own Instagram after posting.
 3. After any change to a slide, show that post's images again before asking again.
 4. Run `npm run guide -- <post folder>` (no AI). It writes `upload-guide.md`: image order, caption to copy, music, settings and what to do after posting. Give its steps in the chat with the caption in a code block, and attach the file. Run it again after any change to the slides, caption or time.
 
 Ask once: approve these posts and merge to `main`?
 
-For each approved post, set `approvedBySumit` to true and `status` to `approved`, and copy its `slides`, any `motion`, `caption.txt` and `upload-guide.md` to `ready-to-post/<date>-<account>`. Then follow the merge steps in `CLAUDE.md`. Never publish to Instagram without that approval.
+For each approved post, set `approvedBySumit` to true and `status` to `approved`, and copy its `slides`, any `motion` and `video`, `caption.txt` and `upload-guide.md` to `ready-to-post/<date>-<account>`. Then follow the merge steps in `CLAUDE.md`. Never publish to Instagram without that approval.
 
 ## 6. Remind Sumit to publish
 
-After approval, planned and breaking posts alike: set one reminder per post for 15 minutes before its time (`send_later` in a cloud session). If the time is less than 15 minutes away or has passed, send the details at once. The reminder's message gives everything needed to publish from a phone: the account, the time in India and New York, every slide in order as an attachment, the caption in a code block, and the steps from `upload-guide.md`. Ask for the post's link afterwards and save it as `publishedUrl`. Skip the reminder if the post is already published or on hold.
+After approval, planned and breaking posts alike: set one reminder per post for 15 minutes before its time (`send_later` in a cloud session). If the time is less than 15 minutes away or has passed, send the details at once. The reminder's message gives everything needed to publish from a phone: the account, the time in India and New York, every slide and clip in order as an attachment, the caption in a code block, and the steps from `upload-guide.md`. Ask for the post's link afterwards and save it as `publishedUrl`. Skip the reminder if the post is already published or on hold.
 
 ## Scheduled runs
 
