@@ -1,0 +1,27 @@
+{
+  "account": "current-byte",
+  "slug": "snap-teen-safety-settlement",
+  "pillar": "Tech industry",
+  "format": "carousel",
+  "look": "blue",
+  "recipe": "patch-notes",
+  "style": "journey",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-02T08:30:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "account": "flickbriefs",
+  "slug": "january-2027-watchlist",
+  "pillar": "Movie and OTT releases",
+  "format": "carousel",
+  "look": "gold",
+  "recipe": "tickets",
+  "style": "journey",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-02T11:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

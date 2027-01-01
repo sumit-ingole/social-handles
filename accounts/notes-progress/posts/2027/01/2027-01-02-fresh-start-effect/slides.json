@@ -1,0 +1,9 @@
+[
+  { "type": "cover", "kicker": "Fresh starts", "title": "January 1 isn't your *only* start date" },
+  { "type": "chart", "title": "At this gym, a new week *beat the new year*", "measure": "Rise in the chance of a gym visit, compared with baseline", "bars": ["New semester | 47.1%", "*New week* | 33.4%", "New month | 14.4%", "New year | 11.6%"], "source": "Dai, Milkman and Riis, 2014. 11,912 students, one US gym.", "next": "Why would a date matter?" },
+  { "type": "compare", "title": "Same date, *two names*", "sides": ["Third Thursday in March | 7.23% picked it for a goal reminder", "First day of spring | 25.61% picked it for a goal reminder"], "source": "Dai, Milkman and Riis, 2015. Online test, 165 people.", "next": "Here's the catch" },
+  { "type": "point", "icon": "door-open", "kicker": "The limit", "title": "Starting is *only the first part*", "body": "One study counted gym visits, the other reminder choices. Neither shows that a fresh start date helps anyone reach a goal.", "source": "Dai, Milkman and Riis, 2014 and 2015", "next": "So do people keep going?" },
+  { "type": "share", "count": "55 in 100", "title": "said their resolution *was a success*", "measure": "People who answered one year after making a New Year's resolution. They judged it themselves.", "source": "Oscarsson and colleagues, PLOS ONE, 2020", "next": "Give yours a plan" },
+  { "type": "cards", "title": "Your *fresh start* card", "cards": ["My start date | Next Monday", "My first step | Walk for ten minutes", "If I miss a day | I pick another date"], "source": "Our example, not a study result. Save it and write your own." },
+  { "type": "outro", "title": "What's your *next start date?*", "body": "Write it in the comments. Then send the card to a friend who is setting a goal." }
+]
