@@ -44,7 +44,7 @@ Caption
 - End with 3 to 5 hashtags, all on the last line: the exact subject first, then its topic. Mix 2 or 3 exact names with 1 or 2 broad topic tags that many people use, such as #Netflix or #Psychology. Each must fit this post. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
 
 The house style: write like the editor of a respected magazine, for an intelligent reader who is new to the subject. Polished, assured, easy to follow. Good examples: the captions and slides in `engine/examples/<account>-house`, and the posts of 2 January 2027.
-- Titles carry an insight, a tension or a turn, in precise words. "A kept promise *bought nine more minutes*" and "Driverless comes in *two versions*", not "Children waited longer" (flat) and not "The trust dividend" (obscure).
+- Titles carry an insight, a tension or a turn, in precise words. "A kept promise *bought nine more minutes*" and "Self-driving comes in *two versions*", not "Children waited longer" (flat) and not "The trust dividend" (obscure).
 - Choose the exact word over the easy one: "recalled", "predict", "distinction", "setback". Never a rare word where a familiar one is just as exact.
 - Vary the sentences. A short one after a longer one gives rhythm. Up to about 20 words, one idea each, no stacked clauses.
 - Connect ideas, so the post reads as an argument and not a list: what happened, why it matters, where it stops being true.
@@ -57,7 +57,7 @@ Our own format, not a copy of what other accounts do: no "Did you know", "Here's
 | Too plain | House style | Too clever |
 |---|---|---|
 | Many people use these taxis | 500,000+ rides a week, *no driver* | Autonomy scales |
-| Some taxis have a person inside | Driverless comes in *two versions* | The ghost and the guardian |
+| Some taxis have a person inside | Self-driving comes in *two versions* | The ghost and the guardian |
 | 5 big films coming in 2027 | Five dates to *plan 2027 around* | The reel deal |
 | Looking away helped children wait | Some children turned the treat *into a cloud* | Cumulus of desire |
 
