@@ -10,6 +10,7 @@
   "breaking": false,
   "scheduledFor": "2027-01-01T08:30:00-05:00",
   "publishedUrl": "",
+  "creditDateReason": "The caption says how current the city list is",
   "needsAiLabel": false,
   "checks": {
     "factsSourced": true,

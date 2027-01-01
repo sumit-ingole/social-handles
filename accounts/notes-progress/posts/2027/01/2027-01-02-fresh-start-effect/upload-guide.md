@@ -45,7 +45,7 @@ If you drop the goal, use the next new week to pick it up again.
 
 Save this for your next start date, and follow @notes.progress for one usable idea at a time.
 
-Sources: Dai, Milkman and Riis (Management Science, 2014; Psychological Science, 2015); Oscarsson and colleagues (PLOS ONE, 2020 and 2026).
+Sources: Dai, Milkman and Riis (Management Science; Psychological Science); Oscarsson and colleagues (PLOS ONE).
 
 #NewYearGoals #FreshStartEffect #GoalSetting #HabitBuilding #Psychology
 ```

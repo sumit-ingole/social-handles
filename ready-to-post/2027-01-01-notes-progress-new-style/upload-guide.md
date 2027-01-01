@@ -7,7 +7,7 @@
 Button names can differ a little between phones.
 
 1. Save the 8 images to your phone, then open Instagram and check you are on @notes.progress.
-2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap the images in this order:
+2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap them in this order:
    1. 01.jpg: "One marshmallow now, or two later?"
    2. 02.jpg: "Children of about 4 had to choose"
    3. 03.jpg: "Waiting tells us less than we thought"
@@ -41,7 +41,7 @@ The marshmallow test is famous, but one treat does not decide a child's future.
 
 💚 Save the plan for your next hard wait, or send it to a parent. Follow @notes.progress for more simple ideas.
 
-Sources: Mischel et al. (2011), Kidd et al. (2013), Watts et al. (2018)
+Sources: Mischel et al., Kidd et al., Watts et al.
 Photos: Mark S (CC BY 2.0), Thomson M (CC BY 3.0), THOR (CC BY 2.0), Tobias Barkskog (CC BY 3.0)
 
 #MarshmallowTest #Willpower #SelfControl #Parenting #Psychology
