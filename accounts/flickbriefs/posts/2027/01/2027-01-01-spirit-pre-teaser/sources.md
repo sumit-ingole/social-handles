@@ -38,7 +38,11 @@
 
 # Visual suggestions
 
-- No photo is available for this post. Use our own type and design.
+- Photo: media/prabhas.jpg (Prabhas only), inside our own design. It is from "Saaho" publicity, not from "Spirit", so say so on the slide. It must not look like he endorses us.
+  - The file is the original 585 x 656 Commons upload, not the upscaled copy. It carries a Bollywood Hungama watermark, which our crop removes, so the credit goes on the slide and in the caption.
+  - Slide credit: "Prabhas at a Saaho press meet, about 2019 (inferred). Photo: Bollywood Hungama, CC BY 3.0 (cropped)".
+  - Caption credit: "Photo: Prabhas at a press meet for Saaho, about 2019 (inferred), by Bollywood Hungama, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons. Cropped and resized."
+  - DOUBT: the year is inferred. The film came out on 30 August 2019, but the source gallery shows no date or city. The Commons date of 17 October 2024 matches the upload day, not the event.
 - Timeline: 2015, 2017, 2023, 2024, 2027 (from the table).
 - No box-office chart. The figures here are for different films and measured on different bases, so they are not comparable.
 - Do not use or re-upload any still, poster or clip. The pre-teaser can be described, or pointed to as a T-Series release.
@@ -47,3 +51,4 @@
 
 | File | Origin | Licence or permission |
 |---|---|---|
+| media/prabhas.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Prabhas_at_Saaho_Pre_release_event.jpg), original 585 x 656 file, from a [Bollywood Hungama photo of the "Saaho" press meet](https://www.bollywoodhungama.com/news/parties-and-events/photos-prabhas-shraddha-kapoor-chunky-pandey-others-snapped-press-meet-saaho/photos-prabhas-shraddha-kapoor-chunky-pandey-and-others-snapped-at-the-press-meet-of-saaho-5/). Commons calls it a "pre-release event". | CC BY 3.0, credit Bollywood Hungama. Commons licence review 9 December 2024. Proof: media/prabhas.jpg.licence.json |
