@@ -24,7 +24,7 @@ Sumit publishes from their phone until automatic publishing is built.
 
 - Friday 1 January 2027, all three accounts: approved, in `ready-to-post`.
 - Friday 1 January 2027, FlickBriefs breaking post on the "Spirit" pre-teaser: approved for 5:30 pm India, in `ready-to-post/2027-01-01-flickbriefs-spirit`.
-- Monday 4 January, all three accounts: made on 1 January in the simpler, more visual style, approved on 1 January, in `ready-to-post` on this branch until Sumit says to merge. So the run on Sunday 3 January has nothing to make, and the first full automatic run is Tuesday 5 January.
+- Friday 1 January 2027, the new simpler, more visual style: three more posts (`robotaxis-around-the-world`, `marshmallow-test`, `big-films-2027`), approved and moved from Monday to tonight, in `ready-to-post/2027-01-01-<account>-new-style` on this branch until Sumit says to merge. Monday 4 January is open again.
 
 ## Runs without the Mac
 

@@ -1,6 +1,6 @@
 # Upload guide: @notes.progress
 
-**Post at:** Monday, January 4 at 8:30 PM India (Monday, January 4 at 10:00 AM New York)
+**Post at:** Friday, January 1 at 8:30 PM India (Friday, January 1 at 10:00 AM New York)
 
 ## Steps, on your phone
 

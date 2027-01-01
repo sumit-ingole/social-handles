@@ -1,6 +1,6 @@
 # Upload guide: @current.byte
 
-**Post at:** Monday, January 4 at 7:00 PM India (Monday, January 4 at 8:30 AM New York)
+**Post at:** Friday, January 1 at 7:00 PM India (Friday, January 1 at 8:30 AM New York)
 
 ## Steps, on your phone
 

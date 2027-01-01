@@ -1,6 +1,6 @@
 # Upload guide: @flickbriefs
 
-**Post at:** Monday, January 4 at 9:30 PM India (Monday, January 4 at 11:00 AM New York)
+**Post at:** Friday, January 1 at 9:30 PM India (Friday, January 1 at 11:00 AM New York)
 
 ## Steps, on your phone
 
