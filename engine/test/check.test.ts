@@ -16,14 +16,14 @@ function slideProblems(slides: object[]) {
   }
 }
 
-function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", breaking = false } = {}) {
+function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", title = "", breaking = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "check-"));
   try {
     mkdirSync(join(dir, "media"));
     writeFileSync(join(dir, "post.json"), JSON.stringify({ breaking, scheduledFor: "2027-01-04T11:00:00-05:00" }));
     writeFileSync(join(dir, "slides.json"), JSON.stringify([{ type: "photo", image: "media/a.jpg", credit }]));
     writeFileSync(join(dir, "media/a.jpg"), "");
-    writeFileSync(join(dir, "media/a.jpg.licence.json"), JSON.stringify({ licence, taken, page: "p" }));
+    writeFileSync(join(dir, "media/a.jpg.licence.json"), JSON.stringify({ licence, taken, title, page: "p" }));
     const { stderr } = spawnSync(process.execPath, [resolve("engine/src/check.ts"), dir], { encoding: "utf8" });
     assert.match(stderr, /caption.txt is missing/); // it ran to the end
     return stderr.split("\n").filter((line) => /credit|licence "/.test(line)).join("\n");
@@ -37,6 +37,7 @@ test("a photo's credit must give its year", () => {
   assert.match(photoProblems("Photo: A / CC BY 4.0. Toronto, 2025"), /2024 or earlier/);
   assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2024"), "");
   assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2019"), "");
+  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2025", { title: "File:Someone TIFF 2025.jpg" }), "");
 });
 
 test("breaking news marks an older photo as a file photo, but not one of the event", () => {

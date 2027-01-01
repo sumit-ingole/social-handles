@@ -81,6 +81,8 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 - Before writing, list the questions a reader would ask, in order. Each becomes a slide. Cut any slide that answers a question nobody asks.
 - `next` at the foot of a slide names what the following slide answers, in up to 6 words. It must be answered straight away. Never "wait for it", "you won't believe" or "swipe".
 - Put the strongest material on slides 1 to 3. Never save the main fact for the end.
+- Give most slides a real picture: aim for a photo on at least half of them, found by the image rules, with a tall photo wherever one is good enough. One title, person or place per slide can carry a whole slide. If free photos are poor, pick another topic or angle before falling back to words.
+- Choose topics people in many countries know by name.
 - One idea per slide, readable in about 3 seconds. If it takes longer, draw it or split it.
 
 ### Show it, don't tell it

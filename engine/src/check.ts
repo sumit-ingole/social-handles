@@ -86,12 +86,13 @@ for (const [i, slide] of slides.entries()) {
     continue;
   }
   if (!media.includes(`${slide.image.slice("media/".length)}.licence.json`)) continue;
-  const { taken, licence } = JSON.parse(read(`${slide.image}.licence.json`));
+  const { taken, licence, title = "" } = JSON.parse(read(`${slide.image}.licence.json`));
   // The year shows readers how old a photo is, so it can't pass for a picture of today's news.
-  // Wikimedia may give the upload date, so an earlier year is fine.
+  // Wikimedia may give the upload date, so an earlier year is fine. A camera clock can also be wrong,
+  // so the year in the photo's own title counts too.
   const year = taken?.match(/\b(19|20)\d\d\b/)?.[0];
   const given: string[] = slide.credit.match(/\b(19|20)\d\d\b/g) ?? [];
-  if (year && !given.some((text) => text <= year)) problems.push(`Slide ${i + 1}: the credit must give the photo's year, ${year} or earlier`);
+  if (year && !given.some((text) => text <= year || title.includes(text))) problems.push(`Slide ${i + 1}: the credit must give the photo's year, ${year} or earlier`);
   const day = Date.parse(taken?.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
   const fresh = Math.abs(Date.parse(post.scheduledFor) - day) < 3 * 24 * 60 * 60 * 1000;
   if (post.breaking && !fresh && !slide.credit.startsWith("File photo:")) {

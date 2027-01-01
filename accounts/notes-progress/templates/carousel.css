@@ -77,6 +77,7 @@ footer { margin-top: auto; padding-top: 0; border: 0; }
 #stage.photo.tall::before {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1080 1350%22%3E%3Cpath d=%22M-20 1130C20 1130 36 1110 36 1070V970C36 920 70 897 120 897H960C1010 897 1044 920 1044 970V1070C1044 1110 1060 1130 1100 1130%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
 }
+.photo.tall .shot { top: 134px; height: 786px; } /* starts below the paper strip, so it never hides hair */
 .photo.tall section { flex: 1; height: auto; margin: 810px 0 20px; }
 .photo.tall h2 { font-size: 76px; }
 .photo.tall .body { font-size: 38px; line-height: 1.3; }

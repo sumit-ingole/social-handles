@@ -16,7 +16,7 @@ Facts
 
 Plan first: read "The reader's journey" in `design-system.md`. As a first-time reader, list the questions you would ask, in order, and give each one a slide. Then choose how to show each answer from "Show it, don't tell it".
 
-Slides: use the post's `recipe` in `design-system.md`, and let the journey win where they differ. If the `media` folder has a photo of the subject, make it slide 1, in place of `cover`, unless the story is a number or comparison. 5 to 8 slides, one idea each, with no more than two of the same type in a row, and at most two slides of words only, never together
+Slides: use the post's `recipe` in `design-system.md`, and let the journey win where they differ. If the `media` folder has a photo of the subject, make it slide 1, in place of `cover`, unless the story is a number or comparison. 5 to 8 slides, one idea each, with no more than two of the same type in a row (photos may run on), and at most two slides of words only, never together
 - `next`: on every slide except a type `cover`, the last slide before the outro, and the outro. Up to 6 words naming what the following slide answers, such as "What parents would see". An arrow is added for you. Never use the same one twice.
 - `source` and `next` may each take 2 lines at most, so keep sources short and put the detail in `sources.md`.
 - `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words, or 6 if `look` in `post.json` is `alert` or `dark`). It must make sense alone and be fully true.
@@ -28,7 +28,7 @@ Slides: use the post's `recipe` in `design-system.md`, and let the journey win w
 - `share`: `count` (such as "7 in 10", out of 5, 10, 20 or 100, exactly as the source gives it), `title`, `measure` (who was counted) and `source`.
 - `flow`: `title`, `steps` (2 to 4 rows written "step | what happens", up to 7 words each) and `source`.
 - `timeline`: `title`, `steps` (2 to 5 rows written "date | what happens") and `source`.
-- `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence. Event, year"; in breaking news "File photo:" unless it shows the event itself; for a CC BY-SA photo add "Slide: " and the same licence, such as "Slide: CC BY-SA 4.0"), optional `kicker`, `body` (up to 20 words), `source`, and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). Show only people the post is about. Name the person in the title or body, and never word it as if the photo shows the news or the film.
+- `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence. Event, year"; in breaking news "File photo:" unless it shows the event itself; for a CC BY-SA photo add "Slide: " and the same licence, such as "Slide: CC BY-SA 4.0"), optional `kicker`, `body` (up to 20 words), `source`, `size` ("tall" makes the picture fill two thirds: use it whenever the photo is good enough, with a title of up to 7 words and one sentence of up to 12), and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). Show only people the post is about. Name the person in the title or body, and never word it as if the photo shows the news or the film.
 - `cards`: `title`, `cards` (3 to 6 rows written "label | text") and optional `source`. FlickBriefs: tickets, "day | film". Current Byte: patch notes, "one-word tag | change". Progress Notes: a planning card filled in as an example, "prompt | answer".
 - `outro`: `title` and `body`. Give a reason to save it or send it to someone. No begging for likes.
 - Slide 2 must also work as an opening, because Instagram may show it to people who skipped the cover.
@@ -41,6 +41,12 @@ Caption
 - Near the end, one line with a reason to save it or send it to someone, and to follow the account.
 - Name the main sources. If there are photos, add one line: "Photos: author (licence)". Say where it's available if that matters.
 - End with 3 to 5 hashtags, all on the last line: the exact subject first, then its topic. Mix 2 or 3 exact names with 1 or 2 broad topic tags that many people use, such as #Netflix or #Psychology. Each must fit this post. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
+
+Plain words come first. A real viewer found our English too clever and hard to grasp.
+- Write so a 12-year-old, or someone reading in a second language, gets each slide at once. Use the everyday word: "taxi with no driver", not "robotaxi"; "waited longer", not "delayed gratification".
+- One fact per slide, in the order you would tell a friend: what it is, when or where, then why it matters. Say "Ginny & Georgia is back! Season 4 is on Netflix on January 21", not "Two returns, two days apart".
+- No wordplay, clever contrasts or jokes that need working out. Slide 1 must say what the post is about to someone who knows nothing.
+- Read every title alone. If it makes you stop and think, rewrite it.
 
 Style: plain English for readers worldwide, with American spelling. Short sentences, concrete nouns, no hype, no idioms that don't travel, no em dashes, no "it's not X, it's Y", no rhetorical question followed by its answer.
 
