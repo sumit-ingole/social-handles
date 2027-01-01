@@ -43,6 +43,8 @@ Show it when a picture, a comparison or a run of dates explains the point better
 - Bars share one colour. Mark at most one row's label with `*asterisks*` to make its bar stand out.
 - Bars and dots need 3 to 1 contrast with the slide. No red on yellow for FlickBriefs, and no orange bars on paper for Progress Notes.
 - Values stay in the text colour. Photo slides always show the credit.
+- Add `"size": "tall"` to a `photo` slide whenever the photo is good enough to carry it. The picture then fills about two thirds of the slide.
+- On a tall photo, keep the title to 7 words and the body to 14. A two-line title leaves room for one short line of body.
 
 ## Post recipes
 
