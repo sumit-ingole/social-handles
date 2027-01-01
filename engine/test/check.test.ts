@@ -16,6 +16,24 @@ function slideProblems(slides: object[]) {
   }
 }
 
+test("a mixed post has a photo on half its slides, or says why not", () => {
+  const style = (post: object, photos: number) => {
+    const dir = mkdtempSync(join(tmpdir(), "check-"));
+    try {
+      writeFileSync(join(dir, "post.json"), JSON.stringify(post));
+      writeFileSync(join(dir, "slides.json"), JSON.stringify([...Array(photos).fill({ type: "photo" }), ...Array(7 - photos).fill({ type: "chart" })]));
+      return spawnSync(process.execPath, [resolve("engine/src/check.ts"), dir], { encoding: "utf8" }).stderr;
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
+  };
+  assert.match(style({ style: "mixed" }, 2), /2 of 7 slides have a photo, the mixed style needs 3/);
+  assert.doesNotMatch(style({ style: "mixed" }, 3), /mixed style needs/);
+  assert.doesNotMatch(style({ style: "mixed", fewPhotosReason: "No free photo of the device" }, 0), /mixed style needs/);
+  assert.doesNotMatch(style({ style: "simple" }, 0), /mixed style needs/);
+  assert.match(style({}, 3), /style must be one of/);
+});
+
 function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", title = "", breaking = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "check-"));
   try {

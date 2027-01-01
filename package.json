@@ -12,6 +12,7 @@
     "photo": "node engine/src/photo.ts",
     "publish": "node engine/src/publish.ts",
     "render": "node engine/src/render.ts",
+    "results": "node engine/src/results.ts",
     "render:samples": "node engine/src/render.ts engine/examples/current-byte && node engine/src/render.ts engine/examples/flickbriefs && node engine/src/render.ts engine/examples/notes-progress",
     "test": "node --test engine/test/*.test.ts"
   },

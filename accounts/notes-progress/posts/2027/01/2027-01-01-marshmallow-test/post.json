@@ -5,6 +5,7 @@
   "format": "carousel",
   "look": "olive",
   "recipe": "show-the-data",
+  "style": "simple",
   "status": "approved",
   "breaking": false,
   "scheduledFor": "2027-01-01T10:00:00-05:00",

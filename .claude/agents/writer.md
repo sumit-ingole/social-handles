@@ -42,12 +42,13 @@ Caption
 - Name the main sources. If there are photos, add one line: "Photos: author (licence)". Say where it's available if that matters.
 - End with 3 to 5 hashtags, all on the last line: the exact subject first, then its topic. Mix 2 or 3 exact names with 1 or 2 broad topic tags that many people use, such as #Netflix or #Psychology. Each must fit this post. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
 
-Plain words come first. A real viewer found our English too clever and hard to grasp.
-- Write so a 12-year-old, or someone reading in a second language, gets each slide at once. Use the everyday word: "taxi with no driver", not "robotaxi"; "waited longer", not "delayed gratification".
-- One fact per slide, in the order you would tell a friend: what it is, when or where, then why it matters. Say "Ginny & Georgia is back! Season 4 is on Netflix on January 21", not "Two returns, two days apart".
-- No wordplay, clever contrasts or jokes that need working out. Slide 1 must say what the post is about to someone who knows nothing.
-- Read every title alone. If it makes you stop and think, rewrite it.
+The mixed style: write like a sharp magazine editor, so a busy reader gets it on the first read. Our first style sounded better but a real viewer found it hard to follow. The simple one was clear but plain. Keep the best of both.
+- Titles carry an insight, a tension or a number, not only a label. "Half a million rides a week, *no driver*" beats both "Autonomy scales" (too clever) and "Many people use these taxis" (too flat).
+- Precise words are welcome: "robotaxi", "recall", "predict". The first time a term may be new to someone outside the field, explain it on the same slide in a few everyday words. At most one new term per slide.
+- One idea per slide and one main point per sentence. Sentences up to about 18 words. Say who did what, with the subject first.
+- Every title must make sense alone, on the first read, to someone who knows nothing about the topic and reads English as a second language. Say what the thing is before you say what is clever about it: "Ginny & Georgia returns on January 21", not "Two returns, two days apart".
+- No puns, riddles or references a reader has to work out. If you have to reread a line, rewrite it.
 
-Style: plain English for readers worldwide, with American spelling. Short sentences, concrete nouns, no hype, no idioms that don't travel, no em dashes, no "it's not X, it's Y", no rhetorical question followed by its answer.
+Style: confident, plain-spoken English for readers worldwide, with American spelling. Concrete nouns, no hype, no idioms that don't travel, no em dashes, no "it's not X, it's Y", no rhetorical question followed by its answer.
 
 If you are sent back with problems, fix only those. Reply in under 60 words with what you wrote or changed.

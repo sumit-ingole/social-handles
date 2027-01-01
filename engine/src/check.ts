@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { photoLicences, shareAlike } from "./licences.ts";
+import { styles } from "./styles.ts";
 
 const arg = process.argv[2];
 if (!arg) {
@@ -121,6 +122,14 @@ for (const [i, slide] of slides.entries()) {
   } else if (slide.type !== "cover" && i < slides.length - 2) {
     problems.push(`Slide ${i + 1}: add "next", what the following slide answers`);
   }
+}
+
+// The mixed style carries a photo on at least half the slides. A missing photo never blocks a post, but it needs a reason.
+if (!styles.includes(post.style)) problems.push(`post.json: style must be one of ${styles.join(", ")}`);
+const photos = slides.filter((slide: any) => slide.type === "photo").length;
+const wanted = Math.floor(slides.length / 2);
+if (post.style === "mixed" && photos < wanted && !post.fewPhotosReason) {
+  problems.push(`${photos} of ${slides.length} slides have a photo, the mixed style needs ${wanted}. Add photos, or give the reason in "fewPhotosReason" in post.json`);
 }
 
 const slidesDir = join(dir, "slides");

@@ -1,5 +1,5 @@
 {
-  "postsPerWeek": 3,
+  "postsPerWeek": 7,
   "breakingPerWeekMax": 2,
   "reelsPerWeek": 1,
   "postTime": "08:30",
@@ -11,8 +11,12 @@
     "Software engineering and future trends": 15
   },
   "weekly": {
-    "Mon": "AI news carousel",
+    "Mon": "AI news",
+    "Tue": "Software engineering or future trends",
     "Wed": "AI tool or tutorial",
-    "Fri": "Tech industry news"
+    "Thu": "AI news",
+    "Fri": "Tech industry news",
+    "Sat": "AI tool or tutorial",
+    "Sun": "AI news"
   }
 }

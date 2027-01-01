@@ -5,6 +5,7 @@
   "format": "carousel",
   "look": "red",
   "recipe": "tickets",
+  "style": "simple",
   "status": "approved",
   "breaking": false,
   "scheduledFor": "2027-01-01T11:00:00-05:00",
