@@ -64,10 +64,10 @@ Hashtags: these fit the post, but Claude can't see Instagram's live trends. To c
 
 ## Alt text (optional)
 
-1. Photo slide. iPhone alert. iPhone owners, update your phone now. Security firms say hackers are testing an attack on iPhones without the latest fix.
-2. Photo slide. Up to 350 million iPhones could be at risk. They had not been updated, says security firm iVerify. That is about one in three iPhones worldwide.
+1. Photo slide. iPhone owners, update your phone now. Hackers are testing an attack on iPhones without the latest fix.
+2. Photo slide. Up to 350 million iPhones could be at risk. About one in three had not been updated, iVerify estimates.
 3. How the attack could work. You visit a website: Hackers have secretly changed it. No tap or download: Just opening the page could be enough. Your accounts: Hackers could get into them.
-4. Photo slide. Good news: no theft seen yet. iVerify says the attack is still unreliable. But hackers are testing it on real website visitors.
-5. Photo slide. Apple has already fixed the problem. The fix came out on December 14, in iOS 27.3. Get the newest update you can.
+4. Photo slide. Good news: no theft seen yet. The attack is still unreliable. But hackers are testing it on real website visitors.
+5. Photo slide. Apple has already fixed the problem. The fix came out December 14, in iOS 27.3. Get the newest update.
 6. How to update your iPhone. First: Open Settings. Then: Tap General. Next: Tap Software Update. Last: Install the newest update.
 7. Send this to someone who skips updates. Have family with an iPhone? Help them update today.

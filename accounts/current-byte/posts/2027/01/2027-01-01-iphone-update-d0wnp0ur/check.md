@@ -36,3 +36,5 @@ The first check's four problems are resolved.
 ## Orchestrator note
 
 Slide 4's credit is right as it stands. The CBS News page, opened in full, quotes iVerify: the hackers are "testing unfinished code on real visitors and using reports from their phones to learn what works". No open problems remain.
+
+After this check, the photo slides moved to the taller layout. Their text was shortened with no new claims, and the orchestrator compared it with the sources: slide 2 says "About one in three had not been updated, iVerify estimates", slide 4 drops "iVerify says" because the source line names it.
