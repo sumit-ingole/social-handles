@@ -20,6 +20,7 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `engine/templates` - slide layout shared by all accounts
 - `engine/src/render.ts` - turns a post's `slides.json` into 1080x1350 JPEGs
 - `engine/src/check.ts` - checks a finished post for mechanical mistakes
+- `engine/src/guide.ts` - writes a post's `upload-guide.md`, the steps to publish it by hand from a phone
 - `engine/src/breaking.ts` - finds breaking stories in trusted news feeds, without AI
 - `.github/workflows/breaking-news.yml` - also runs it hourly when GitHub's timer works, and opens an issue for each story
 - `.claude/skills/run-posts` - the orchestrator: runs a post from topic to review
