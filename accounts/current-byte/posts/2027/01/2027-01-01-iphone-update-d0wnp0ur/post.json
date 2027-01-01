@@ -1,0 +1,26 @@
+{
+  "account": "current-byte",
+  "slug": "iphone-update-d0wnp0ur",
+  "pillar": "AI news",
+  "format": "carousel",
+  "look": "night",
+  "recipe": "explain-it",
+  "status": "review",
+  "breaking": true,
+  "scheduledFor": "2027-01-01T12:30:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": false
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
