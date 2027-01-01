@@ -22,7 +22,7 @@ Sumit publishes from their phone until automatic publishing is built.
 
 ## Status
 
-- Friday 1 January 2027, all three accounts: rebuilt with the new workflow, waiting for Sumit. The first approved versions stay in `ready-to-post` until then.
+- Saturday 2 January 2027, all three accounts: the Snapchat, fresh start and Netflix posts, moved from 1 January so Sumit can compare their style with the newer one. Chosen by Sumit, in `ready-to-post/2027-01-02-*`.
 - Friday 1 January 2027, FlickBriefs breaking post on the "Spirit" pre-teaser: approved for 5:30 pm India, in `ready-to-post/2027-01-01-flickbriefs-spirit`.
 - Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
 
