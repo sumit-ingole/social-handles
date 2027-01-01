@@ -25,13 +25,13 @@ Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug
 Run these in order within a post:
 
 1. `researcher`: give it the folder, account, topic and why you chose it.
-2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best one or two. In a cloud session put `NODE_USE_ENV_PROXY=1` first. A search can take up to 2 minutes, because Wikimedia makes shared addresses wait, so search one name at a time. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. Check that it shows the right person, and not a statue or another guest. If nothing usable is found, make the post without a photo. If either command ends with exit code 2, Wikimedia was too busy: try once more a few minutes later, then go on without a photo. A missing photo never holds up or fails a post.
+2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best one or two. For FlickBriefs, search the lead star first, then the co-star or director, up to 3 names. In breaking news about a person, take the newest photo that suits. The date shown can be the upload date, above all for Bollywood Hungama photos, so confirm the event and year from the description or source page. Skip a "(cropped)" copy that is larger than its original: it was enlarged and the face may look smoothed. For a Bollywood Hungama photo, give the writer the "First published" link for the caption. A photo marked small is fine if the face still looks sharp on the slide. Follow "Images and video" in `editorial-rules.md`: no posters, stills or clips. Share-alike photos are listed apart: use one only if no other suits, with `--share-alike` at the end of the save command. In a cloud session put `NODE_USE_ENV_PROXY=1` first. A search can take up to 2 minutes, because Wikimedia makes shared addresses wait, so search one name at a time. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. Check that it shows the right person, and not a statue or another guest. If nothing usable is found, make the post without a photo. If either command ends with exit code 2, Wikimedia was too busy: try once more a few minutes later, then go on without a photo. A missing photo never holds up or fails a post.
 3. `writer`: give it the folder, account and the suggested angle. If there is no photo, say so: it then uses a big-type cover and no `photo` slide, whatever the recipe says.
 4. `designer`: give it the folder.
 5. Run `npm run check -- <post folder>` yourself. It needs no AI.
 6. `verifier`: give it the folder.
 
-For a release, countdown or chart that gains from movement, also run `npm run render -- <post folder> --motion <slide>` after the check passes. It saves a silent 6-second clip of our own design, which can replace that slide in the carousel. At most one per post.
+For a release, countdown, chart or star photo that gains from movement, also run `npm run render -- <post folder> --motion <slide>` after the check passes. It saves a silent 6-second clip of our own design, which can replace that slide in the carousel. At most one per post.
 
 Running together:
 - Posts are independent, so run different posts at the same time, up to 3 agents at once.
@@ -51,7 +51,7 @@ Running together:
 Commit and push the branch. Then show each post in the chat, before asking anything:
 
 1. Show the slide images themselves with `SendUserFile`, `display` set to `render`: one call per post, every JPEG in slide order, then any clip in `motion`, with the account and posting time as the caption. Never send only links, file paths or a description instead. If the images can't be shown, say so and don't ask for approval yet.
-2. Below them, give the caption text, the source links and the posting time in New York and India. Say what the verifier couldn't confirm.
+2. Below them, give the caption text, the source links and the posting time in New York and India. Say what the verifier couldn't confirm. Say if a slide uses a share-alike photo, because anyone may then reuse that slide with credit. If the researcher found an official trailer or poster, name the account and link, and suggest Sumit reposts it from the studio's own Instagram after posting.
 3. After any change to a slide, show that post's images again before asking again.
 4. Run `npm run guide -- <post folder>` (no AI). It writes `upload-guide.md`: image order, caption to copy, music, settings and what to do after posting. Give its steps in the chat with the caption in a code block, and attach the file. Run it again after any change to the slides, caption or time.
 

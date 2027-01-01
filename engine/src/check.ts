@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { photoLicences } from "./licences.ts";
+import { photoLicences, shareAlike } from "./licences.ts";
 
 const arg = process.argv[2];
 if (!arg) {
@@ -72,7 +72,7 @@ for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
     continue;
   }
   const proof = JSON.parse(read(`media/${file}.licence.json`));
-  if (!photoLicences.test(proof.licence)) problems.push(`media/${file}: licence "${proof.licence}" is not allowed`);
+  if (!photoLicences.test(proof.licence) && !shareAlike.test(proof.licence)) problems.push(`media/${file}: licence "${proof.licence}" is not allowed`);
   if (createHash("sha256").update(readFileSync(join(dir, "media", file))).digest("hex") !== proof.sha256) {
     problems.push(`media/${file} changed after its licence was checked`);
   }
@@ -81,7 +81,25 @@ for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
 for (const [i, slide] of slides.entries()) {
   if (!slide.image) continue;
   if (!existsSync(join(dir, slide.image))) problems.push(`Slide ${i + 1}: ${slide.image} is missing`);
-  if (!slide.credit) problems.push(`Slide ${i + 1}: the photo has no credit`);
+  if (!slide.credit) {
+    problems.push(`Slide ${i + 1}: the photo has no credit`);
+    continue;
+  }
+  if (!media.includes(`${slide.image.slice("media/".length)}.licence.json`)) continue;
+  const { taken, licence } = JSON.parse(read(`${slide.image}.licence.json`));
+  // The year shows readers how old a photo is, so it can't pass for a picture of today's news.
+  // Wikimedia may give the upload date, so an earlier year is fine.
+  const year = taken?.match(/\b(19|20)\d\d\b/)?.[0];
+  const given: string[] = slide.credit.match(/\b(19|20)\d\d\b/g) ?? [];
+  if (year && !given.some((text) => text <= year)) problems.push(`Slide ${i + 1}: the credit must give the photo's year, ${year} or earlier`);
+  const day = Date.parse(taken?.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
+  const fresh = Math.abs(Date.parse(post.scheduledFor) - day) < 3 * 24 * 60 * 60 * 1000;
+  if (post.breaking && !fresh && !slide.credit.startsWith("File photo:")) {
+    problems.push(`Slide ${i + 1}: this photo is older than the news, so its credit must start with "File photo:"`);
+  }
+  if (shareAlike.test(licence) && !slide.credit.includes(`Slide: ${licence}`)) {
+    problems.push(`Slide ${i + 1}: a share-alike photo needs "Slide: ${licence}" in the credit`);
+  }
 }
 const slidesDir = join(dir, "slides");
 const images = existsSync(slidesDir) ? readdirSync(slidesDir).filter((file) => file.endsWith(".jpg")) : [];

@@ -39,7 +39,7 @@ test("keeps only allowed licences and real photos of the person, newest first", 
       photo("Shah Rukh Khan and Kajol.jpg", { description: "The statue in London" }), photo("Shah Rukh Khan at a Film Festival.jpg", { taken: "2008" }),
     ],
   });
-  assert.deepEqual(stdout.match(/^File:.*$/gm), ["File:Shah Rukh Khan new.jpg", "File:Shah Rukh Khan old.jpg", "File:Shah Rukh Khan at a Film Festival.jpg"]);
+  assert.deepEqual(stdout.split("Share-alike")[0].match(/^File:.*$/gm), ["File:Shah Rukh Khan new.jpg", "File:Shah Rukh Khan old.jpg", "File:Shah Rukh Khan at a Film Festival.jpg"]);
 });
 
 test("says to go on without a photo when there is none", () => {
@@ -55,4 +55,19 @@ test("gives up with exit code 2 when Wikimedia is busy, but keeps what it found"
   const some = find({ allimages: [photo("Shah Rukh Khan.jpg")], "Category:Shah Rukh Khan": "busy" });
   assert.equal(some.status, 0);
   assert.match(some.stdout, /1 usable/);
+});
+
+test("lists share-alike photos apart from the free ones", () => {
+  const { status, stdout } = find({ allimages: [photo("Shah Rukh Khan alike.jpg", { licence: "CC BY-SA 4.0" }), photo("Shah Rukh Khan nc.jpg", { licence: "CC BY-NC-SA 4.0" })] });
+  assert.equal(status, 0);
+  assert.match(stdout, /0 usable of 2\n\nShare-alike: 1\./);
+  assert.doesNotMatch(stdout, /nc\.jpg|Make the post without one/);
+});
+
+test("puts the person's own category before other people whose names start the same", () => {
+  const { stdout } = find({
+    allimages: [photo("Shah Rukh Khanna.jpg", { taken: "2026" })],
+    "Category:Shah Rukh Khan": [photo("Shah Rukh Khan in Dubai.jpg", { taken: "2020" })],
+  });
+  assert.ok(stdout.indexOf("in Dubai") < stdout.indexOf("Khanna"));
 });
