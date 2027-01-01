@@ -1,5 +1,17 @@
 # Design system
 
+## Post style
+
+Record it as `style` in `post.json`, so results can be compared.
+
+| Style | What it is | Used |
+|---|---|---|
+| `journey` | Polished wording, each slide answers the next question, charts and icons, few photos | Posts for 2 January 2027 |
+| `simple` | Everyday words, one fact per slide, a large photo on most slides | New-style posts for 1 January 2027 |
+| `mixed` | The wording and journey of the first, the large photos of the second, clear on the first read | Every planned post from 3 January 2027 |
+
+Use `mixed` unless Sumit asks otherwise. Fonts, colours and signatures are the same in all three. The writing rules are in `.claude/agents/writer.md`.
+
 Each account has a fixed signature, so people recognise it before reading the handle, and three looks, so the grid doesn't repeat itself.
 
 ## Fixed: never changes from post to post
@@ -63,7 +75,7 @@ Our own formats. Pick the one that suits the story, record it as `recipe` in `po
 | Progress Notes | `book-in-a-line` | A lesson from a book | The idea in our own words, where it fits, where it doesn't |
 
 - `cards` is each account's calling card: tickets, patch notes or a planning card. Use it at most once per post, near the end, as the slide worth saving.
-- Once a month, compare saves, shares, reach and follows by recipe, using `results` in `post.json`. Do more of what works after at least 4 posts of a recipe, and replace the weakest.
+- Once a month, compare results by recipe, using `results` in `post.json` (see "Style trial" in `workflow-plan.md`). Do more of what works after at least 4 posts of a recipe, and replace the weakest.
 
 ## The reader's journey
 
@@ -81,6 +93,9 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 - Before writing, list the questions a reader would ask, in order. Each becomes a slide. Cut any slide that answers a question nobody asks.
 - `next` at the foot of a slide names what the following slide answers, in up to 6 words. It must be answered straight away. Never "wait for it", "you won't believe" or "swipe".
 - Put the strongest material on slides 1 to 3. Never save the main fact for the end.
+- In the mixed style, a photo is on at least half the slides (3 of 7, 4 of 8), found by the image rules, with a tall photo wherever one is good enough. The other slides carry the argument: a chart, comparison, flow, timeline or cards. Use different photos, not one photo cropped twice.
+- If free photos are poor, pick another topic or angle first. If the topic is worth it anyway, give the reason in `fewPhotosReason` in `post.json`. `npm run check` enforces this.
+- Choose topics people in many countries know by name.
 - One idea per slide, readable in about 3 seconds. If it takes longer, draw it or split it.
 
 ### Show it, don't tell it

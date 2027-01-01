@@ -5,6 +5,8 @@
   "format": "carousel",
   "look": "",
   "recipe": "",
+  "style": "mixed",
+  "fewPhotosReason": "",
   "status": "idea",
   "breaking": false,
   "scheduledFor": "",
@@ -18,7 +20,11 @@
     "approvedBySumit": false
   },
   "results": {
+    "measuredOn": "",
+    "views": null,
     "reach": null,
+    "likes": null,
+    "comments": null,
     "saves": null,
     "shares": null,
     "follows": null

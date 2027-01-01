@@ -4,6 +4,7 @@
   "pillar": "AI news",
   "format": "carousel",
   "look": "night",
+  "style": "simple",
   "recipe": "explain-it",
   "status": "published",
   "breaking": true,
