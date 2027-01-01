@@ -23,7 +23,7 @@ Sumit publishes from their phone until automatic publishing is built.
 ## Status
 
 - Friday 1 January 2027, all three accounts: approved, in `ready-to-post`.
-- Friday 1 January 2027, Current Byte breaking post on the iPhone update: approved for 11:00 pm India, in `ready-to-post/2027-01-01-current-byte-iphone-update`.
+- Friday 1 January 2027, Current Byte breaking post on the iPhone update: [published](https://www.instagram.com/p/Dhp4pDgHoAI/) at about 6:44 pm India.
 - Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
 
 ## Runs without the Mac

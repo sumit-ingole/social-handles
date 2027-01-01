@@ -5,10 +5,10 @@
   "format": "carousel",
   "look": "night",
   "recipe": "explain-it",
-  "status": "approved",
+  "status": "published",
   "breaking": true,
   "scheduledFor": "2027-01-01T12:30:00-05:00",
-  "publishedUrl": "",
+  "publishedUrl": "https://www.instagram.com/p/Dhp4pDgHoAI/",
   "needsAiLabel": false,
   "checks": {
     "factsSourced": true,
