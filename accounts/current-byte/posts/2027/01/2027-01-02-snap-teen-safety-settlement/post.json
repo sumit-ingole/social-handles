@@ -5,6 +5,7 @@
   "format": "carousel",
   "look": "blue",
   "recipe": "patch-notes",
+  "style": "journey",
   "status": "approved",
   "breaking": false,
   "scheduledFor": "2027-01-02T08:30:00-05:00",

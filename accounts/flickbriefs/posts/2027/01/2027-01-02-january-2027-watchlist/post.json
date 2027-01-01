@@ -5,6 +5,7 @@
   "format": "carousel",
   "look": "gold",
   "recipe": "tickets",
+  "style": "journey",
   "status": "approved",
   "breaking": false,
   "scheduledFor": "2027-01-02T11:00:00-05:00",
