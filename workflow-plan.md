@@ -43,7 +43,7 @@ Measured on the Snap post, 31 December 2026, from the usage percentages Claude C
 ## Still to build, in order
 
 1. Measure the first full run on 3 January and correct the table above.
-2. Reels: one a week per account.
+2. Reels: one a week per account. Same rule as posts: our own motion and photos we may use, never film clips. Until then, a star photo slide can move (`--motion`), and Sumit reposts official trailers in the app.
 3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
    - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.
    - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before adding accounts.
