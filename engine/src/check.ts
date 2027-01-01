@@ -87,13 +87,7 @@ for (const [i, slide] of slides.entries()) {
     continue;
   }
   if (!media.includes(`${slide.image.slice("media/".length)}.licence.json`)) continue;
-  const { taken, licence, title = "" } = JSON.parse(read(`${slide.image}.licence.json`));
-  // The year shows readers how old a photo is, so it can't pass for a picture of today's news.
-  // Wikimedia may give the upload date, so an earlier year is fine. A camera clock can also be wrong,
-  // so the year in the photo's own title counts too.
-  const year = taken?.match(/\b(19|20)\d\d\b/)?.[0];
-  const given: string[] = slide.credit.match(/\b(19|20)\d\d\b/g) ?? [];
-  if (year && !given.some((text) => text <= year || title.includes(text))) problems.push(`Slide ${i + 1}: the credit must give the photo's year, ${year} or earlier`);
+  const { taken, licence } = JSON.parse(read(`${slide.image}.licence.json`));
   const day = Date.parse(taken?.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
   const fresh = Math.abs(Date.parse(post.scheduledFor) - day) < 3 * 24 * 60 * 60 * 1000;
   if (post.breaking && !fresh && !slide.credit.startsWith("File photo:")) {
@@ -102,6 +96,16 @@ for (const [i, slide] of slides.entries()) {
   if (shareAlike.test(licence) && !slide.credit.includes(`Slide: ${licence}`)) {
     problems.push(`Slide ${i + 1}: a share-alike photo needs "Slide: ${licence}" in the credit`);
   }
+}
+
+// Credits name the source only. An old year beside them makes current news look old.
+if (!post.creditDateReason) {
+  const dated = (text = "") => /\b(19|20)\d\d\b/.test(text);
+  const fix = 'take the year out, or give the reason in "creditDateReason" in post.json';
+  for (const [i, slide] of slides.entries()) {
+    for (const name of ["source", "credit"]) if (dated(slide[name])) problems.push(`Slide ${i + 1}: "${name}" has a year, ${fix}`);
+  }
+  for (const line of lines) if (/^(sources?|(file )?photos?):/i.test(line) && dated(line)) problems.push(`caption.txt: "${line.slice(0, 40)}" has a year, ${fix}`);
 }
 
 // The reader's journey, from design-system.md: show more than we tell, and lead from each slide to the next.

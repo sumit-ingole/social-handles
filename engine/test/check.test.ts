@@ -34,41 +34,42 @@ test("a mixed post has a photo on half its slides, or says why not", () => {
   assert.match(style({}, 3), /style must be one of/);
 });
 
-function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", title = "", breaking = false } = {}) {
+function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09-10", breaking = false, source = "", caption = "", creditDateReason = "" } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "check-"));
   try {
     mkdirSync(join(dir, "media"));
-    writeFileSync(join(dir, "post.json"), JSON.stringify({ breaking, scheduledFor: "2027-01-04T11:00:00-05:00" }));
-    writeFileSync(join(dir, "slides.json"), JSON.stringify([{ type: "photo", image: "media/a.jpg", credit }]));
+    writeFileSync(join(dir, "post.json"), JSON.stringify({ breaking, creditDateReason, scheduledFor: "2027-01-04T11:00:00-05:00" }));
+    writeFileSync(join(dir, "slides.json"), JSON.stringify([{ type: "photo", image: "media/a.jpg", credit, source }]));
+    if (caption) writeFileSync(join(dir, "caption.txt"), caption);
     writeFileSync(join(dir, "media/a.jpg"), "");
-    writeFileSync(join(dir, "media/a.jpg.licence.json"), JSON.stringify({ licence, taken, title, page: "p" }));
+    writeFileSync(join(dir, "media/a.jpg.licence.json"), JSON.stringify({ licence, taken, page: "p" }));
     const { stderr } = spawnSync(process.execPath, [resolve("engine/src/check.ts"), dir], { encoding: "utf8" });
-    assert.match(stderr, /caption.txt is missing/); // it ran to the end
-    return stderr.split("\n").filter((line) => /credit|licence "/.test(line)).join("\n");
+    assert.match(stderr, /last slide must be an outro/); // it ran to the end
+    return stderr.split("\n").filter((line) => /credit|has a year|licence "/.test(line)).join("\n");
   } finally {
     rmSync(dir, { recursive: true });
   }
 }
 
-test("a photo's credit must give its year", () => {
-  assert.match(photoProblems("Photo: A / CC BY 4.0"), /photo's year, 2024/);
-  assert.match(photoProblems("Photo: A / CC BY 4.0. Toronto, 2025"), /2024 or earlier/);
-  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2024"), "");
-  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2019"), "");
-  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2025", { title: "File:Someone TIFF 2025.jpg" }), "");
+test("credits have no year, unless the post gives a reason", () => {
+  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto"), "");
+  assert.match(photoProblems("Photo: A / CC BY 4.0. Toronto, 2024"), /"credit" has a year/);
+  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2024", { creditDateReason: "Could pass for this year's festival" }), "");
+  assert.match(photoProblems("Photo: A / CC BY 4.0", { source: "TechCrunch, June 2024" }), /"source" has a year/);
+  assert.match(photoProblems("Photo: A / CC BY 4.0", { caption: "In 2018, a study.\nSources: Watts et al. (2018)" }), /^caption.txt: "Sources: Watts et al. \(2018\)" has a year[^\n]*$/);
 });
 
 test("breaking news marks an older photo as a file photo, but not one of the event", () => {
-  assert.match(photoProblems("Photo: A / CC BY 4.0. 2024", { breaking: true }), /File photo:/);
-  assert.match(photoProblems("Photo: A / CC BY 4.0. 2024", { breaking: true, taken: "2024" }), /File photo:/);
-  assert.equal(photoProblems("File photo: A / CC BY 4.0. 2024", { breaking: true }), "");
-  assert.equal(photoProblems("Photo: A / CC BY 4.0. Mumbai, 2027", { breaking: true, taken: "2027-01-03 20:10" }), "");
+  assert.match(photoProblems("Photo: A / CC BY 4.0", { breaking: true }), /File photo:/);
+  assert.match(photoProblems("Photo: A / CC BY 4.0", { breaking: true, taken: "2024" }), /File photo:/);
+  assert.equal(photoProblems("File photo: A / CC BY 4.0", { breaking: true }), "");
+  assert.equal(photoProblems("Photo: A / CC BY 4.0. Mumbai", { breaking: true, taken: "2027-01-03 20:10" }), "");
 });
 
 test("a share-alike photo puts its licence on the slide, and other licences stay blocked", () => {
-  assert.match(photoProblems("Photo: A / CC BY-SA 4.0. 2024", { licence: "CC BY-SA 4.0" }), /Slide: CC BY-SA 4.0/);
-  assert.equal(photoProblems("Photo: A / CC BY-SA 4.0. 2024. Slide: CC BY-SA 4.0", { licence: "CC BY-SA 4.0" }), "");
-  assert.match(photoProblems("Photo: A. 2024", { licence: "CC BY-NC-SA 4.0" }), /not allowed/);
+  assert.match(photoProblems("Photo: A / CC BY-SA 4.0", { licence: "CC BY-SA 4.0" }), /Slide: CC BY-SA 4.0/);
+  assert.equal(photoProblems("Photo: A / CC BY-SA 4.0. Slide: CC BY-SA 4.0", { licence: "CC BY-SA 4.0" }), "");
+  assert.match(photoProblems("Photo: A", { licence: "CC BY-NC-SA 4.0" }), /not allowed/);
 });
 
 test("a post shows more than it tells, and each slide leads to the next", () => {
