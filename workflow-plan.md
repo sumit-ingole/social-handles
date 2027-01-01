@@ -44,7 +44,6 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 ## Status
 
 - Friday 1 January 2027, all three accounts: approved, in `ready-to-post`.
-- Friday 1 January 2027, FlickBriefs breaking post on the "Spirit" pre-teaser: approved for 5:30 pm India, in `ready-to-post/2027-01-01-flickbriefs-spirit`.
 - Friday 1 January 2027, the new simpler, more visual style: three more posts (`robotaxis-around-the-world`, `marshmallow-test`, `big-films-2027`), approved and moved from Monday to tonight, in `ready-to-post/2027-01-01-<account>-new-style`.
 - Sunday 3 January onwards, all three accounts: made by the daily run the evening before.
 
