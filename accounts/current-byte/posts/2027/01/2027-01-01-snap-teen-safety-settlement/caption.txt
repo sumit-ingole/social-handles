@@ -1,10 +1,10 @@
-📱 Snapchat plans new limits for many US teens, including daily time limits. Courts still have to approve the deal.
+📱 Snapchat plans a 90-minute daily limit for many US teens. Messages would not count, and courts must still approve it.
 
 What is planned for ages 13 to 17:
-⏰ Daily time limits, on by default
-🌙 Limits on nighttime access
-🔕 Fewer notifications in school hours
-👪 New parental controls
+⏰ 90 minutes a day by default, not counting messages, settings, Snap Map locations or videos of 22 minutes or more
+🌙 Most of the app off from midnight to 6 am, but messages still work
+🔕 Most notifications off in school hours and from 10 pm to 7 am
+👪 A supervising parent must approve looser limits
 
 📅 The deal is due to take effect on 1 February 2027, if courts approve. Unless the agreement says otherwise, Snap's obligations start six months after that date. By our count, that is 1 August 2027. Snap may bring in time limits and night restrictions earlier. Some other controls have 12 months.
 
@@ -16,7 +16,7 @@ Two more changes to know about:
 
 🌍 Where it applies: participating US states and territories, and Washington, DC. Snap's announcement does not say what happens for teens in other countries.
 
-Send this to a parent in the US, and follow @current.byte for AI and tech news in plain English.
+Is 90 minutes too much, too little or about right? Tell us below, send this to a parent in the US, and follow @current.byte for AI and tech news in plain English.
 
 Sources: Snap's announcement of 30 December 2026, its SEC filing and the settlement agreement, plus reports by ABC News, CBS News and Variety.
 
