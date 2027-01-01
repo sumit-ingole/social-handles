@@ -25,8 +25,8 @@ Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug
 Run these in order within a post:
 
 1. `researcher`: give it the folder, account, topic and why you chose it.
-2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best one or two. In a cloud session put `NODE_USE_ENV_PROXY=1` first. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. If nothing usable is found, make the post without a photo.
-3. `writer`: give it the folder, account and the suggested angle.
+2. Pictures, yourself, if the researcher suggested a person or place: `npm run photo -- find "<name>"`, then `npm run photo -- save <post folder> "<File:...>" <short-name>` for the best one or two. In a cloud session put `NODE_USE_ENV_PROXY=1` first. A search can take up to 2 minutes, because Wikimedia makes shared addresses wait, so search one name at a time. Look at each saved photo, delete any that don't suit, and ask the researcher to add a row for each to the Images table in `sources.md`, with its Commons page. Check that it shows the right person, and not a statue or another guest. If nothing usable is found, make the post without a photo. If either command ends with exit code 2, Wikimedia was too busy: try once more a few minutes later, then go on without a photo. A missing photo never holds up or fails a post.
+3. `writer`: give it the folder, account and the suggested angle. If there is no photo, say so: it then uses a big-type cover and no `photo` slide, whatever the recipe says.
 4. `designer`: give it the folder.
 5. Run `npm run check -- <post folder>` yourself. It needs no AI.
 6. `verifier`: give it the folder.
