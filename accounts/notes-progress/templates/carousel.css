@@ -72,6 +72,16 @@ footer { margin-top: auto; padding-top: 0; border: 0; }
 .photo section { height: 390px; padding: 0 20px; }
 .photo footer { padding-inline: 20px; }
 
+/* Tall photo: the line turns lower to underline the 920px picture. It still meets the slide edges at its
+   usual height. The text starts just under it and fills the space down to the footer. */
+#stage.photo.tall::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1080 1350%22%3E%3Cpath d=%22M-20 1130C20 1130 36 1110 36 1070V970C36 920 70 897 120 897H960C1010 897 1044 920 1044 970V1070C1044 1110 1060 1130 1100 1130%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+.photo.tall section { flex: 1; height: auto; margin: 810px 0 20px; }
+.photo.tall h2 { font-size: 76px; }
+.photo.tall .body { font-size: 38px; line-height: 1.3; }
+.photo.tall mark { text-decoration-thickness: 10px; text-underline-offset: 10px; }
+
 /* Chart and timeline: round and thick like the line, and compact enough to stay above it.
    Orange is too pale for bars on paper, so it only underlines the marked row. */
 #stage:is(.chart, .timeline) { --bar: var(--primary); --key: var(--text); }

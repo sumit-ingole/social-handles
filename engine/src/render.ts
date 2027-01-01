@@ -34,7 +34,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${moving ? " moving" : ""}`;
+  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size === "tall" ? " tall" : ""}${moving ? " moving" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -82,6 +82,8 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     if (typeof slide.crop === "string") img.style.setProperty("object-view-box", `inset(${slide.crop})`);
     unused.delete("focus");
     unused.delete("crop");
+    if (slide.size && slide.size !== "tall") problems.push('"size" can only be "tall", or left out');
+    unused.delete("size");
   }
   // Icons are our own files from engine/icons, so their markup is safe to use.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-icon]")) {
