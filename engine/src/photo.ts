@@ -48,6 +48,8 @@ function details(page: any) {
   return {
     title: page.title as string, artist: field("Artist"), taken: field("DateTimeOriginal"), description: field("ImageDescription"),
     licence: field("LicenseShortName"), licenceUrl: field("LicenseUrl"), restrictions: field("Restrictions"),
+    // Where the photo first appeared. Bollywood Hungama asks for a link to it.
+    source: (info.extmetadata?.Credit?.value?.match(/href="(https?:[^"]+)"/)?.[1] ?? "") as string,
     width: info.width as number, height: info.height as number, page: info.descriptionurl as string, download: (info.thumburl ?? info.url) as string,
   };
 }
@@ -145,7 +147,7 @@ try {
     writeFileSync(join(folder, "media", `${saved}.licence.json`), JSON.stringify({
       ...file, changes: "Resized. Cropped on the slide.", checked: new Date().toISOString(), sha256: createHash("sha256").update(image).digest("hex"),
     }, null, 2) + "\n");
-    console.log(`Saved ${resolve(folder, "media", saved)}\nCredit: ${file.artist} / ${file.licence} | ${file.page}`);
+    console.log(`Saved ${resolve(folder, "media", saved)}\nCredit: ${file.artist} / ${file.licence} | ${file.page}${file.source ? `\nFirst published: ${file.source}` : ""}`);
   } else {
     throw new Error('Usage: npm run photo -- find "<person or place>" | save <post folder> "File:<title>" <short-name> [--share-alike]');
   }

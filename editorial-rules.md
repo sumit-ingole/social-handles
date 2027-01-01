@@ -31,6 +31,7 @@ For FlickBriefs, look for a picture when the story is about a person, film or se
 - Say when and where a photo was taken if it could pass for the film or event in the post. The credit always gives the year.
 - Breaking news about a person: use their newest suitable photo. Unless it shows the event itself, its credit starts with "File photo:".
 - Disputes and controversies: choose a neutral photo of that person alone. No crying, angry or police-looking pictures, nobody else in the frame, and no words that tie the photo to the event. If none fits, use a big-type cover. The gossip rules above still decide whether we post at all.
+- Bollywood Hungama photos: the caption's photo line also gives the link to the photo's page on bollywoodhungama.com, saved as `source` in its `.licence.json`.
 - Never alter a real person's face, body or clothes. Cropping is fine. No children.
 - Don't make realistic AI images of real people. Label any realistic AI media.
 - Instagram stops recommending accounts that mostly post other people's content, so photos must sit inside our own design.
@@ -44,7 +45,7 @@ Checked on 1 January 2027, from summaries of the rulings, not the full judgments
 - Yash Raj Films says [any use of its work needs a licence](https://www.yashrajfilms.com/contactyrf/licensingqueries).
 - Photo agencies [sue over Instagram posts](https://www.thefashionlaw.com/from-bella-and-gigi-hadid-and-goop-to-virgil-abloh-and-marc-jacobs-a-running-list-of-paparazzi-copyright-lawuits/), even by the stars pictured.
 - Instagram itself [recommends reposting](https://help.instagram.com/1800814370401535/) for other people's content, because the owner keeps the credit.
-- Bollywood Hungama's own event photos on Wikimedia Commons are free to use with credit, but [not posters or screenshots](https://commons.wikimedia.org/wiki/Template:BollywoodHungama) from its site.
+- Bollywood Hungama's own event photos on Wikimedia Commons are free to use with credit and a link to the photo's page on its site, but [not posters or screenshots](https://commons.wikimedia.org/wiki/Template:BollywoodHungama) from its site.
 
 ## Keeping evidence
 
