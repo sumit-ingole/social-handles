@@ -24,7 +24,9 @@ function photoProblems(credit: string, { licence = "CC BY 4.0", taken = "2024-09
 
 test("a photo's credit must give its year", () => {
   assert.match(photoProblems("Photo: A / CC BY 4.0"), /photo's year, 2024/);
+  assert.match(photoProblems("Photo: A / CC BY 4.0. Toronto, 2025"), /2024 or earlier/);
   assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2024"), "");
+  assert.equal(photoProblems("Photo: A / CC BY 4.0. Toronto, 2019"), "");
 });
 
 test("breaking news marks an older photo as a file photo, but not one of the event", () => {

@@ -68,7 +68,7 @@ async function find(name: string) {
       if (!page.imageinfo || seen.has(page.title)) continue;
       seen.add(page.title);
       const photo = details(page);
-      if (/^image\/(jpeg|png)$/.test(page.imageinfo[0].mime) && photo.artist && photo.width >= 1000 && !notThePerson.test(`${photo.title} ${photo.description}`)) {
+      if (/^image\/(jpeg|png)$/.test(page.imageinfo[0].mime) && photo.artist && photo.width >= 550 && !notThePerson.test(`${photo.title} ${photo.description}`)) {
         if (photoLicences.test(photo.licence)) usable.push(photo);
         else if (shareAlike.test(photo.licence)) alike.push(photo);
       }
@@ -113,7 +113,7 @@ try {
   if (command === "find" && args[0]) {
     const { usable, alike, seen, busy } = await find(args[0]);
     console.log(`${args[0]}: ${usable.length} usable of ${seen}${usable.length > 12 ? ", newest 12 shown" : ""}`);
-    const show = (photo: Photo) => console.log(`${photo.title}\n  ${photo.taken || "no date"} | ${photo.licence} | ${photo.width}x${photo.height} | ${photo.artist}\n  ${photo.description.slice(0, 140)}`);
+    const show = (photo: Photo) => console.log(`${photo.title}\n  ${photo.taken || "no date"} | ${photo.licence} | ${photo.width}x${photo.height}${photo.width < 1000 ? " small, may look soft" : ""} | ${photo.artist}\n  ${photo.description.slice(0, 140)}`);
     usable.slice(0, 12).forEach(show);
     if (alike.length) {
       console.log(`\nShare-alike: ${alike.length}${alike.length > 5 ? ", newest 5 shown" : ""}. Only if none above suits; Sumit must be told`);
