@@ -24,7 +24,7 @@ Sumit publishes from their phone until automatic publishing is built.
 
 - Friday 1 January 2027, all three accounts: approved, in `ready-to-post`.
 - Friday 1 January 2027, FlickBriefs breaking post on the "Spirit" pre-teaser: approved for 5:30 pm India, in `ready-to-post/2027-01-01-flickbriefs-spirit`.
-- Monday 4 January, all three accounts: made by the scheduled run on Sunday 3 January.
+- Monday 4 January, all three accounts: made on 1 January in the simpler, more visual style, waiting for Sumit's approval. So the run on Sunday 3 January has nothing to make, and the first full automatic run is Tuesday 5 January.
 
 ## Runs without the Mac
 
@@ -41,11 +41,11 @@ Measured on the Snap post, 31 December 2026, from the usage percentages Claude C
 | Breaking-news check with no alerts | under 1% | under 0.1% |
 | Full week: 9 posts, up to 4 breaking posts, 14 checks | spread over the week | about 8%, allow 15% |
 
-The first-time reader check (1 January 2027) usually adds one more writer turn and one more look at the slides. Allow about 20% of a 5-hour window for 3 posts until the run on 3 January is measured. Charts, icons and clips are drawn by scripts, so they use no AI. If a run gets close to the limit, skip the clip and the second designer pass first, never the fact check.
+The first-time reader check (1 January 2027) usually adds one more writer turn and one more look at the slides. Allow about 20% of a 5-hour window for 3 posts until the run on 5 January is measured. Charts, icons and clips are drawn by scripts, so they use no AI. If a run gets close to the limit, skip the clip and the second designer pass first, never the fact check.
 
 ## Still to build, in order
 
-1. Measure the first full run on 3 January and correct the table above.
+1. Measure the first full run on 5 January and correct the table above.
 2. Reels: one a week per account. Same rule as posts: our own motion and photos we may use, never film clips. Until then, a star photo slide can move (`--motion`), and Sumit reposts official trailers in the app.
 3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
    - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.

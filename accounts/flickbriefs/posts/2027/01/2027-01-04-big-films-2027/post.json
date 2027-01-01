@@ -1,0 +1,26 @@
+{
+  "account": "flickbriefs",
+  "slug": "big-films-2027",
+  "pillar": "Bollywood and Hollywood updates",
+  "format": "carousel",
+  "look": "red",
+  "recipe": "tickets",
+  "status": "review",
+  "breaking": false,
+  "scheduledFor": "2027-01-04T11:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": false
+  },
+  "results": {
+    "reach": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
