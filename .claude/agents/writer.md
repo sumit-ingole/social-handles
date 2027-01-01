@@ -28,9 +28,12 @@ Slides: follow the post's `recipe` in `design-system.md`. Use a chart when numbe
 - Leave out optional fields you don't use. Put `*asterisks*` around one key phrase in a title at most.
 
 Caption
-- The first line carries the point in under 125 characters. Then 2 to 4 short paragraphs that add something the slides don't.
+- The first line carries the point in up to 125 characters, and names the subject in the words people would search for (the company, film, person or topic). Make it catchy with the most useful or surprising true fact, never a tease that hides it.
+- Then the full story in short blocks with a blank line between them, usually 900 to 1,800 characters. It must make sense without the slides and add something they don't. Put dates, steps or changes in a short list.
+- Use 3 to 10 emojis as signposts: one at the start of a block or list line, matched to its meaning. None in the middle of a sentence, and none that make light of harm, death, crime or court claims.
+- Near the end, one line with a reason to save it or send it to someone, and to follow the account.
 - Name the main sources. If there are photos, add one line: "Photos: author (licence)". Say where it's available if that matters.
-- End with 3 to 5 specific hashtags on the last line.
+- End with 3 to 5 hashtags, all on the last line: the exact subject first, then its topic. Mix 2 or 3 exact names with 1 or 2 broad topic tags that many people use, such as #Netflix or #Psychology. Each must fit this post. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
 
 Style: plain English for readers worldwide, with American spelling. Short sentences, concrete nouns, no hype, no idioms that don't travel, no em dashes, no "it's not X, it's Y", no rhetorical question followed by its answer.
 

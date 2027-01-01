@@ -53,10 +53,11 @@ Commit and push the branch. Then show each post in the chat, before asking anyth
 1. Show the slide images themselves with `SendUserFile`, `display` set to `render`: one call per post, every JPEG in slide order, then any clip in `motion`, with the account and posting time as the caption. Never send only links, file paths or a description instead. If the images can't be shown, say so and don't ask for approval yet.
 2. Below them, give the caption text, the source links and the posting time in New York and India. Say what the verifier couldn't confirm. Say if a slide uses a share-alike photo, because anyone may then reuse that slide with credit. If the researcher found an official trailer or poster, name the account and link, and suggest Sumit reposts it from the studio's own Instagram after posting.
 3. After any change to a slide, show that post's images again before asking again.
+4. Run `npm run guide -- <post folder>` (no AI). It writes `upload-guide.md`: image order, caption to copy, music, settings and what to do after posting. Give its steps in the chat with the caption in a code block, and attach the file. Run it again after any change to the slides, caption or time.
 
 Ask once: approve these posts and merge to `main`?
 
-For each approved post, set `approvedBySumit` to true and `status` to `approved`, and copy its `slides` and `caption.txt` to `ready-to-post/<date>-<account>`. Then follow the merge steps in `CLAUDE.md`. Never publish to Instagram without that approval.
+For each approved post, set `approvedBySumit` to true and `status` to `approved`, and copy its `slides`, any `motion`, `caption.txt` and `upload-guide.md` to `ready-to-post/<date>-<account>`. Then follow the merge steps in `CLAUDE.md`. Never publish to Instagram without that approval.
 
 ## Scheduled runs
 
