@@ -1,0 +1,33 @@
+{
+  "account": "flickbriefs",
+  "slug": "youtubers-beat-hollywood",
+  "pillar": "Reviews and box office",
+  "format": "carousel",
+  "look": "red",
+  "recipe": "tickets",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "",
+  "status": "draft",
+  "breaking": false,
+  "scheduledFor": "2027-01-03T11:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": false,
+    "imageRightsOk": false,
+    "personRiskReviewed": false,
+    "regionsReviewed": false,
+    "approvedBySumit": false
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

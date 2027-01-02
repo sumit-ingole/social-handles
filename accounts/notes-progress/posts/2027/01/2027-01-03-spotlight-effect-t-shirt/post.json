@@ -1,0 +1,33 @@
+{
+  "account": "notes-progress",
+  "slug": "spotlight-effect-t-shirt",
+  "pillar": "Psychology and mindset",
+  "format": "carousel",
+  "look": "olive",
+  "recipe": "show-the-data",
+  "style": "house",
+  "fewPhotosReason": "The story is a feeling and a lab result. No free photo of the researchers was found, and a photo of Barry Manilow beside an embarrassing shirt would be unfair to the singer. Our own drawings carry it.",
+  "noSceneReason": "",
+  "status": "draft",
+  "breaking": false,
+  "scheduledFor": "2027-01-03T10:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": false,
+    "imageRightsOk": false,
+    "personRiskReviewed": false,
+    "regionsReviewed": false,
+    "approvedBySumit": false
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
