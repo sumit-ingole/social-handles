@@ -22,7 +22,7 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `engine/src/check.ts` - checks a finished post for mechanical mistakes
 - `engine/src/results.ts` - compares results by post style and lists posts due for an Insights screenshot
 - `engine/src/guide.ts` - writes a post's `upload-guide.md`, the steps to publish it by hand from a phone
-- `engine/src/breaking.ts` - finds breaking stories in trusted news feeds, without AI
+- `engine/src/breaking.ts` - finds breaking stories in each account's news feeds and in `general-news.json`, without AI
 - `.github/workflows/breaking-news.yml` - also runs it hourly when GitHub's timer works, and opens an issue for each story
 - `.claude/skills/run-posts` - the orchestrator: runs a post from topic to review
 - `.claude/agents` - researcher, writer, illustrator, designer, verifier and art director
