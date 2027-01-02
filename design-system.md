@@ -86,9 +86,9 @@ Our own formats. Pick the one that suits the story, record it as `recipe` in `po
 | Current Byte | `patch-notes` | New rules, launches, app changes | The change as tagged patch notes (`cards`), a `timeline`, what to do |
 | Current Byte | `follow-the-money` | Deals, fines, funding | One big `stat`, a `chart` to give it scale, who pays and who gains |
 | Current Byte | `explain-it` | One idea people keep hearing about | Question cover, three `point` slides, a worked example |
-| Progress Notes | `fix-one-problem` | The default: a daily problem such as overthinking or putting things off | One example person has it, tries the method in 3 steps, and the steps as a card (`cards`) |
-| Progress Notes | `book-to-life` | One idea from a famous book | The problem, the idea in our own words, one real morning with it, the card |
-| Progress Notes | `small-habit` | A habit, money or career step | Before, the smallest first step, a week of it, the card |
+| Progress Notes | `new-angle` | The default: a known problem seen in a new way | The reframe, 2 or 3 moves with reasons, "Go deeper" |
+| Progress Notes | `book-to-life` | One idea from a famous book | The idea most readers missed, what it changes, how to use it, "Go deeper" |
+| Progress Notes | `small-habit` | A habit, money or career step | Why the usual advice fails, the better first step, "Go deeper" |
 
 - `cards` is each account's calling card: tickets, patch notes or a planning card. Use it at most once per post, near the end, as the slide worth saving.
 - Once a month, compare results by recipe, using `results` in `post.json` (see "Style trial" in `workflow-plan.md`). Do more of what works after at least 4 posts of a recipe, and replace the weakest.
@@ -145,38 +145,34 @@ A good fact shown flatly is scrolled past. Sumit asked for covers that stop peop
 - `guess` asks for a pick from 2 or 3 answers. The next slide must give the answer. One per post at most, with no trick and no false answer that could be taken as news or hurt someone.
 - Curiosity comes from a true gap, never from hiding what the post is about. Everything in "Our own format" in `.claude/agents/writer.md` still applies.
 
-### Progress Notes: a problem, a person, a method
+### Progress Notes: a new idea for a smart reader
 
-Sumit couldn't follow the study-led posts of this account, and asked on 2 January 2027 for posts in the spirit of Atomic Habits, Eat That Frog, Think and Grow Rich, Stop Overthinking and Think Like a Monk. So this account helps with a problem people already have. It no longer reports studies.
+Two earlier attempts failed, and both are off the table. A study explained step by step was hard to follow. A made-up person with a simple tip was too basic. Sumit, 2 January 2027: readers are smart adults who want a nudge onto a better path, with new information, famous books and articles, and links to go deeper.
 
-1. Start from a sentence a friend would say: "I can't stop replaying what I said". If people wouldn't say it, pick another topic.
-2. One method, in up to 3 steps, which a reader can try today with nothing to buy.
-3. Show one drawn example person doing it, from the problem to the result. Same person on every slide, in the same clothes. Say in the caption that they are made up.
-4. Every step starts with a verb and shows a filled-in example: the real words on the note, the real time on the clock.
-5. Research is support, not the subject: at most one line on one slide. No percentages, study design or researchers' names on the slides. The source and the limits go in the caption.
-6. The next to last slide is the whole method on one card (`cards`). It must make sense to someone who sees only that slide.
-7. Books: name the book and author, explain one idea in our own words, and add our own example. Never copy passages, chapter lists or the cover. Check what the book says from its publisher, author or a good review. Say "the book argues", because popular books aren't proof.
-8. No promise to cure, heal or make rich. On worry, sleep or low mood, the caption says to see a doctor or therapist if it is often there or hard to live with.
-
-| Slide | Job |
-|---|---|
-| 1 | The problem, as the person feels it, in a drawn moment |
-| 2 | Why the usual answer fails, in one picture, and the one idea that helps |
-| 3 to 5 | Step 1, step 2, step 3, each shown being done |
-| 6 | The card to save |
-| 7 | The person afterwards, and who to send it to |
+1. Start from a problem they know, such as overthinking, then say something about it they haven't heard. Test: would a well-read friend say "I didn't know that"? If not, dig further or change the topic.
+2. Build on one or two well-known books and the research behind them. Name the author and the finding in one plain line. A number only if it makes the point land.
+3. One reframe carries the post: a sentence that changes how the reader sees the problem. Say it on slide 1 or 2.
+4. Then 2 or 3 moves, each with its exact words, place or time, and the reason it works. Never "think positive", "write it down" or "sleep on it" alone.
+5. The next to last slide is "Go deeper": 3 or 4 books, articles or papers with one line on what each gives you (`cards`). The caption repeats them with authors, and says which are free to read.
+6. Last: one challenge for this week.
+7. Talk to an equal. No cartoon characters, no lesson voice. Explain a term in half a sentence and move on.
+8. Pictures: `splash` slides with striking real places (mountains, forests, the night sky, Earth) chosen so each one carries the idea. Never a stranger's photo for a feeling.
+9. Books: one idea in our own words with our own example. Never copy passages, chapter lists or covers. Popular books aren't proof, so say "argues" unless a study backs it.
+10. The limits go in the caption in one or two lines. No promise to cure or make rich. On worry or low mood, say to see a doctor or therapist if it is often there or hard to live with.
 
 ### FlickBriefs: who, what, when
 
 Sumit liked the content but couldn't tell who said what or what had happened. So every slide answers that before it tries to be clever.
 
+0. **A photo or video on every slide.** Use `splash`: the star fills the slide, the headline sits over the dark foot, and the key words are marked in tape. No slide of plain type, and no drawing where a photo exists. Use a different photo on each slide, 6 or more. If Wikimedia has fewer than 5 good free photos of the people in a story, pick another story.
+   Every slide also moves: save a clip of each one with `--motion`, so the post plays like a set of short videos. Real footage only if its licence allows it, which is rare. Trailers and clips stay out, and Sumit can repost the official one.
 1. Slide 1 states the news as a full sentence with the full names: "Gracie Abrams and Paul Mescal are engaged".
 2. Slide 2 says who they are, in a few words each, with what most people know them for.
-3. Then what happened, in order: when, where, what was posted or said.
-4. Use a `quote` slide for words: the speaker's name and role on the name plate, the exact words, then where and to whom they said them. Never a quote as a title with the speaker below.
+3. Then what happened, in order: when, where, what was posted or said. The `tag` carries the date or the name.
+4. For words, the `tag` is the speaker's full name, the title is the exact words, and the body says where and about what.
 5. Names, not "she", "he", "they" or "his mother", in the first mention on every slide. Explain a film, a show or a word such as "singular" on the same slide.
 6. Say what isn't known yet. Say whose report it is when only one outlet has it.
-7. The next to last slide is the story in 3 or 4 short lines (`cards` or `timeline`), for someone who sees only that slide.
+7. Dates work as a run of `splash` slides with the date in the `tag`, each on its own photo.
 
 ### The stranger test
 
@@ -196,6 +192,7 @@ Adapted in our own words from four open-source skills (MIT licence): [instagram-
 | Dates | `timeline` |
 | One number that matters | `stat` |
 | A person, film, product or place | `photo`, by the image rules in `editorial-rules.md` |
+| A star, a place or a moment that can carry the whole slide | `splash`, the main slide on FlickBriefs and Progress Notes |
 | Things to keep | `cards` |
 | A question the reader can try first | `guess`, with the answer on the next slide |
 | A single point with no data | `point` with an `icon` from `engine/icons` that shows its meaning |

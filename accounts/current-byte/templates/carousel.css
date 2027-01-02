@@ -122,3 +122,10 @@ footer { gap: 20px; }
 .stat.full .value { font-size: 460px; }
 ol.options li::before { font-family: "Space Grotesk"; }
 .speaker { font-family: "Space Grotesk"; }
+
+/* Splash: the photo fills the slide; the strip and the chips stay. */
+.splash#stage#stage { --key: var(--highlight); }
+.splash .shot::after { background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 82%, transparent) 42%, var(--ground) 66%); }
+.splash [data-handle], .splash .progress { padding: 14px 18px; background: var(--background); }
+.splash .tag { font-family: "Space Grotesk"; }
+.splash mark { color: var(--highlight); }

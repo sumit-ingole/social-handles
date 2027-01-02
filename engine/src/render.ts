@@ -20,7 +20,7 @@ const FPS = 25;
 const VIDEO_HEIGHT = 1920;
 const SECONDS = 6;
 const STILL = 5900; // a drawing must be complete by now: its still image is this moment, in milliseconds
-const VIDEO_TYPES = ["scene", "photo", "chart", "outro"]; // the types laid out for the tall format
+const VIDEO_TYPES = ["scene", "photo", "splash", "chart", "outro"]; // the types laid out for the tall format
 const MAX_SLIDES = 20; // Instagram's carousel limit
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -41,7 +41,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size ? ` ${slide.size}` : ""}${slide.image2 ? " duo" : ""}${slide.type === "outro" && slide.drawing ? " drawn" : ""}${moving ? " moving" : ""}${video ? " video" : ""}`;
+  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size ? ` ${slide.size}` : ""}${slide.image3 ? " trio" : slide.image2 ? " duo" : ""}${slide.type === "outro" && slide.image ? " splash" : ""}${slide.type === "outro" && slide.drawing ? " drawn" : ""}${moving ? " moving" : ""}${moving && !video && index === 0 ? " cover" : ""}${video ? " video" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -58,12 +58,12 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
 
   const problems: string[] = [];
   const unused = new Set(Object.keys(slide).filter((key) => !["type", "show", "seconds"].includes(key)));
-  const sizes: Record<string, string[]> = { photo: ["tall", "full"], scene: ["full"], stat: ["full"] };
+  const sizes: Record<string, string[]> = { photo: ["tall", "full"], scene: ["full"], stat: ["full"], cards: ["night"] };
   if (sizes[slide.type]) {
     unused.delete("size");
     if (slide.size && !sizes[slide.type].includes(slide.size)) problems.push(`"size" can only be ${sizes[slide.type].map((size) => `"${size}"`).join(" or ")}, or left out`);
   }
-  if (slide.image2 && slide.size !== "full") problems.push('"image2" needs "size": "full"');
+  if (slide.type === "photo" && slide.image2 && slide.size !== "full") problems.push('"image2" needs "size": "full"');
   for (const el of stage.querySelectorAll<HTMLElement>("[data-slot]")) {
     const name = el.dataset.slot!;
     const value = slide[name];
@@ -164,6 +164,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
   }
   for (const name of unused) problems.push(`"${name}" is not used by the ${slide.type} slide`);
 
+  for (const shot of stage.querySelectorAll(".shot")) if (!shot.children.length) shot.remove();
   for (const footer of stage.querySelectorAll("footer")) if (!footer.textContent) footer.remove();
   for (const el of stage.querySelectorAll("[data-handle]")) el.textContent = brand.handle;
   for (const el of stage.querySelectorAll("[data-progress]")) {
