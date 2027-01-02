@@ -1,0 +1,28 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+.ring, .spark, .hit, .stamp { transform-box: fill-box; transform-origin: center; }
+.ring { animation: drop 0.8s 0.2s cubic-bezier(.5,0,.6,1) both; }
+.spark { animation: spark 0.6s var(--d) cubic-bezier(.3,1.5,.5,1) both; }
+.hit { animation: hit 0.4s var(--d) cubic-bezier(.3,1.4,.5,1) both; }
+.stamp { animation: stamp 0.4s 3.3s cubic-bezier(.4,0,.5,1) both; }
+@keyframes drop { from { transform: translateY(-620px); } 65% { transform: translateY(0); } 82% { transform: translateY(-34px); } to { transform: translateY(0); } }
+@keyframes spark { from { transform: scale(0) rotate(-60deg); } }
+@keyframes hit { from { transform: scale(.2); opacity: 0; } }
+@keyframes stamp { from { transform: scale(1.8); opacity: 0; } 75% { transform: scale(.95); opacity: 1; } }
+</style>
+<g class="ring"><g transform="translate(232 0) skewX(-6) translate(-212 0)" stroke-linejoin="round">
+<circle cx="232" cy="362" r="146" fill="none" stroke="var(--primary)" stroke-width="76"/>
+<circle cx="232" cy="362" r="146" fill="none" stroke="var(--accent)" stroke-width="52"/>
+<path d="M122 330A116 116 0 0 1 150 280" fill="none" stroke="var(--surface)" stroke-width="12" stroke-linecap="round"/>
+<path d="M168 190L232 258L296 190Z" fill="var(--accent)" stroke="var(--primary)" stroke-width="12"/>
+<path d="M150 26H314L376 98L232 238L88 98Z" fill="var(--surface)" stroke="var(--primary)" stroke-width="14"/>
+<path d="M88 98H376L232 238Z" fill="color-mix(in srgb, var(--accent) 35%, var(--surface))"/>
+<path d="M150 26H314L376 98L232 238L88 98ZM88 98H376M150 26L180 98L232 26L284 98L314 26M180 98L232 238L284 98" fill="none" stroke="var(--primary)" stroke-width="10"/>
+</g></g>
+<g fill="var(--accent)" stroke="var(--primary)" stroke-width="8" stroke-linejoin="round">
+<path class="spark" style="--d:1s" d="M440 14L456 60L502 76L456 92L440 138L424 92L378 76L424 60Z"/>
+<path class="spark" style="--d:1.2s" d="M46 150L56 180L86 190L56 200L46 230L36 200L6 190L36 180Z"/></g>
+<g class="hit" style="--d:1.8s"><text class="big" x="588" y="500" text-anchor="middle" style="font-size:370px;fill:var(--background)">P</text></g>
+<g class="hit" style="--d:2.5s"><text class="big" x="800" y="500" text-anchor="middle" style="font-size:370px;fill:var(--background)">G</text></g>
+<g class="stamp"><path d="M50 562H904L870 712H16Z" fill="var(--accent)" stroke="var(--primary)" stroke-width="12"/><text class="big" x="460" y="692" text-anchor="middle" style="font-size:156px;fill:var(--text)">29.12.26</text></g>
+</svg>

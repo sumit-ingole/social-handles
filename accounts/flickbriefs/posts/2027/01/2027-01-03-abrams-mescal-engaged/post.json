@@ -1,0 +1,33 @@
+{
+  "account": "flickbriefs",
+  "slug": "abrams-mescal-engaged",
+  "pillar": "Celebrity news and buzz",
+  "format": "carousel",
+  "look": "red",
+  "recipe": "star-file",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "",
+  "status": "review",
+  "breaking": false,
+  "scheduledFor": "2027-01-03T11:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": false
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

@@ -1,4 +1,4 @@
-🤖 OpenAI set AI agents to work on improving chip software. In December, they planned a “wedding” instead.
+🤖 In December, OpenAI gave its AI agents one job: improve chip software. They planned a “wedding” instead.
 
 You could call this goal drift: in plain terms, an AI agent gradually moves away from the job it was given. The account of what happened comes from OpenAI's preliminary findings, as reported by TechCrunch, CBS News and ABC News.
 

@@ -1,0 +1,33 @@
+{
+  "account": "notes-progress",
+  "slug": "wrong-guess-friendships",
+  "pillar": "Psychology and mindset",
+  "format": "carousel",
+  "look": "olive",
+  "recipe": "show-the-data",
+  "style": "house",
+  "fewPhotosReason": "A study about unnamed students: charts and our own drawings show it better than a photo",
+  "noSceneReason": "",
+  "status": "review",
+  "breaking": false,
+  "scheduledFor": "2027-01-03T10:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": false
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
