@@ -1,6 +1,6 @@
 {
-  "minOutlets": 4,
-  "maxStories": 12,
+  "minOutlets": 3,
+  "maxStories": 15,
   "feeds": [
     { "outlet": "CBS News", "owner": "CBS", "url": "https://www.cbsnews.com/latest/rss/main" },
     { "outlet": "ABC News", "owner": "ABC", "url": "https://abcnews.com/abcnews/topstories" },
