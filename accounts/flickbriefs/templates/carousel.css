@@ -15,7 +15,7 @@ h1, h2, .value {
 }
 h1 { font-size: 176px; line-height: 0.95; }
 h2 { font-size: 126px; line-height: 0.92; }
-mark { color: var(--background); }
+mark { color: var(--key); }
 
 /* The top edge is a clapper stick. One stripe per slide, lit up to the current one. */
 #stage { padding-top: 156px; }
@@ -25,20 +25,14 @@ mark { color: var(--background); }
 .progress .now { background: var(--accent); }
 
 .art { width: 800px; right: -10px; bottom: -190px; }
-.stat .value { font-size: 420px; line-height: 0.8; margin-left: -10px; }
-#stage.stat { background: var(--accent); }
-.stat mark { color: inherit; }
+.stat .value { font-size: 420px; line-height: 0.8; margin-left: -10px; color: var(--key); }
 
-/* Looks */
-.look-red:is(.cover, .outro)#stage { background: var(--background); color: var(--surface); }
-.look-red:is(.cover, .outro) mark { color: var(--accent); }
-.look-gold:is(.cover, .outro)#stage { background: var(--accent); }
-.look-gold.stat#stage { background: var(--background); color: var(--surface); }
-
-/* Photo, chart and timeline. --key is the look's strong colour. Never yellow on red, or red on yellow: under 3 to 1. */
-#stage:is(.photo, .chart, .timeline) { --key: var(--background); --bar: var(--key); }
-.look-dark:is(.photo, .chart, .timeline)#stage { --key: var(--accent); background: var(--primary); color: var(--surface); }
-:is(.photo, .chart, .timeline) mark { color: var(--key); }
+/* Looks. One ground for every slide of a post: --key is the strong colour on it, --ink the text, and --fill and --on
+   a filled shape and its text. Never yellow on red, or red on yellow: under 3 to 1.
+   [class] only lifts this above the scene defaults in base.css. */
+#stage[class] { --ground: var(--surface); --key: var(--background); --bar: var(--key); --ink: var(--text); --fill: var(--key); --on: var(--ground); background: var(--ground); color: var(--ink); }
+.look-gold#stage { --fill: var(--accent); --on: var(--primary); }
+.look-dark#stage { --ground: var(--primary); --key: var(--accent); --ink: var(--surface); }
 
 /* The picture is cut at an angle, like an open clapper. The stripes stay on top of it. */
 .photo#stage { padding-bottom: 56px; }
@@ -57,10 +51,9 @@ mark { color: var(--background); }
   position: absolute;
   inset: auto 0 0;
   height: 90px;
-  background: var(--background);
+  background: var(--fill);
   clip-path: polygon(0 70px, 100% 0, 100% 20px, 0 100%);
 }
-.look-gold .shot::after { background: var(--accent); }
 
 /* Tall photo: the text starts just under the 920px picture and fills the space down to the footer. */
 .photo.tall .shot { top: 100px; height: 820px; } /* starts below the stripes, so they never hide hair */
@@ -79,8 +72,6 @@ mark { color: var(--background); }
 .steps li::before { border-radius: 0; transform: skewX(-22deg); }
 
 /* Dark: type only, like a poster in a dark hall. */
-.look-dark:is(.cover, .outro)#stage { background: var(--primary); color: var(--surface); }
-.look-dark:is(.cover, .outro) mark { color: var(--accent); }
 .look-dark .art { display: none; }
 .look-dark:is(.cover, .outro) section { height: auto; flex: 1; justify-content: safe flex-end; }
 .look-dark h1 { font-size: 224px; line-height: 0.93; padding-bottom: 0.14em; }
@@ -102,28 +93,26 @@ ol.cards b { font: 850 76px/1 "Archivo"; font-stretch: 62%; text-align: center; 
 ol.cards span { align-self: stretch; display: flex; align-items: center; padding: 16px 14px 16px 24px; border-left: 5px dashed currentColor; font: 800 46px/1 "Archivo"; font-stretch: 66%; text-transform: uppercase; }
 
 /* Compare, flow, icon, share and next: solid panels cut on the clapper's slant, and people as cinema seats. */
-#stage.chart { --ink: var(--text); --paper: var(--surface); }
-.look-dark.chart#stage { --ink: var(--surface); --paper: var(--text); }
 :is(ol.sides, ol.flow) b, .next { font-family: "Archivo"; font-weight: 850; font-stretch: 62%; text-transform: uppercase; }
 :is(ol.sides, ol.flow) span { display: block; }
 :is(ol.sides, ol.flow) mark { color: inherit; }
-:is(ol.sides, ol.flow) li:is(li, :last-child) { border: 0; color: var(--paper); }
+:is(ol.sides, ol.flow) li:is(li, :last-child) { border: 0; color: var(--ground); }
+:is(ol.sides, ol.flow) li:last-child { color: var(--on); }
 ol.sides { gap: 0; }
 ol.sides li { margin-right: -22px; padding-right: 84px; background: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 64px) 100%, 0 100%); }
-ol.sides li:last-child { margin: 0 0 0 -22px; padding-left: 92px; clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%); }
+ol.sides li:last-child { margin: 0 0 0 -22px; padding-left: 92px; background: var(--fill); clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%); }
 ol.sides b { font-size: 92px; line-height: 0.92; }
 ol.flow li:is(li, :last-child) { isolation: isolate; padding-inline: 44px; background: none; }
 ol.flow li::before { content: ""; position: absolute; inset: 0 18px; z-index: -1; transform: skewX(-8deg); background: var(--ink); }
-ol.flow li:last-child::before { background: var(--key); }
+ol.flow li:last-child::before { background: var(--fill); }
 ol.flow li:not(:last-child)::after { bottom: -48px; background: var(--ink); }
 ol.flow b { font-size: 64px; line-height: 1; }
 .next { font-size: 34px; line-height: 1.1; }
-.icon { width: 320px; padding-inline: 80px; color: var(--accent); clip-path: polygon(60px 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
+.icon { width: 320px; padding-inline: 80px; background: var(--fill); color: var(--on); clip-path: polygon(60px 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
 .people i { border: 0; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.5 11V6a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v5M2 11h3.5v4h13v-4H22v10H2z%22/%3E%3C/svg%3E") center / contain no-repeat; }
 .people .on { background: var(--bar); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.5 12V6a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v6zM2 11h3.5v4h13v-4H22v10H2z%22/%3E%3C/svg%3E"); }
 
-/* Scene: drawings on the look's ground. Video: a slanted red panel, like a clapper closing, wipes between scenes. */
-.look-dark.scene#stage { --ground: var(--primary); --ink: var(--surface); }
+/* Scene: a shorter drawing. Video: a slanted red panel, like a clapper closing, wipes between scenes. */
 .scene h2 { font-size: 86px; }
 .scene:not(.video) .drawing { width: 869px; height: 680px; margin-inline: auto; }
 .video.scene h2, .video.photo.tall h2 { font-size: 140px; }

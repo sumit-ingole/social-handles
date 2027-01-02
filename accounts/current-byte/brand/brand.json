@@ -18,7 +18,7 @@
   "looks": {
     "blue": "Default. News about AI and big companies",
     "night": "Explainers, security, privacy and tutorials",
-    "alert": "Breaking news, or a post led by one big number"
+    "alert": "Breaking news only, so yellow always means breaking"
   },
   "voice": "Clear, informed, calm. Explain why it matters. No hype."
 }

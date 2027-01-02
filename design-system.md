@@ -38,7 +38,22 @@ The handle is always at the top left. Colours come only from the account's `bran
 | FlickBriefs | `red` | `gold` | `dark` |
 | Progress Notes | `olive` | `paper`, `clay` | None |
 
+**One background per post.** The look sets it, and every slide has it, from cover to outro, and so does the video. Never change it between slides: readers take a new colour for a code. Emphasis comes from the key colour, photos and drawings.
+
+| Look | Background | Key colour |
+|---|---|---|
+| Current Byte `blue` | Cream | Blue |
+| Current Byte `night` | Navy | Light blue |
+| Current Byte `alert` | Yellow | Blue |
+| FlickBriefs `red` | Cream | Red |
+| FlickBriefs `gold` | Cream | Red for words and bars, yellow for icon tiles and filled boxes |
+| FlickBriefs `dark` | Dark maroon | Yellow |
+| Progress Notes `olive` | Paper | Olive, with a dark line and orange dot |
+| Progress Notes `paper` | Paper | Olive, with an orange line and olive dot |
+| Progress Notes `clay` | Paper | Olive, with an olive line and orange dot |
+
 - Pick the look that suits the topic, but never the same one twice in a row on an account. `npm run check` enforces this.
+- Current Byte's yellow `alert` means breaking news. Every breaking post there uses it, even two in a row, and no other post does.
 - Covers in a big-type look need a title of 6 words or fewer. Other covers take up to 9.
 - Vary the slide types too. See "The reader's journey".
 
@@ -55,7 +70,7 @@ Show it when a picture, a comparison or a run of dates explains the point better
 
 - Bars share one colour. Mark at most one row's label with `*asterisks*` to make its bar stand out.
 - Bars and dots need 3 to 1 contrast with the slide. No red on yellow for FlickBriefs, and no orange bars on paper for Progress Notes.
-- Values stay in the text colour. Photo slides always show the credit.
+- Values on bars stay in the text colour. The big number on a `stat` slide takes the key colour. Photo slides always show the credit.
 - Add `"size": "tall"` to a `photo` slide whenever the photo is good enough to carry it. The picture then fills about two thirds of the slide.
 - On a tall photo, keep the title to 7 words and the body to 14. A two-line title leaves room for one short line of body.
 
@@ -146,7 +161,7 @@ Our drawings demonstrate the point, as a good teacher would at a whiteboard. The
 
 - `engine/templates` - slide types, margins and positions shared by all accounts
 - `accounts/<name>/templates/carousel.css` - the account's signature and looks
-- `accounts/<name>/templates/art.svg` - its logo character without a background
+- `accounts/<name>/templates/art.svg` - its logo character without a background, outlined where it would fade into cream
 - `engine/examples/<name>` - a sample to test changes on
 
 Changing a signature, font or brand colour needs Sumit's approval.
