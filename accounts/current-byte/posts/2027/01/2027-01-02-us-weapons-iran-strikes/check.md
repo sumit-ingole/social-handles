@@ -1,13 +1,16 @@
 # Check
 
-Result: FIX
+Result: ASK
 
-Second check, 2 January 2027, covering only what changed. Rows marked "first check" were not reopened. The NBC and CBS live pages were opened again and returned the same versions as before. NBC: updated 1:43 am EST, newest entry "just now" (Israeli prime minister), newest clock time 12:54 am. CBS: updated 1:23 am EST, newest clock time 12:41 am. ABC, first check: published 1 January, 10:11 pm. Anything later would not show here.
+No fixes are left. The one open point is the country question for Sumit, at the end.
+
+Third check, 2 January 2027, covering only the new MOAB line in the caption. The live pages were last opened for the second check; rows marked "first check" were not reopened after that one. NBC: updated 1:43 am EST, newest entry "just now" (Israeli prime minister), newest clock time 12:54 am. CBS: updated 1:23 am EST, newest clock time 12:41 am. ABC, first check: published 1 January, 10:11 pm. Anything later would not show here, so reopen the live pages just before publishing.
 
 Pages were read through a summarising fetch tool, so quotes are as it returned them. CENTCOM's own posts were not opened. CNN, TWZ, The Aviationist and Air & Space Forces did not open.
 
 | Claim | Where | Verdict | Evidence |
 |---|---|---|---|
+| CENTCOM says it dropped a MOAB, the large bomb in our earlier post | Caption | Confirmed | CENTCOM via CBS 9:52 pm and 11:39 pm, and ABC; the earlier post is `2027-01-02-moab-strike-iran`, published |
 | Officials say B-1 bombers took part | Caption opening | Confirmed as their claim | CBS 7:03 pm, US officials; NBC 11:13 pm, President Trump |
 | President Trump said B-1s were used, per NBC News, quoting a Fox interview | Caption | Confirmed | NBC 11:13 pm |
 | Defense Secretary Pete Hegseth said drones were used, no model named | Caption | Confirmed | NBC 7:41 pm, "missile, aerial, and drone strikes"; CBS 8:00 pm, his X post |
@@ -27,12 +30,12 @@ Pages were read through a summarising fetch tool, so quotes are as it returned t
 | Growler: carrier-based, can disrupt radar | Slide 3, caption | Confirmed, first check | CNBC 2011 |
 | Israel says its defenses worked to intercept Iranian missiles | Slide 5, caption | Confirmed as its claim, first check | CBS 7:28 pm; NBC 6:32 pm |
 | Photos, licence files and credits | Slides 1, 3, caption | Pass, first check | Right aircraft, public domain, "File photo" and "Not this strike" |
-| Rendered slides 4, 6 and 7 match `slides.json` | Slides 4, 6, 7 | Pass | Looked at; no cut-off text |
+| Rendered slides 4, 6 and 7 match `slides.json` | Slides 4, 6, 7 | Pass | Looked at in the second check; no cut-off text |
 | Hashtags, emojis, spelling | Caption | Pass | 5 hashtags; 6 emojis |
 
 ## Problems
 
-1. Slide 6 and caption: "MOAB" is now never explained. The old caption line that called it a large bomb was removed with the aircraft claim, and the slide no longer says "bomb". Writer: add a short caption line, such as "CENTCOM also says it dropped a MOAB, the large bomb in our earlier post." No new render needed.
+None for the agents to fix.
 
 ## Open question for Sumit
 
