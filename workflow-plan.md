@@ -46,8 +46,8 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 - Friday 1 January 2027, Current Byte breaking post on the iPhone update: [published](https://www.instagram.com/p/Dhp4pDgHoAI/) at about 6:44 pm India.
 - Friday 1 January 2027, the new simpler, more visual style: [`marshmallow-test`](https://www.instagram.com/p/DhqGms7iqbm/) at about 8:46 pm India and [`big-films-2027`](https://www.instagram.com/p/DhqL2Z0gAcU/) at about 9:32 pm, both published, in `ready-to-post/2027-01-01-<account>-new-style`.
 - Friday 1 January 2027, Current Byte: `robotaxis-around-the-world`, [published](https://www.instagram.com/p/DhqSLJCnp0l/) at about 10:27 pm India, remade in the `house` style at Sumit's request, in `ready-to-post/2027-01-01-current-byte-robotaxi`.
-- Saturday 2 January 2027, Current Byte: `snap-teen-safety-settlement`, approved, in `ready-to-post/2027-01-02-current-byte`.
-- Saturday 2 January 2027, Progress Notes and FlickBriefs: Sumit rejected the fresh start and Netflix January posts as not catchy enough, and both are deleted. Replaced in the `house` style by `two-weeks-offline-phone` and `king-vs-avengers`, both approved, in `ready-to-post/2027-01-02-<account>`.
+- Saturday 2 January 2027, Current Byte: `snap-teen-safety-settlement`, [published](https://www.instagram.com/p/DhslqQInum5/) at about 7:55 pm India.
+- Saturday 2 January 2027, Progress Notes and FlickBriefs: Sumit rejected the fresh start and Netflix January posts as not catchy enough, and both are deleted. Replaced in the `house` style by `two-weeks-offline-phone` and `king-vs-avengers`, both approved, in `ready-to-post/2027-01-02-<account>`. `two-weeks-offline-phone` was [published](https://www.instagram.com/p/DhssKImiqHn/) at about 8:54 pm India, and `king-vs-avengers` was [published](https://www.instagram.com/p/Dhs2MbyFpAD/) at about 10:20 pm India.
 - Saturday 2 January 2027, Current Byte breaking post on the US bomb dropped on an Iranian island: `moab-strike-iran`, [published](https://www.instagram.com/p/Dhrpvo0HsVQ/) at about 11:13 am India.
 - Saturday 2 January 2027, Current Byte update on the weapons in the Iran strikes: `us-weapons-iran-strikes`, [published](https://www.instagram.com/p/DhrzxohnsGZ/) at about 12:40 pm India.
 - Sunday 3 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
@@ -79,9 +79,9 @@ Keep every run lean:
 
 1. Measure the first daily runs on 2 and 3 January and correct the table above.
 2. Explainer videos for Reels are built (`--video`) and silent. Next: decide with Sumit whether to add their recorded voice, and raise the number from one a day if results and usage allow. Sumit reposts official trailers in the app.
-3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
-   - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.
-   - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before adding accounts.
-   - Images only for now: clips need re-exporting without an edit list before Instagram accepts them.
+3. Publishing through Instagram's official API. Built for all three accounts, and waiting for Sumit to add a token for each; Meta needs no app review for our own accounts.
+   - First a practice run, then one real post that Sumit approves for the test. Then add scheduled tasks at posting times, because GitHub's own timer can run hours late.
+   - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before daily use.
+   - A clip in `motion` takes the place of its slide. If Instagram refuses it, the still slide goes out instead. Clips made before this was added, on 2 January 2027, have an edit list, so they may be refused.
    - The workflow never writes to the repo. The next Claude session records the link in `publishedUrl`.
 4. After 4 weeks: compare posting times and results.

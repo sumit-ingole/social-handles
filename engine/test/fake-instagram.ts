@@ -10,6 +10,7 @@ globalThis.fetch = (async (url: string, { method, body, headers }: RequestInit) 
   const answer = (value: object, status = 200) => new Response(JSON.stringify(value), { status });
   if (path.startsWith("me?")) return answer({ data: [{ user_id: "1", username: fake.username ?? "notes.progress" }] });
   if (path.startsWith("1/media?")) return answer(fake.badList ? {} : { data: [{ caption: fake.posted, permalink: "https://instagram.com/p/old" }] });
+  if (path === "1/media" && fake.refuseClip && String(body).includes("video_url")) return answer({ error: { message: "bad clip" } }, 400);
   if (path === "1/media") return fake.refuse ? answer({ error: { message: "bad image" } }, 400) : answer({ id: `c${++made}` });
   if (path.endsWith("fields=status_code")) return answer({ status_code: fake.status ?? "FINISHED" });
   if (path === "1/media_publish") return fake.lost ? answer({}, 500) : answer({ id: "m1" });

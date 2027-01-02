@@ -46,6 +46,10 @@ const slides = json(join(folder, "slides.json"));
 const images = readdirSync(join(folder, "slides")).filter((file) => file.endsWith(".jpg")).sort();
 if (images.length !== slides.length || images.length < 2 || images.length > 20) stop(`${images.length} images for ${slides.length} slides`);
 
+// A silent clip in motion/ takes the place of the slide with the same number, as in the upload guide.
+const clips = existsSync(join(folder, "motion")) ? readdirSync(join(folder, "motion")) : [];
+const clipFor = (image: string) => clips.find((clip) => clip === image.replace(/\.jpg$/, ".mp4"));
+
 // What a slide says, for people who use a screen reader.
 const altText = (slide: Record<string, unknown>) =>
   ["kicker", "value", "title", "measure", "body", "items", "bars", "steps", "cards", "source", "credit"]
@@ -99,14 +103,25 @@ try {
   if (existing && publish) stop(`this post is already on Instagram: ${existing}`);
   if (existing) console.log(`Note: this post is already on Instagram: ${existing}`);
 
+  const files = `https://raw.githubusercontent.com/${repo}/${commit}/${folder}`;
+  const still = (i: number) =>
+    instagram(`${id}/media`, { image_url: `${files}/slides/${images[i]}`, is_carousel_item: true, alt_text: altText(slides[i]) });
   const children: string[] = [];
   for (const [i, image] of images.entries()) {
-    const child = await instagram(`${id}/media`, {
-      image_url: `https://raw.githubusercontent.com/${repo}/${commit}/${folder}/slides/${image}`,
-      is_carousel_item: true,
-      alt_text: altText(slides[i]),
-    });
-    children.push(child.id);
+    const clip = clipFor(image);
+    if (!clip) {
+      children.push((await still(i)).id);
+      continue;
+    }
+    // Instagram is strict about clips, so the still slide goes out if it refuses one.
+    try {
+      const { id: child } = await instagram(`${id}/media`, { media_type: "VIDEO", video_url: `${files}/motion/${clip}`, is_carousel_item: true });
+      await ready(child);
+      children.push(child);
+    } catch (error) {
+      console.log(`Note: slide ${i + 1} goes out as a still, because the clip failed. ${(error as Error).message}`);
+      children.push((await still(i)).id);
+    }
   }
   for (const child of children) await ready(child);
   const carousel = await instagram(`${id}/media`, {
