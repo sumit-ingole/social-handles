@@ -8,7 +8,7 @@
 h1, h2, .value { font-family: "Space Grotesk"; font-weight: 700; letter-spacing: -0.03em; }
 h1 { font-size: 118px; line-height: 1; }
 h2 { font-size: 96px; line-height: 1.04; }
-mark { color: var(--background); }
+mark { color: var(--key); }
 
 /* One cell per slide, filled up to the current one. */
 .progress { gap: 8px; }
@@ -16,23 +16,13 @@ mark { color: var(--background); }
 .progress .on { background: currentColor; }
 
 .art { width: 760px; right: -40px; bottom: -130px; }
-.stat .value { font-size: 285px; line-height: 0.85; margin-left: -12px; }
-#stage.stat { background: var(--accent); }
-.stat mark { color: inherit; }
+.stat .value { font-size: 285px; line-height: 0.85; margin-left: -12px; color: var(--key); }
 
-/* Looks */
-.look-blue:is(.cover, .outro)#stage { background: var(--background); color: var(--surface); }
-.look-night:is(.cover, .outro)#stage { background: var(--primary); color: var(--surface); }
-.look-night.stat#stage { background: var(--highlight); }
-:is(.look-blue, .look-night):is(.cover, .outro) mark,
-:is(.look-blue, .look-night) .kicker:has(+ h1) { color: var(--accent); }
-.look-night:is(.cover, .outro) mark { color: var(--highlight); }
-
-/* Photo, chart and timeline. --key is the look's strong colour on --ground. */
-#stage:is(.photo, .chart, .timeline) { --ground: var(--surface); --key: var(--background); --bar: var(--key); background: var(--ground); }
-.look-night:is(.photo, .chart, .timeline)#stage { --ground: var(--primary); --key: var(--highlight); color: var(--surface); }
-.look-alert:is(.photo, .chart, .timeline)#stage { --ground: var(--accent); }
-:is(.photo, .chart, .timeline) mark { color: var(--key); }
+/* Looks. One ground for every slide of a post: --key is the strong colour on it, --ink the text.
+   [class] only lifts this above the scene defaults in base.css. */
+#stage[class] { --ground: var(--surface); --key: var(--background); --bar: var(--key); --ink: var(--text); background: var(--ground); color: var(--ink); }
+.look-night#stage { --ground: var(--primary); --key: var(--highlight); --ink: var(--surface); }
+.look-alert#stage { --ground: var(--accent); }
 
 /* The picture breaks up into byte cells. Handle and progress sit on solid blue. */
 .photo#stage { padding-bottom: 56px; }
@@ -64,8 +54,6 @@ mark { color: var(--background); }
 .steps li::before { border-radius: 0; }
 
 /* Alert: type only, with the byte cells blown up along the bottom. */
-.look-alert:is(.cover, .outro)#stage { background: var(--accent); }
-.look-alert.stat#stage { background: var(--background); color: var(--surface); }
 .look-alert .art { display: none; }
 .look-alert:is(.cover, .outro) section { height: 860px; }
 .look-alert h1 { font-size: 150px; line-height: 0.96; }
@@ -78,19 +66,16 @@ mark { color: var(--background); }
 }
 
 /* Cards are patch notes: the news as a software update, one tagged line per change. */
-ol.cards { gap: 0; padding: 12px 36px; background: var(--primary); color: var(--surface); }
+ol.cards { gap: 0; padding: 12px 36px; border: 5px solid var(--ink); background: var(--primary); color: var(--surface); }
 ol.cards li { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: center; padding: 28px 0; }
 ol.cards li + li { border-top: 3px dashed #fff4df55; }
 ol.cards b { justify-self: start; padding: 10px 16px; background: var(--accent); color: var(--primary); font: 700 34px/1 "Space Grotesk"; text-transform: uppercase; }
 ol.cards li:nth-child(even) b { background: var(--highlight); }
 ol.cards span { font-size: 42px; line-height: 1.25; }
-.look-night.cards#stage { background: var(--background); color: var(--surface); }
-.look-night.cards#stage mark { color: var(--accent); }
 
 /* Compare, flow, icon, share and next: boxes with a byte cell breaking off the corner, and stepped pixel arrows. */
 :is(ol.sides, ol.flow) li { --edge: currentColor; position: relative; }
-:is(ol.sides, ol.flow) li:last-child { --edge: var(--key); }
-.look-night :is(ol.sides, ol.flow) li:last-child { color: var(--primary); }
+:is(ol.sides, ol.flow) li:last-child { --edge: var(--key); color: var(--ground); }
 :is(ol.sides, ol.flow) li::before {
   content: "";
   position: absolute;
@@ -110,11 +95,9 @@ ol.flow b { margin-bottom: 8px; }
 :is(ol.sides, ol.flow) mark { color: inherit; }
 ol.flow li:not(:last-child)::after { bottom: -46px; width: 50px; height: 30px; margin-left: -25px; mask: none; clip-path: polygon(0 0, 100% 0, 100% 10px, 40px 10px, 40px 20px, 30px 20px, 30px 100%, 20px 100%, 20px 20px, 10px 20px, 10px 10px, 0 10px); }
 .next::after { width: 24px; height: 30px; margin-left: 14px; vertical-align: -5px; mask: none; clip-path: polygon(0 0, 8px 0, 8px 6px, 16px 6px, 16px 12px, 100% 12px, 100% 18px, 16px 18px, 16px 24px, 8px 24px, 8px 100%, 0 100%); }
-.icon { background: var(--background); clip-path: polygon(0 52px, 26px 52px, 26px 26px, 52px 26px, 52px 0, 100% 0, 100% 208px, 234px 208px, 234px 234px, 208px 234px, 208px 100%, 0 100%); }
+.icon { background: var(--key); color: var(--ground); clip-path: polygon(0 52px, 26px 52px, 26px 26px, 52px 26px, 52px 0, 100% 0, 100% 208px, 234px 208px, 234px 234px, 208px 234px, 208px 100%, 0 100%); }
 .people i { border-width: 5px; }
 
-/* Scene: drawings on the look's ground. Video: a byte-blue panel with a stepped edge wipes between scenes. */
-.look-night.scene#stage { --ground: var(--primary); --ink: var(--surface); }
-.look-alert.scene#stage { --ground: var(--accent); }
+/* Video: a byte-blue panel with a stepped edge wipes between scenes. */
 .drawing .big { font-family: "Space Grotesk"; letter-spacing: -0.03em; }
 .wipe { --wipe: var(--background); clip-path: polygon(0 0, 92% 0, 92% 12.5%, 96% 12.5%, 96% 25%, 92% 25%, 92% 37.5%, 96% 37.5%, 96% 50%, 92% 50%, 92% 62.5%, 96% 62.5%, 96% 75%, 92% 75%, 92% 87.5%, 96% 87.5%, 96% 100%, 0 100%); }

@@ -87,6 +87,27 @@ test("breaking news marks an older photo as a file photo, but not one of the eve
   assert.equal(photoProblems("Photo: A / CC BY 4.0. Mumbai", { breaking: true, taken: "2027-01-03 20:10" }), "");
 });
 
+test("5 hashtags, all from the table of about 30 compared", () => {
+  const run = (tags: string, rows: number, post = {}) => {
+    const dir = mkdtempSync(join(tmpdir(), "check-"));
+    try {
+      writeFileSync(join(dir, "post.json"), JSON.stringify(post));
+      writeFileSync(join(dir, "caption.txt"), `Words.\n${tags}`);
+      writeFileSync(join(dir, "sources.md"), `# Hashtags\n\n| Tag | Kind |\n|---|---|\n${Array.from({ length: rows }, (_, i) => `| #Tag${i} | topic |`).join("\n")}\n`);
+      const { stderr } = spawnSync(process.execPath, [resolve("engine/src/check.ts"), dir], { encoding: "utf8" });
+      assert.match(stderr, /sources.md has no sources/); // it ran
+      return stderr.split("\n").filter((line) => /hashtag/i.test(line)).join("\n");
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
+  };
+  assert.equal(run("#tag1 #Tag2 #Tag3 #Tag4 #Tag5", 30), "");
+  assert.match(run("#Tag1 #Tag2 #Tag3", 30), /has 3 hashtags, use 5/);
+  assert.match(run("#Tag1 #Tag2 #Tag3 #Tag4 #Other", 30), /#Other is not in the Hashtags table/);
+  assert.match(run("#Tag1 #Tag2 #Tag3 #Tag4 #Tag5", 9), /compares 9 tags/);
+  assert.equal(run("#Tag1 #Tag2 #Tag3 #Tag4 #Other", 0, { publishedUrl: "https://example.com" }), "");
+});
+
 test("a share-alike photo puts its licence on the slide, and other licences stay blocked", () => {
   assert.match(photoProblems("Photo: A / CC BY-SA 4.0", { licence: "CC BY-SA 4.0" }), /Slide: CC BY-SA 4.0/);
   assert.equal(photoProblems("Photo: A / CC BY-SA 4.0. Slide: CC BY-SA 4.0", { licence: "CC BY-SA 4.0" }), "");

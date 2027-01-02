@@ -18,7 +18,7 @@ You are the orchestrator. You choose topics, create folders, hand out work and o
 
 Search briefly for each slot. Prefer stories that are recent, matter in several countries, are worth sending to a friend, and fit both the slot and `mixPercent`. Check recent posts so nothing repeats, including posts on `origin/claude/*` branches that aren't merged yet. Prefer topics whose people, places or products are likely to have free photos: try one `npm run photo -- find "<name>"` for the main subject before you hand out any work. If Sumit gave a topic, use it.
 
-Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) `breaking`, `look` and `style` (see "Post style" in `design-system.md`). Choose the look from the account's `brand.json` to suit the topic, never the same as its previous post, merged or not. Choose a `recipe` from `design-system.md` that suits the story, not the account's last one. Set `status` to `draft`.
+Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) `breaking`, `look` and `style` (see "Post style" in `design-system.md`). Choose the look from the account's `brand.json` to suit the topic, never the same as its previous post, merged or not. Current Byte's yellow `alert` is for breaking news only, and every breaking post there uses it, even two in a row. Choose a `recipe` from `design-system.md` that suits the story, not the account's last one. Set `status` to `draft`.
 
 ## 3. Make each post
 

@@ -5,7 +5,12 @@
   font-weight: 100 900;
 }
 
-#stage { --line: var(--text); --dot: var(--accent); background: var(--background); }
+/* Every slide of every look is paper. The looks differ in the colour of the line and its dot.
+   --key is the strong colour for shapes. [class] only lifts this above the scene defaults in base.css. */
+#stage[class] { --ground: var(--background); --key: var(--primary); --bar: var(--key); --ink: var(--text); --line: var(--text); --dot: var(--accent); background: var(--ground); }
+.look-paper#stage { --line: var(--accent); --dot: var(--primary); }
+.look-clay#stage { --line: var(--primary); }
+
 h1, h2, .value {
   font-family: "Fraunces";
   font-weight: 640;
@@ -17,7 +22,7 @@ h2 { font-size: 98px; line-height: 1.06; }
 .kicker { color: var(--primary); }
 mark { text-decoration: underline var(--accent) 12px; text-underline-offset: 14px; text-decoration-skip-ink: none; }
 
-/* One dot per slide, climbing the curve from the logo. The current one is orange. */
+/* One dot per slide, climbing the curve from the logo. The current one takes the dot's colour. */
 .progress { gap: 12px; height: 84px; margin-top: -54px; align-items: flex-end; }
 .progress i {
   width: 14px;
@@ -59,7 +64,7 @@ section { flex: none; height: 850px; margin-bottom: 0; }
 .outro section { height: 560px; }
 footer { margin-top: auto; padding-top: 0; border: 0; }
 
-.stat .value { font-size: 330px; line-height: 0.85; }
+.stat .value { font-size: 330px; line-height: 0.85; color: var(--key); }
 
 /* Photo: the line comes in at its usual height, climbs the margin, underlines the picture and goes
    back down, so it still meets the slides on both sides. The header sits on a solid paper strip. */
@@ -85,32 +90,14 @@ footer { margin-top: auto; padding-top: 0; border: 0; }
 
 /* Chart and timeline: round and thick like the line, and compact enough to stay above it.
    Orange is too pale for bars on paper, so it only underlines the marked row. */
-#stage:is(.chart, .timeline) { --bar: var(--primary); --key: var(--text); }
-.look-clay:is(.chart, .timeline)#stage { --bar: var(--text); --key: var(--primary); }
 .bars, .steps { font-size: 40px; line-height: 1.3; }
 .bars { gap: 26px; }
 .bars b, .steps b { font-family: "Fraunces"; font-size: 48px; font-variation-settings: "SOFT" 100, "WONK" 0; }
 .bars i { height: 30px; border-radius: 0 15px 15px 0; }
-.bars li:has(mark) { --bar: var(--key); }
+.bars li:has(mark) { --bar: var(--ink); }
 :is(.bars, .steps) mark { text-decoration-thickness: 6px; text-underline-offset: 8px; }
 .steps li { padding-bottom: 30px; }
 .steps li:not(:last-child)::after { left: 10px; width: 14px; background: var(--bar); }
-
-/* Looks */
-.look-olive:is(.cover, .outro)#stage { background: var(--primary); color: var(--background); --line: var(--background); }
-.look-olive.stat#stage { background: var(--accent); --dot: var(--background); }
-
-.look-paper#stage { --line: var(--accent); }
-.look-paper.stat#stage { background: var(--primary); color: var(--background); }
-.look-paper.outro#stage { --dot: var(--primary); }
-
-.look-clay:is(.cover, .outro)#stage { background: var(--accent); --dot: var(--background); }
-.look-clay#stage { --line: var(--primary); }
-.look-clay:is(.cover, .outro)#stage { --line: var(--text); }
-.look-clay.stat#stage { background: var(--primary); color: var(--background); --line: var(--background); }
-
-:is(.look-olive, .look-clay):is(.cover, .outro) .kicker { color: inherit; }
-:is(.look-olive.stat, .look-clay.cover, .look-clay.outro) mark { text-decoration-color: var(--background); }
 
 /* Cards are one planning card, already filled in as an example. Readers save it and write their own. */
 ol.cards { gap: 0; padding: 14px 44px 34px; border: 6px solid var(--text); border-radius: 44px; background: #fffaf0; }
@@ -135,7 +122,6 @@ ol.flow li:not(:last-child)::after { bottom: -47px; width: 38px; height: 38px; m
 .people i { border-width: 5px; border-radius: 50%; }
 
 /* Scene: the drawing stands clear above the line. Video: the line runs along the foot of the frame. */
-#stage.scene { --ground: var(--background); --key: var(--primary); }
 .scene section { height: auto; flex: 1; margin-bottom: 176px; }
 .scene:not(.video) .drawing { width: 715px; height: 560px; margin: 30px auto 0; }
 .scene h2 { font-size: 66px; }

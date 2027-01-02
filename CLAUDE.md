@@ -34,7 +34,7 @@ Each file in a post has one owner, enforced by `.claude/hooks/file-owner.mjs`.
 - Start each post from `engine/post-template` in a new `posts/YYYY/MM/YYYY-MM-DD-slug` folder.
 - Every factual claim needs a link in the post's `sources.md`.
 - The audience is global. Follow the global rules in `editorial-rules.md`, and ask Sumit about any restriction you are unsure of.
-- Write full captions with 3 to 5 hashtags and 3 to 10 emojis. The rules are in `.claude/agents/writer.md`.
+- Write full captions with 5 hashtags, the best of about 30 compared, and 3 to 10 emojis. The rules are in `.claude/agents/writer.md`.
 - Watchlists are for topic ideas only. Never copy or repost media.
 - Never publish to Instagram without Sumit's explicit approval of that post.
 
