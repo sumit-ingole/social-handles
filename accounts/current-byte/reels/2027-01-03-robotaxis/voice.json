@@ -1,0 +1,15 @@
+{
+  "beats": [
+    [["Nearly a million rides a week...", 1.1, 0.06], ["and nobody's driving.", 1.0, 0.3]],
+    [["In these Waymo cars, the front seat's empty.", 1.1, 0.32]],
+    [["But in London? It isn't.", 1.0, 0.16], ["A safety operator still rides along.", 1.13, 0.32]],
+    [["Abu Dhabi?", 0.98, 0.14], ["In parts of the city, it's empty again.", 1.12, 0.34]],
+    [["Not perfect, though.", 1.05, 0.14], ["Eleven times, Waymo cars drove into closed freeway lanes.", 1.14, 0.3]],
+    [["So Waymo recalled nearly forty-five hundred.", 1.12, 0.12], ["It says nobody was hurt.", 1.08, 0.42]],
+    [["So... would you get in?", 0.97, 0.3], ["Send this to someone who'd say no.", 1.1, 0.55]]
+  ],
+  "sounds": [
+    ["whoosh", 1, 0], ["whoosh", 2, 0], ["whoosh", 3, 0], ["whoosh", 4, 0], ["whoosh", 6, 0],
+    ["ping", 2, 0.5], ["pong", 3, 0.3], ["warn", 4, 1.15]
+  ]
+}

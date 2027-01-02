@@ -19,6 +19,7 @@ Times are fixed to New York. India times below are for winter; they are one hour
 | Saturday | AI tool or tutorial | Productivity or habit | Bollywood or Hollywood update |
 | Sunday | AI news | Psychology lesson | Review or box office |
 
+Reels with a voice, from Tuesday 5 January 2027: one a week per account, on the story of that day's carousel. Current Byte on Tuesday, Progress Notes on Thursday, FlickBriefs on Saturday, all at 3:00 pm India. How: `engine/reel/README.md`.
 Posts are made the evening before, every day at 6:10 pm India time. Sumit reviews them that evening.
 Make them in the table's order, left to right, so if the Pro limit is reached, the earliest post is already done.
 Automatic: the scheduled task "Make social-handles posts" does this, starting on Saturday 2 January 2027.
@@ -46,6 +47,7 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 - Friday 1 January 2027, Current Byte breaking post on the iPhone update: [published](https://www.instagram.com/p/Dhp4pDgHoAI/) at about 6:44 pm India.
 - Friday 1 January 2027, the new simpler, more visual style: [`marshmallow-test`](https://www.instagram.com/p/DhqGms7iqbm/) at about 8:46 pm India and [`big-films-2027`](https://www.instagram.com/p/DhqL2Z0gAcU/) at about 9:32 pm, both published, in `ready-to-post/2027-01-01-<account>-new-style`.
 - Friday 1 January 2027, Current Byte: `robotaxis-around-the-world`, [published](https://www.instagram.com/p/DhqSLJCnp0l/) at about 10:27 pm India, remade in the `house` style at Sumit's request, in `ready-to-post/2027-01-01-current-byte-robotaxi`.
+- Sunday 3 January 2027, Current Byte: the first Reel, on robotaxis, 26 seconds with a voice. Sumit said yes to posting it on 2 January. In `ready-to-post/2027-01-03-current-byte-reel`, for 3:00 pm India.
 - Saturday 2 January 2027, Current Byte: `snap-teen-safety-settlement`, [published](https://www.instagram.com/p/DhslqQInum5/) at about 7:55 pm India.
 - Saturday 2 January 2027, Progress Notes and FlickBriefs: Sumit rejected the fresh start and Netflix January posts as not catchy enough, and both are deleted. Replaced in the `house` style by `two-weeks-offline-phone` and `king-vs-avengers`, both approved, in `ready-to-post/2027-01-02-<account>`. `two-weeks-offline-phone` was [published](https://www.instagram.com/p/DhssKImiqHn/) at about 8:54 pm India, and `king-vs-avengers` was [published](https://www.instagram.com/p/Dhs2MbyFpAD/) at about 10:20 pm India.
 - Saturday 2 January 2027, Current Byte breaking post on the US bomb dropped on an Iranian island: `moab-strike-iran`, [published](https://www.instagram.com/p/Dhrpvo0HsVQ/) at about 11:13 am India.
@@ -71,14 +73,14 @@ Keep every run lean:
 
 - One short topic search per slot, and one topic. Look up photos before the full research, so a topic without free photos is dropped early.
 - Give agents paths. Don't read files an agent will read for you, and don't view slides the designer has already passed, except once before showing them.
-- One round of designer points, as in `run-posts`. One moving slide per post, and at most one explainer video a day across the accounts. Rendering them needs no AI; drawing them does.
+- One round of designer points, as in `run-posts`. One moving slide per post, and one Reel a week per account, made the cheap way in `engine/reel/README.md`. Rendering them needs no AI; drawing them does.
 - Report the run's token use in the final message if the session shows it.
-- If a limit gets close, drop the explainer video first, then extra drawings beyond one per post, then the second designer pass, then the last account's post. Never the fact check. Tell Sumit the same day.
+- If a limit gets close, drop the Reel first, then extra drawings beyond one per post, then the second designer pass, then the last account's post. Never the fact check. Tell Sumit the same day.
 
 ## Still to build, in order
 
 1. Measure the first daily runs on 2 and 3 January and correct the table above.
-2. Explainer videos for Reels are built (`--video`) and silent. Next: decide with Sumit whether to add their recorded voice, and raise the number from one a day if results and usage allow. Sumit reposts official trailers in the app.
+2. Weekly Reels with a voice: compare them with carousels after two weeks, on Sunday 17 January, then do more or stop. Measure what one costs on Tuesday 5 January. Sumit reposts official trailers in the app.
 3. Publishing through Instagram's official API. Built for all three accounts, and waiting for Sumit to add a token for each; Meta needs no app review for our own accounts.
    - First a practice run, then one real post that Sumit approves for the test. Then add scheduled tasks at posting times, because GitHub's own timer can run hours late.
    - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before daily use.
