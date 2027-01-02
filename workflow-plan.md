@@ -44,8 +44,8 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 ## Status
 
 - Friday 1 January 2027, Current Byte breaking post on the iPhone update: [published](https://www.instagram.com/p/Dhp4pDgHoAI/) at about 6:44 pm India.
-- Friday 1 January 2027, the new simpler, more visual style: `marshmallow-test` and `big-films-2027`, published, in `ready-to-post/2027-01-01-<account>-new-style`.
-- Friday 1 January 2027, 11:00 pm India, Current Byte: `robotaxis-around-the-world`, remade in the `house` style at Sumit's request, in `ready-to-post/2027-01-01-current-byte-robotaxi`.
+- Friday 1 January 2027, the new simpler, more visual style: [`marshmallow-test`](https://www.instagram.com/p/DhqGms7iqbm/) at about 8:46 pm India and [`big-films-2027`](https://www.instagram.com/p/DhqL2Z0gAcU/) at about 9:32 pm, both published, in `ready-to-post/2027-01-01-<account>-new-style`.
+- Friday 1 January 2027, Current Byte: `robotaxis-around-the-world`, [published](https://www.instagram.com/p/DhqSLJCnp0l/) at about 10:27 pm India, remade in the `house` style at Sumit's request, in `ready-to-post/2027-01-01-current-byte-robotaxi`.
 - Saturday 2 January 2027, all three accounts: the Snapchat, fresh start and Netflix posts, moved from 1 January so Sumit can compare their style with the newer one. Chosen by Sumit, in `ready-to-post/2027-01-02-*`.
 - Sunday 3 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
 

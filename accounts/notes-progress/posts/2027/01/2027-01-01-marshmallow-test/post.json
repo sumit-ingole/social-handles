@@ -6,10 +6,10 @@
   "look": "olive",
   "recipe": "show-the-data",
   "style": "simple",
-  "status": "approved",
+  "status": "published",
   "breaking": false,
   "scheduledFor": "2027-01-01T10:00:00-05:00",
-  "publishedUrl": "",
+  "publishedUrl": "https://www.instagram.com/p/DhqGms7iqbm/",
   "needsAiLabel": false,
   "checks": {
     "factsSourced": true,
