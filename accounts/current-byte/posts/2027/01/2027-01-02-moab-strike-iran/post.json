@@ -1,0 +1,33 @@
+{
+  "account": "current-byte",
+  "slug": "moab-strike-iran",
+  "pillar": "Tech industry",
+  "format": "carousel",
+  "look": "alert",
+  "recipe": "explain-it",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "",
+  "status": "approved",
+  "breaking": true,
+  "scheduledFor": "2027-01-02T00:50:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
