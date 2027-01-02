@@ -1,0 +1,33 @@
+{
+  "account": "current-byte",
+  "slug": "us-weapons-iran-strikes",
+  "pillar": "Tech industry",
+  "format": "carousel",
+  "look": "alert",
+  "recipe": "explain-it",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "",
+  "status": "published",
+  "breaking": true,
+  "scheduledFor": "2027-01-02T02:15:00-05:00",
+  "publishedUrl": "https://www.instagram.com/p/DhrzxohnsGZ/",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

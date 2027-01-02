@@ -1,0 +1,29 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+.fly { transform-box: view-box; transform-origin: 0 0; offset-anchor: 0 0; offset-rotate: auto; }
+.cruise { offset-path: path("M170 528C210 540 235 544 270 544C350 544 390 484 470 484C550 484 590 544 670 544"); animation: go 1.8s 0.2s linear both; }
+.ballistic { offset-path: path("M70 522Q432.7 -334 795.4 417.6"); animation: go 2s 2.2s cubic-bezier(.35,.1,.7,.9) both; }
+.draw { stroke-dasharray: 1 2; animation: draw 1.8s 0.2s linear both; }
+.draw2 { stroke-dasharray: 1 2; animation: draw 2s 2.2s cubic-bezier(.35,.1,.7,.9) both; }
+.la { animation: show 0.3s 1.6s both; } .lb { animation: show 0.3s 4s both; }
+@keyframes go { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes show { from { opacity: 0; } }
+</style>
+<defs>
+<clipPath id="frame"><rect x="-120" width="1160" height="720"/></clipPath>
+<path id="low" d="M170 528C210 540 235 544 270 544C350 544 390 484 470 484C550 484 590 544 670 544"/>
+<path id="high" d="M70 522Q432.7 -334 795.4 417.6"/>
+<mask id="mlow" maskUnits="userSpaceOnUse" x="-120" y="-120" width="1160" height="840"><path class="draw" pathLength="1" d="M170 528C210 540 235 544 270 544C350 544 390 484 470 484C550 484 590 544 670 544" fill="none" stroke="white" stroke-width="30"/></mask>
+<mask id="mhigh" maskUnits="userSpaceOnUse" x="-120" y="-120" width="1160" height="840"><path class="draw2" pathLength="1" d="M70 522Q432.7 -334 795.4 417.6" fill="none" stroke="white" stroke-width="30"/></mask>
+</defs>
+<path clip-path="url(#frame)" d="M-120 590C-60 590 0 576 60 576C150 576 190 606 270 606C350 606 390 546 470 546C550 546 590 606 670 606C750 606 800 566 880 566C940 566 980 576 1040 576V760H-120Z" fill="var(--primary)" stroke="var(--surface)" stroke-width="10"/>
+<g fill="none" stroke-width="11" stroke-dasharray="11 13">
+<g mask="url(#mlow)"><use href="#low" stroke="var(--key)"/></g>
+<g mask="url(#mhigh)"><use href="#high" stroke="var(--ink)"/></g>
+</g>
+<g class="fly cruise"><path d="M-58-11H-66V-27H-52L-42-11H-14V-32H2V-11H40L60 0L40 11H2V32H-14V11H-42L-52 27H-66V11H-58Z" fill="var(--key)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="miter"/></g>
+<g class="fly ballistic"><path d="M-44-17H-58V-32H-36L-20-17H22L50 0L22 17H-20L-36 32H-58V17H-44Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"/></g>
+<g class="lb" text-anchor="middle"><text class="big" x="432" y="210" style="font-size:38px">Ballistic missile:</text><text class="big" x="432" y="258" style="font-size:38px">high arc</text></g>
+<text class="la big" x="460" y="672" text-anchor="middle" style="font-size:38px;fill:var(--surface)">Cruise missile: low, steered</text>
+</svg>
