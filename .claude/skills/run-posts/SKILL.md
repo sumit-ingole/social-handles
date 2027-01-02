@@ -12,7 +12,7 @@ You are the orchestrator. You choose topics, create folders, hand out work and o
 1. Follow "Each session" in `CLAUDE.md`. Run `npm install` if `node_modules` is missing.
 2. Work out which posts are due from each account's `content-plan.json`: the next day's slots by default, or what Sumit asked for. Skip slots that already have a folder.
 3. An account without `templates/carousel.css` can't be rendered. Say so and leave it out.
-4. Every post is a carousel. One a day may also get a short explainer video for Reels (step 3).
+4. Every post is a carousel. One a week per account also gets a Reel with a voice: Current Byte on Tuesday, Progress Notes on Thursday, FlickBriefs on Saturday. After that day's carousel has passed its checks, make the Reel yourself by `engine/reel/README.md`. It replaces the silent explainer video, so don't ask the illustrator for one in step 3 unless Sumit does.
 
 ## 2. Choose the topic
 

@@ -209,7 +209,7 @@ Our drawings demonstrate the point, as a good teacher would at a whiteboard. The
 |---|---|---|
 | Illustration | A `scene` slide | 1 to 3 per post, where seeing it happen explains more than words |
 | Moving slide, 6 seconds, 4:5 | `--motion <slide>` | One per post, for the drawing (or chart) that gains most from movement |
-| Explainer video, 20 to 30 seconds, 9:16 | `video.json` and `--video` | Stories with a process, a cause or a change over time. At most one a day across the accounts to start with, for the story that gains most |
+| Explainer video, 20 to 30 seconds, 9:16 | `video.json` and `--video` | Stories with a process, a cause or a change over time. Only when Sumit asks: the weekly Reels with a voice replaced it (`engine/reel/README.md`) |
 
 - Show an action with a result: before, what happens, after. A drawing that only decorates is cut.
 - The same hand on every post: flat shapes, thick outlines, the account's colours only. Current Byte is blocky, FlickBriefs slanted, Progress Notes round.

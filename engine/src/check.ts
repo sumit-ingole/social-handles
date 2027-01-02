@@ -64,8 +64,8 @@ for (const row of rows) {
   if (!/https?:\/\/\S+/.test(row)) problems.push(`sources.md: no link in "${row.slice(0, 60)}"`);
 }
 
-// The 5 hashtags are picked from about 30 compared in the Hashtags table. Posts already published keep the ones they have.
-if (!post.publishedUrl) {
+// The 5 hashtags are picked from about 30 compared in the Hashtags table. Posts already published, or planned before the rule began on 3 January 2027, keep the ones they have.
+if (!post.publishedUrl && !(post.scheduledFor < "2027-01-03")) {
   const table = read("sources.md").split(/^# /m).find((part) => part.startsWith("Hashtags")) ?? "";
   const compared = new Set(table.split("\n").map((line) => line.match(/^\|\s*(#[\p{L}\p{N}_]+)/u)?.[1].toLowerCase()).filter(Boolean));
   if (compared.size < 25) problems.push(`sources.md: the Hashtags table compares ${compared.size} tags, use about 30`);

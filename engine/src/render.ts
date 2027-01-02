@@ -316,7 +316,8 @@ async function main() {
         const out = video ? join(postDir, "video/explainer.mp4") : join(postDir, "motion", `${String(chosen).padStart(2, "0")}.mp4`);
         mkdirSync(dirname(out), { recursive: true });
         ffmpeg(["-framerate", String(FPS), "-i", join(frames, "%04d.jpg"),
-          "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", out]);
+          "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "20",
+          "-bf", "0", "-use_editlist", "0", "-movflags", "+faststart", out]); // Instagram's API refuses clips with an edit list
         console.log(`Saved a ${frame / FPS}-second clip to ${relative(process.cwd(), out)}${video ? `, and a sheet of its scenes to ${relative(process.cwd(), sheet)}` : ""}`);
       } finally {
         rmSync(frames, { recursive: true });

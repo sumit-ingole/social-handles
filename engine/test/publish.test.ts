@@ -9,7 +9,7 @@ import test from "node:test";
 const folder = "accounts/notes-progress/posts/2027/01/2027-01-01-example";
 const CAPTION = "A caption.\n\nWith two parts. #One";
 
-function run({ post = {}, fake = {}, args = ["--publish"], env = {} }: { post?: object; fake?: object; args?: string[]; env?: object } = {}) {
+function run({ post = {}, fake = {}, args = ["--publish"], env = {}, clip = "" }: { post?: object; fake?: object; args?: string[]; env?: object; clip?: string } = {}) {
   const cwd = mkdtempSync(join(tmpdir(), "publish-"));
   mkdirSync(join(cwd, folder, "slides"), { recursive: true });
   mkdirSync(join(cwd, "accounts/notes-progress/brand"), { recursive: true });
@@ -22,6 +22,10 @@ function run({ post = {}, fake = {}, args = ["--publish"], env = {} }: { post?: 
   save(`${folder}/caption.txt`, CAPTION + "\n");
   save(`${folder}/slides.json`, [{ type: "cover", title: "Start *now*" }, { type: "chart", title: "Visits", bars: ["Week | 33%"] }]);
   for (const name of ["01.jpg", "02.jpg"]) save(`${folder}/slides/${name}`, "x");
+  if (clip) {
+    mkdirSync(join(cwd, folder, "motion"));
+    save(`${folder}/motion/${clip}`, "x");
+  }
   const log = join(cwd, "calls");
   writeFileSync(log, "");
   const { status, stdout, stderr } = spawnSync(
@@ -51,6 +55,25 @@ test("a practice run checks everything and posts nothing", () => {
   assert.equal(status, 0, output);
   assert.ok(!published);
   assert.match(output, /Nothing was posted/);
+});
+
+test("a clip takes the place of its slide", () => {
+  const { status, output, calls, published } = run({ clip: "02.mp4" });
+  assert.equal(status, 0, output);
+  assert.ok(published);
+  const made = calls.filter((call) => call.path === "1/media").map((call) => call.body);
+  assert.deepEqual(made[1], { media_type: "VIDEO", video_url: `https://raw.githubusercontent.com/o/r/abc/${folder}/motion/02.mp4`, is_carousel_item: true });
+  assert.equal(made[2].children, "c1,c2");
+});
+
+test("the still slide goes out if Instagram refuses the clip", () => {
+  const { status, output, calls, published } = run({ clip: "02.mp4", fake: { refuseClip: true } });
+  assert.equal(status, 0, output);
+  assert.ok(published);
+  assert.match(output, /goes out as a still/);
+  const made = calls.filter((call) => call.path === "1/media").map((call) => call.body);
+  assert.match(made[2].image_url, /slides\/02\.jpg$/);
+  assert.equal(made[3].children, "c1,c2");
 });
 
 test("adds the AI label only when the post needs it", () => {
