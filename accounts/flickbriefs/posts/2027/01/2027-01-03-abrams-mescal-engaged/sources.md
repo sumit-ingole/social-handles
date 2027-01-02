@@ -26,6 +26,12 @@
 | Mescal's mother commented on the post: "Another heart to my hearts" | [Hindustan Times](https://www.hindustantimes.com/entertainment/hollywood/gracie-abrams-gets-engaged-to-boyfriend-paul-mescal-after-3-years-of-dating-shares-pictures-flaunting-her-diamond-ring-101798900741694.html) | 2 January 2027 | single source |
 | Mescal was last seen in Hamnet, which won Jessie Buckley the Best Actress Oscar | [Hindustan Times](https://www.hindustantimes.com/entertainment/hollywood/gracie-abrams-gets-engaged-to-boyfriend-paul-mescal-after-3-years-of-dating-shares-pictures-flaunting-her-diamond-ring-101798900741694.html) | 2 January 2027 | single source |
 | Mescal is in the cast of Hamnet (2025), alongside Jessie Buckley, Emily Watson and Joe Alwyn | [Netflix title page](https://www.netflix.com/title/83077856) | Undated, opened 2 January 2027 | primary source |
+| Abrams, 27, announced on Instagram on Saturday that she and Mescal, 30, got engaged over the holidays; the caption was a crying face emoji | [The Hollywood Reporter](https://www.hollywoodreporter.com/lifestyle/lifestyle-news/gracie-abrams-paul-mescal-engaged-1236788827/) | 2 January 2027 | Variety, Hindustan Times |
+| The next photo showed fabric with their first initials and Dec. 29 with a red heart above it, "seemingly referring to when Mescal popped the question" | [The Hollywood Reporter](https://www.hollywoodreporter.com/lifestyle/lifestyle-news/gracie-abrams-paul-mescal-engaged-1236788827/) | 2 January 2027 | Hindustan Times (initials and date) |
+| Mescal is an Oscar-nominated actor and Abrams a Grammy-nominated singer; they were first linked in June 2024. Later that year Mescal was seen at her The Secret of Us tour, and she attended the premiere of his film Gladiator II | [The Hollywood Reporter](https://www.hollywoodreporter.com/lifestyle/lifestyle-news/gracie-abrams-paul-mescal-engaged-1236788827/) | 2 January 2027 | Hindustan Times (June 2024) |
+| Abrams is the daughter of Star Wars filmmaker J.J. Abrams and actress Katie McGrath | [The Hollywood Reporter](https://www.hollywoodreporter.com/lifestyle/lifestyle-news/gracie-abrams-paul-mescal-engaged-1236788827/) | 2 January 2027 | single source |
+| Abrams told Rolling Stone in August that the relationship has had the "most amazing effect on my writing" and "It is the greatest gift, period" | [The Hollywood Reporter](https://www.hollywoodreporter.com/lifestyle/lifestyle-news/gracie-abrams-paul-mescal-engaged-1236788827/) | 2 January 2027 | single source, quoting Rolling Stone |
+| Representatives for both did not immediately respond to a request for comment | [The Hollywood Reporter](https://www.hollywoodreporter.com/lifestyle/lifestyle-news/gracie-abrams-paul-mescal-engaged-1236788827/) | 2 January 2027 | single source |
 
 # Images and video
 
@@ -37,6 +43,13 @@ All are older than the news: credit each starting "File photo:".
 | media/gracie-abrams-2.jpg | [David Lee, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gracie_Abrams_-_51938801555.jpg) | CC BY 2.0 |
 | media/paul-mescal.jpg | [Raph_PH, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Mescal.jpg) | CC BY 4.0 |
 | media/paul-mescal-2.jpg | [Raph_PH, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HamnetBFILFF111025-60_(54852266835).jpg), a Hamnet event (BFI London Film Festival, going by the file name); say so if used | CC BY 4.0 |
+| media/ga-b.jpg | [David Lee, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gracie_Abrams_-_51938266823.jpg) | CC BY 2.0 |
+| media/ga-c.jpg | [Justin Higuchi, Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gracie_Abrams_@_El_Rey_Theatre_03_05_2022_(52297975394).jpg>) | CC BY 2.0 |
+| media/ga-d.jpg | [Justin Higuchi, Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gracie_Abrams_@_El_Rey_Theatre_03_05_2022_(52297717758).jpg>) | CC BY 2.0 |
+| media/ga-e.jpg | [Justin Higuchi, Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gracie_Abrams_@_El_Rey_Theatre_03_05_2022_(52297975714).jpg>) | CC BY 2.0 |
+| media/pm-a.jpg | [Quinzaine des Réalisateurs, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_mescal_2022_1.jpg) | CC BY 3.0 |
+| media/pm-b.jpg | [Kevin Kunze, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Mescal_44.MVFF.jpg) | CC BY 3.0 |
+| media/pm-c.jpg | [Dublin International Film Festival, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Mescal,_2023_Dublin_International_Film_Festival.jpg) | CC BY 3.0 |
 
 # Hashtags
 

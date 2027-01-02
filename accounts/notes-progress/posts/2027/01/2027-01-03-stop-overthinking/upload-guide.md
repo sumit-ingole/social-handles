@@ -6,15 +6,16 @@
 
 Button names can differ a little between phones.
 
-1. Save the 6 images and the clip to your phone, then open Instagram and check you are on @notes.progress.
+1. Save the 8 clips to your phone, then open Instagram and check you are on @notes.progress.
 2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap them in this order:
-   1. 01.mp4: "It's 1 am and your brain won't stop"
-   2. 02.jpg: "Don't fight the worry. Give it an appointment."
-   3. 03.jpg: "Write the worry in one line"
-   4. 04.jpg: "Give it a time tomorrow"
-   5. 05.jpg: "Ask: can I do something about it?"
-   6. 06.jpg: "Can't stop worrying? Try worry time"
-   7. 07.jpg: "Your worry has a time. It isn't 1 am."
+   1. 01.mp4: "Overthinking can feel like insight. That's the trap."
+   2. 02.mp4: "Dwelling on it can weaken your solutions"
+   3. 03.mp4: "You may be thinking from too close"
+   4. 04.mp4: "Swap “I” for your own name"
+   5. 05.mp4: "Ask the you of 2037"
+   6. 06.mp4: "Take a weekly awe walk"
+   7. 07.mp4: "Go deeper: four good reads"
+   8. 08.mp4: "Next loop, zoom out once"
 3. Keep the full portrait shape (4:5), so no text is cut off. Tap **Next**.
 4. Add no filter, text or stickers. If the order is wrong, hold an image and drag it. Tap **Next**.
 5. Music: **none**. Instagram says its song library is for [personal, non-commercial use](https://help.instagram.com/402084904469945), so skipping it is safest for the account. Never add a song to the files yourself.
@@ -23,34 +24,41 @@ Button names can differ a little between phones.
 8. Alt text, if you see it under accessibility or advanced settings: paste the lines below. It is optional.
 9. Check the account name and the first image once more, then tap **Share**.
 
-01.mp4 is a silent 6-second clip that takes the place of image 1. If it won't upload, use 01.jpg instead. Instagram doesn't allow music on a carousel with a video.
+The clips are silent and 6 seconds long, and each takes the place of the image with the same number. If one won't upload, use that image instead. Instagram doesn't allow music on a carousel with a video.
 
 ## Caption to copy
 
 ```
-🌙 Overthinking at 1 am? You don't have to fight the worry. Give it an appointment for tomorrow.
+🌀 Overthinking can feel like insight. It can also weaken your solutions. Here are three ways to step back.
 
-Maya is our made-up example. She sent her boss the wrong file, and now she is awake at 1:07 am, going over it again and again.
+Psychologists call it rumination: going over the same trouble again and again. In one paper, people in low mood who did this felt they were gaining insight. In a later one, they found weaker solutions to problems with other people. Those who distracted themselves did as well as people not in low mood.
 
-Telling yourself "stop thinking about it" can backfire, because a thought you push away can come back. So try "worry time": a short, set time when you are allowed to worry.
+Our way of putting it: you may be thinking from too close. So change the distance.
 
-✍️ Step 1: Write the worry in one line. Maya writes, "I sent my boss the wrong file."
+🪞 Name. Ask "What is [your name] feeling?" instead of "What am I feeling?" In a separate set of studies, people who dropped "I" this way before a speech were rated better by judges and dwelled on it less afterward.
 
-⏰ Step 2: Give it a time. Maya picks tomorrow, 9 am, for about 15 minutes. If the worry comes back before then, she tells it, "Not now. At 9." Pick any time that suits you, but try to avoid the minutes right before bed.
+🔭 Time. Ask how you will see this in 2037. The distant view seems to work by reminding you that feelings pass.
 
-✅ Step 3: At that time, ask, "Can I do something about it?" If yes, choose one small step. Maya sends the right file. If no, let it go for today.
+🌲 Size. Take a 15-minute walk and look for something vast or new, such as tall trees or a wide sky.
 
-If something is urgent, deal with it right away. This is for worries that can wait.
+📚 Go deeper
+• Chatter, Ethan Kross (book): the closest match to this post.
+• Women Who Think Too Much, Susan Nolen-Hoeksema (book): by a co-author of the insight research, written for women.
+• Think Like a Monk, Jay Shetty (book): a practical take, with a "spot, stop, swap" habit for unhelpful thoughts.
+• A Conversation with Ethan Kross, Seth S. Leopold (free interview).
+• Third-person self-talk facilitates emotion regulation, Moser and others (free study, technical).
+Search either free title on PubMed Central.
 
-🔎 In one trial of 82 people, putting worry off to a set time reduced it in those with generalized anxiety disorder, but showed no clear benefit for health anxiety. The benefit is modest overall, and better sleep has not been shown. The steps above are our own simple version.
+⚖️ The Moser studies were small and measured reactions in the moment. The walks were tested in 60 older adults, whose anxiety and depression did not change.
 
-💚 If worry is often there, or is hard to live with, please talk to a doctor or therapist.
+💚 If overthinking is often there, or is hard to live with, talk to a doctor or therapist.
 
-📌 Save the card for the next long night, and follow @notes.progress for one useful idea at a time.
+📌 Save this for the next loop, and follow @notes.progress for ideas worth reading further.
 
-Sources: Krzikalla et al., McCarrick et al., Abramowitz et al.
+Sources: Lyubomirsky and Nolen-Hoeksema, Moser et al., Kross et al., Bruehlman-Senecal and Ayduk, Sturm et al.
+Photos: Niki Odolphie, Caroline Jones, Kent Larsson (CC BY 2.0), Chris Rycroft (CC BY 4.0), Mar Mkrtchyan, NASA, cropped.
 
-#Overthinking #Anxiety #MentalHealthMatters #PersonalGrowth #SelfHelp
+#Overthinking #Psychology #MentalHealthMatters #PersonalGrowth #SelfHelp
 ```
 
 Hashtags: these are the best of about 30 compared for this post, but Claude can't see Instagram's live trends. To check one, search for it in the app. Swap it only for one that fits just as well, and keep to 5 at most.
@@ -64,10 +72,11 @@ Hashtags: these are the best of about 30 compared for this post, but Claude can'
 
 ## Alt text (optional)
 
-1. Illustration: Maya, round and friendly with a dark bun and an orange sweater, lies wide awake in bed, large in the frame. The thick line rises from her head and tangles above her. A bedside clock reads "1:07". It's 1 am and your brain won't stop.
-2. Illustration: Maya, in her orange sweater, first pushes at the tangled worry and it springs back. Then she hands it a small appointment ticket that reads "9 am", and the tangle settles and waits on a chair. Don't fight the worry. Give it an appointment. Meet Maya. Her worry gets 15 minutes at 9 am tomorrow. That is “worry time”.
-3. Illustration: Maya, sitting up in bed in her orange sweater, writes one line on a large note, easy to read: "I sent my boss the wrong file." The tangle above her runs down through the pen and becomes the line of writing. Step 1. Write the worry in one line. A note by the bed is enough. Maya's worry fits in one line.
-4. Illustration: Maya, in her orange sweater, taps her phone. A large calendar entry appears on it: "Worry time", then "Tomorrow, 9 am", then "15 minutes". Her note slides into the entry. Step 2. Give it a time tomorrow. If the worry comes back tonight, tell it: “Not now. At 9.”.
-5. Illustration: In daylight, Maya sits at a table in her orange sweater with her note. Two paths leave the note: "Yes: send the right file", which lights up as she presses send, and "No: let it go for today", where a note goes into a drawer. Step 3. Ask: can I do something about it? At 9 am, Maya's answer is yes. She fixes it in one step.
-6. Can't stop worrying? Try worry time. 1. Write it in one line: I sent my boss the wrong file. 2. Give it a time: Tomorrow, 9 am, for 15 minutes. 3. Then ask: can I do something?: Yes: send the right file. No: let it go for today.
-7. Illustration: Maya, in her orange sweater and the same bed, calm and smiling, her note beside the clock. The thick line comes in smooth from the left at y 550 and ends in the orange dot, no longer a tangle. Your worry has a time. It isn't 1 am. Send this to the friend who lies awake thinking.
+1. Photo slide. For overthinkers. Overthinking can feel like insight. That's the trap.
+2. Photo slide. The evidence. Dwelling on it can weaken your solutions. In one paper, people in low mood who dwelled on it found weaker solutions than those distracted first.
+3. Photo slide. Our take. You may be thinking from too close. Inside the maze, you see walls. From above, you see the way.
+4. Photo slide. Move 1. Swap “I” for your own name. Ask “What is Sam feeling?”, not “What am I feeling?” In a small study, people felt less negative using their name.
+5. Photo slide. Move 2. Ask the you of 2037. How will you see this in ten years? In studies, a distant view reduced distress.
+6. Photo slide. Move 3. Take a weekly awe walk. Spend 15 minutes looking for something vast. In older adults, this eased daily distress more than ordinary walks.
+7. Go deeper: four good reads. Ethan Kross on the voice in your head: Chatter. Susan Nolen-Hoeksema on breaking free: Women Who Think Too Much. Jay Shetty on swapping unhelpful thoughts: Think Like a Monk. Jason Moser and others, free study: Third-person self-talk facilitates emotion regulation.
+8. Photo slide. Next loop, zoom out once. Use your name, ask the you of 2037, or go for an awe walk.

@@ -27,3 +27,7 @@ Slides 1 to 7 were viewed as still images. Drawn labels match the slide text, an
 ## After the check
 
 Fixes made on 2 January 2027: the trial sentence and the rebound wording in the caption; a closing drawing of Maya added; and the example time moved to 9 am. The two abstracts the verifier couldn't open (PMID 41347618 and 11434226) were opened through PubMed's own service and support the sleep and rebound lines. Slides rendered again.
+
+## After the check
+
+Fixed on 2 January 2027: slide 3 and the cover now use crops of the maze without the child; the name swap asks "What is Sam feeling?" on slide 4 and in the caption; sources.md updated. Slide 2 now names the comparison with the distracted group (claim 7). The reading list leads with the titles. Slides rendered again.
