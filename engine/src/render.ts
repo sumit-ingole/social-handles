@@ -41,7 +41,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size === "tall" ? " tall" : ""}${moving ? " moving" : ""}${video ? " video" : ""}`;
+  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size ? ` ${slide.size}` : ""}${slide.image2 ? " duo" : ""}${moving ? " moving" : ""}${video ? " video" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -58,6 +58,12 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
 
   const problems: string[] = [];
   const unused = new Set(Object.keys(slide).filter((key) => !["type", "show", "seconds"].includes(key)));
+  const sizes: Record<string, string[]> = { photo: ["tall", "full"], scene: ["full"], stat: ["full"] };
+  if (sizes[slide.type]) {
+    unused.delete("size");
+    if (slide.size && !sizes[slide.type].includes(slide.size)) problems.push(`"size" can only be ${sizes[slide.type].map((size) => `"${size}"`).join(" or ")}, or left out`);
+  }
+  if (slide.image2 && slide.size !== "full") problems.push('"image2" needs "size": "full"');
   for (const el of stage.querySelectorAll<HTMLElement>("[data-slot]")) {
     const name = el.dataset.slot!;
     const value = slide[name];
@@ -76,21 +82,25 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     }
   }
   for (const img of stage.querySelectorAll<HTMLImageElement>("[data-image]")) {
-    const file = slide[img.dataset.image!];
-    unused.delete(img.dataset.image!);
+    const name = img.dataset.image!;
+    const file = slide[name];
+    unused.delete(name);
+    if (!file && "optional" in img.dataset) {
+      img.remove();
+      continue;
+    }
     if (typeof file !== "string" || !/^media\/[\w-]+\.(jpg|png)$/.test(file)) {
-      problems.push('"image" must be a file in the post\'s media folder, such as media/name.jpg');
+      problems.push(`"${name}" must be a file in the post's media folder, such as media/name.jpg`);
       img.remove();
       continue;
     }
     img.src = postUrl + file;
-    if (typeof slide.focus === "string") img.style.objectPosition = slide.focus;
+    const side = name.replace("image", ""); // "focus2" and "crop2" belong to "image2"
+    if (typeof slide[`focus${side}`] === "string") img.style.objectPosition = slide[`focus${side}`];
     // "top right bottom left": how much of each side to cut off, such as "10% 50% 60% 0%".
-    if (typeof slide.crop === "string") img.style.setProperty("object-view-box", `inset(${slide.crop})`);
-    unused.delete("focus");
-    unused.delete("crop");
-    if (slide.size && slide.size !== "tall") problems.push('"size" can only be "tall", or left out');
-    unused.delete("size");
+    if (typeof slide[`crop${side}`] === "string") img.style.setProperty("object-view-box", `inset(${slide[`crop${side}`]})`);
+    unused.delete(`focus${side}`);
+    unused.delete(`crop${side}`);
   }
   // Icons are our own files from engine/icons, so their markup is safe to use.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-icon]")) {
@@ -202,6 +212,9 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     if (overY > 1) problems.push(`text is ${overY}px too tall, shorten it`);
     if (overX > 1) problems.push(`text is ${overX}px too wide, shorten the longest word`);
   }
+  for (const el of stage.querySelectorAll<HTMLElement>("ol.cards b")) {
+    if (el.scrollWidth - el.clientWidth > 1) problems.push(`"${el.textContent}" is too wide for its card label, shorten it`);
+  }
   return problems;
 }
 
@@ -233,7 +246,7 @@ async function main() {
   };
   const drawing = (slide: Slide) => {
     if (slide.type !== "scene") return "";
-    const found = drawingProblems(postDir, slide.drawing);
+    const found = drawingProblems(postDir, slide.drawing, slide.size === "full");
     if (found.length) throw new Error(`Nothing saved.\n${found.join("\n")}`);
     return readFileSync(join(postDir, slide.drawing), "utf8");
   };
@@ -252,6 +265,8 @@ async function main() {
       for (const animation of animations) animation.pause();
       await Promise.all(animations.map((animation) => animation.ready)); // a time set before this can be lost
       for (const animation of animations) animation.currentTime = time;
+      // Two frames, or a screenshot can catch a drawing before it has moved.
+      await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
     }, time);
     const ffmpeg = (args: string[]) => {
       const made = spawnSync("ffmpeg", ["-y", "-loglevel", "error", ...args], { encoding: "utf8" });

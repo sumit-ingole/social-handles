@@ -90,20 +90,23 @@ for (const file of media.filter((file) => !file.endsWith(".licence.json"))) {
 }
 for (const [i, slide] of slides.entries()) {
   if (!slide.image) continue;
-  if (!existsSync(join(dir, slide.image))) problems.push(`Slide ${i + 1}: ${slide.image} is missing`);
+  const shown = [slide.image, slide.image2].filter(Boolean);
+  for (const image of shown) if (!existsSync(join(dir, image))) problems.push(`Slide ${i + 1}: ${image} is missing`);
   if (!slide.credit) {
     problems.push(`Slide ${i + 1}: the photo has no credit`);
     continue;
   }
-  if (!media.includes(`${slide.image.slice("media/".length)}.licence.json`)) continue;
-  const { taken, licence } = JSON.parse(read(`${slide.image}.licence.json`));
-  const day = Date.parse(taken?.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
-  const fresh = Math.abs(Date.parse(post.scheduledFor) - day) < 3 * 24 * 60 * 60 * 1000;
-  if (post.breaking && !fresh && !slide.credit.startsWith("File photo:")) {
-    problems.push(`Slide ${i + 1}: this photo is older than the news, so its credit must start with "File photo:"`);
-  }
-  if (shareAlike.test(licence) && !slide.credit.includes(`Slide: ${licence}`)) {
-    problems.push(`Slide ${i + 1}: a share-alike photo needs "Slide: ${licence}" in the credit`);
+  for (const image of shown) {
+    if (!media.includes(`${image.slice("media/".length)}.licence.json`)) continue;
+    const { taken, licence } = JSON.parse(read(`${image}.licence.json`));
+    const day = Date.parse(taken?.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
+    const fresh = Math.abs(Date.parse(post.scheduledFor) - day) < 3 * 24 * 60 * 60 * 1000;
+    if (post.breaking && !fresh && !slide.credit.startsWith("File photo:")) {
+      problems.push(`Slide ${i + 1}: this photo is older than the news, so its credit must start with "File photo:"`);
+    }
+    if (shareAlike.test(licence) && !slide.credit.includes(`Slide: ${licence}`)) {
+      problems.push(`Slide ${i + 1}: a share-alike photo needs "Slide: ${licence}" in the credit`);
+    }
   }
 }
 
@@ -155,7 +158,7 @@ if (post.style === "house") {
 const video = existsSync(join(dir, "video.json")) ? JSON.parse(read("video.json")) : [];
 for (const slide of [...slides, ...video]) {
   if (slide.type !== "scene") continue;
-  problems.push(...drawingProblems(dir, slide.drawing));
+  problems.push(...drawingProblems(dir, slide.drawing, slide.size === "full"));
   if (!slide.show) problems.push(`${slide.drawing}: add "show", what the drawing demonstrates`);
 }
 if (video.length) {

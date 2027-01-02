@@ -6,7 +6,7 @@
 <main id="stage"></main>
 
 <template id="photo">
-  <figure class="shot"><img data-image="image" alt=""></figure>
+  <figure class="shot"><img data-image="image" alt=""><img data-image="image2" data-optional alt=""></figure>
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>
     <p class="kicker" data-slot="kicker" data-optional></p>
@@ -26,6 +26,17 @@
     <p class="body" data-slot="body" data-optional></p>
   </section>
   <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<!-- A question with 2 or 3 answers to pick from. The next slide gives the answer. -->
+<template id="guess" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="kicker" data-slot="kicker" data-optional></p>
+    <h2 data-slot="title"></h2>
+    <ol class="options" data-slot="options"></ol>
+  </section>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next"></span></footer>
 </template>
 
 <template id="chart">

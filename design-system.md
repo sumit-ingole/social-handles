@@ -114,6 +114,39 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 - Choose topics people in many countries know by name.
 - One idea per slide, readable in about 3 seconds. If it takes longer, draw it or split it.
 
+### One strip
+
+The signature runs off the right edge of every slide and comes in at the same height on the next, so the carousel reads as one strip. It is automatic on every slide, but not in videos.
+
+| | Current Byte | FlickBriefs | Progress Notes |
+|---|---|---|---|
+| Strip | Byte cells along the foot | Clapper tape along the foot | The line, meeting at 1130px |
+| `next` | Block with a stepped corner | Slanted panel | Round-ended tab |
+
+- Patterns repeat a whole number of times in 1080px, or they break at the edge.
+- `next` is a filled tab that runs off the right edge. Keep it to one line where you can.
+
+### Hook and flow
+
+A good fact shown flatly is scrolled past. Sumit asked for covers that stop people and slides that pull them on, on 2 January 2027. Plan these five beats before writing anything.
+
+| Beat | Slide | What it does |
+|---|---|---|
+| Stop | 1 | A poster: a face, a drawn moment or a question at full size, and a headline of 3 to 8 words. One surprising true fact, understood in 2 seconds at thumbnail size |
+| Stake | 2 | A second cover. Raises the stakes or asks the reader to choose, because Instagram may show this slide first |
+| Pay | 3 | The strongest fact, large. Never held back for the end |
+| Turn | 4 to next to last | Each slide answers the last `next` and opens one new question. Change the kind of slide each time. Include the honest limit |
+| Close | Last | Settles the question the cover opened, then one thing to do |
+
+- Use one thread for the whole post: a guess and its answer, a countdown, a mystery solved in steps, or a before and after. Name it in one line before writing.
+- Headlines carry the story alone. Read only the headlines in order: if they don't tell it, rewrite them.
+- 25 words or fewer on a slide, counting everything but sources. Cut before you shrink.
+- Sizes that stop people: `photo` with `"size": "full"`, two people in one frame with `image2`, `scene` with `"size": "full"`, `stat` with `"size": "full"`, and `guess`.
+- `guess` asks for a pick from 2 or 3 answers. The next slide must give the answer. One per post at most, with no trick and no false answer that could be taken as news or hurt someone.
+- Curiosity comes from a true gap, never from hiding what the post is about. Everything in "Our own format" in `.claude/agents/writer.md` still applies.
+
+Adapted in our own words from four open-source skills (MIT licence): [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill), [marketingskills](https://github.com/coreyhaines31/marketingskills), [instagram-skills](https://github.com/sergebulaev/instagram-skills) and [wondelai/skills](https://github.com/wondelai/skills). Stars on GitHub don't prove results on Instagram, so judge these rules by our own saves, shares and reach.
+
 ### Show it, don't tell it
 
 | The content is | Use |
@@ -127,8 +160,10 @@ Plan every post as someone who has never heard of us, is half busy, and can leav
 | One number that matters | `stat` |
 | A person, film, product or place | `photo`, by the image rules in `editorial-rules.md` |
 | Things to keep | `cards` |
+| A question the reader can try first | `guess`, with the answer on the next slide |
 | A single point with no data | `point` with an `icon` from `engine/icons` that shows its meaning |
 
+- Full-size drawings have `viewBox="0 0 1080 770"`. They bleed off both sides and the foot, under a headline of up to 7 words, with no `body`. On Progress Notes the drawing carries the line itself, 46 thick, and it leaves the right edge at y 550.
 - At most two slides per post may be words only (`list`, or `point` without an icon), and never two in a row. `npm run check` enforces this.
 - A picture must carry meaning. No icon that only decorates, and no chart for numbers the source doesn't compare.
 

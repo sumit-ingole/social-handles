@@ -119,3 +119,31 @@ ol.flow b { font-size: 64px; line-height: 1; }
 .video.photo.tall .shot { top: 100px; height: 1080px; }
 .drawing .big { font-family: "Archivo"; font-weight: 850; font-stretch: 62%; text-transform: uppercase; }
 .wipe { --wipe: var(--background); --wipe-shape: skewX(-8deg); }
+
+/* The strip: clapper tape along the foot of every slide. 12 slanted stripes of 90px make exactly 1080px,
+   so it runs off the right edge and comes in at the same height on the next slide. */
+#stage:not(.video)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 32px;
+  background: repeating-linear-gradient(112deg, var(--accent) 0 calc(45px * cos(22deg)), var(--primary) 0 calc(90px * cos(22deg)));
+}
+
+/* Next: a slanted panel running off the right edge. Negative margins
+   keep its layout size the same as plain text, so it never pushes the copy. At most 94px tall, or the renderer counts 3 lines. */
+footer { gap: 16px; }
+.next { max-width: 520px; margin-block: -9px; margin-right: -80px; padding: 9px 56px 9px 44px; background: var(--fill); color: var(--on); clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%); }
+.next::after { height: 0.9em; vertical-align: -0.12em; }
+
+/* Full size and guess: two stars meet on the clapper's slant, and answers are slanted panels. */
+.photo.full .shot { top: 100px; height: 700px; }
+.photo.full h2, .scene.full:not(.video) h2 { font-size: 184px; line-height: 0.9; }
+.photo.duo .shot img { width: 630px; clip-path: polygon(0 0, 100% 0, calc(100% - 180px) 100%, 0 100%); }
+.photo.duo .shot img + img { left: 450px; clip-path: polygon(192px 0, 100% 0, 100% 100%, 12px 100%); }
+.photo.duo .shot { background: var(--accent); }
+.stat.full .value { font-size: 620px; }
+ol.options li { border: 0; padding-left: 56px; isolation: isolate; position: relative; color: var(--ground); font: 850 76px/0.95 "Archivo"; font-stretch: 62%; text-transform: uppercase; }
+ol.options li::after { content: ""; position: absolute; inset: 0 18px; z-index: -1; background: var(--ink); transform: skewX(-8deg); }
+ol.options li::before { background: var(--fill); color: var(--on); font-size: 84px; transform: skewX(-8deg); }
