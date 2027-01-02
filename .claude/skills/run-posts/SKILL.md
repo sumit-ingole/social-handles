@@ -87,3 +87,12 @@ Sumit isn't there while these run, so never stop to ask a question midway. Finis
 6. Close every alert you have dealt with, without a comment: `gh api -X PATCH repos/sumit-ingole/social-handles/issues/<number> -f state=closed`. Leave an alert open only if its post failed.
 7. Open a pull request to `main` for the post and link it in the final message.
 8. In the final message, give the time by which Sumit must approve: 24 hours after the first report. After approval, send the publishing details at once (step 6 of the post workflow).
+
+### Ongoing stories
+
+Sumit wants big stories followed every hour, for as long as they are viral and matter. The scheduled task "Follow ongoing breaking stories" does this. The list is in project memory, `/channel_private/tracked-stories.md`, because this repo is public.
+
+- After making a breaking post on a story that is still developing, add it under "Active": the account and angle, what has been posted, what would be worth an update, and the pages that open. Then switch that scheduled task on if it is off.
+- The 3-hourly check leaves stories on the "Active" list to the hourly task, and doesn't make posts on them.
+- One update per story waits for approval at a time. Don't stack them.
+- Following stops after 12 hourly checks in a row with nothing new, or when the story ends.

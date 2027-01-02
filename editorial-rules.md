@@ -84,6 +84,8 @@ This repo is public, so storing something here is publishing it.
 - Needs one official source, or two reputable outlets that reported it independently.
 - Drop it if it isn't approved within 24 hours of the alert.
 - Post it as soon as Sumit approves, whatever the time. Recheck the facts just before. If a planned post on the same account falls within 4 hours after it, suggest moving that one.
+- Follow a developing story hourly while it is widely covered and still matters. Post an update only for a confirmed new fact that changes the picture, never to repeat or to keep up a rhythm. Lead with what is new, and give the time it was last checked.
+- If a live post turns out wrong, correct it before posting anything new on that story.
 
 ## Every post
 
