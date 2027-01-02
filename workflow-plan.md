@@ -28,7 +28,7 @@ Sumit publishes from their phone until automatic publishing is built.
 
 ## Style trial
 
-Two weeks, from Sunday 3 to Saturday 16 January 2027: 42 planned posts in the `house` style, which Sumit chose on 1 January in place of the planned `mixed` one. Before it, each account has one `simple` post (1 January) and one `journey` post (2 January). What each style is: "Post style" in `design-system.md`.
+Two weeks, from Sunday 3 to Saturday 16 January 2027: 42 planned posts in the `house` style, which Sumit chose on 1 January in place of the planned `mixed` one. Before it, each account has one `simple` post (1 January) and Current Byte one `journey` post (2 January). What each style is: "Post style" in `design-system.md`.
 
 1. Each post's `style` is recorded in its `post.json` when it is made.
 2. 7 days after posting, Sumit sends a screenshot of the post's Insights. Claude fills in `results`: views, reach, likes, comments, saves, shares, follows, and `measuredOn`, the date of the screenshot. Record only what the screenshot shows, and leave the rest `null`.
@@ -38,7 +38,7 @@ Two weeks, from Sunday 3 to Saturday 16 January 2027: 42 planned posts in the `h
 Look first at saves and shares per 100 people reached, then follows, then reach. Likes matter least.
 
 - It can show: a large, steady gap, such as one account doing two or three times better with one kind of post; which slide designs, topics and recipes get saved; and whether daily posting holds up.
-- It can't show: that the style caused the result. `simple` and `journey` have one post each per account, on different days and topics, and a small account's reach jumps about by chance. Treat them as a first impression.
+- It can't show: that the style caused the result. `simple` has one post per account and `journey` only one in all, on different days and topics, and a small account's reach jumps about by chance. Treat them as a first impression.
 - For a fair test later, alternate two styles day by day on similar topics for at least 2 weeks.
 
 ## Status
@@ -46,7 +46,8 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 - Friday 1 January 2027, Current Byte breaking post on the iPhone update: [published](https://www.instagram.com/p/Dhp4pDgHoAI/) at about 6:44 pm India.
 - Friday 1 January 2027, the new simpler, more visual style: [`marshmallow-test`](https://www.instagram.com/p/DhqGms7iqbm/) at about 8:46 pm India and [`big-films-2027`](https://www.instagram.com/p/DhqL2Z0gAcU/) at about 9:32 pm, both published, in `ready-to-post/2027-01-01-<account>-new-style`.
 - Friday 1 January 2027, Current Byte: `robotaxis-around-the-world`, [published](https://www.instagram.com/p/DhqSLJCnp0l/) at about 10:27 pm India, remade in the `house` style at Sumit's request, in `ready-to-post/2027-01-01-current-byte-robotaxi`.
-- Saturday 2 January 2027, all three accounts: the Snapchat, fresh start and Netflix posts, moved from 1 January so Sumit can compare their style with the newer one. Chosen by Sumit, in `ready-to-post/2027-01-02-*`.
+- Saturday 2 January 2027, Current Byte: `snap-teen-safety-settlement`, approved, in `ready-to-post/2027-01-02-current-byte`.
+- Saturday 2 January 2027, Progress Notes and FlickBriefs: Sumit rejected the fresh start and Netflix January posts as not catchy enough, and both are deleted. Replaced in the `house` style by `two-weeks-offline-phone` and `king-vs-avengers`, both approved, in `ready-to-post/2027-01-02-<account>`.
 - Saturday 2 January 2027, Current Byte breaking post on the US bomb dropped on an Iranian island: `moab-strike-iran`, [published](https://www.instagram.com/p/Dhrpvo0HsVQ/) at about 11:13 am India.
 - Saturday 2 January 2027, Current Byte update on the weapons in the Iran strikes: `us-weapons-iran-strikes`, [published](https://www.instagram.com/p/DhrzxohnsGZ/) at about 12:40 pm India.
 - Sunday 3 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.

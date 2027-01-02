@@ -1,0 +1,33 @@
+{
+  "account": "flickbriefs",
+  "slug": "king-vs-avengers",
+  "pillar": "Bollywood and Hollywood updates",
+  "format": "carousel",
+  "look": "dark",
+  "recipe": "box-office",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-02T11:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}

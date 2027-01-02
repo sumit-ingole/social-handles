@@ -1,0 +1,33 @@
+{
+  "account": "notes-progress",
+  "slug": "two-weeks-offline-phone",
+  "pillar": "Productivity and habits",
+  "format": "carousel",
+  "look": "paper",
+  "recipe": "one-small-change",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-02T10:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
