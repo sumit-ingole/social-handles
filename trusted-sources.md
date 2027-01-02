@@ -1,6 +1,6 @@
 # Trusted sources
 
-Where the researcher starts. A story still needs one official source, or two independent outlets.
+Where the researcher starts, not the only places allowed. Search the whole web for what is new, then confirm it here or with another reputable outlet. A story still needs one official source, or two independent outlets.
 No outlet is free of bias, so compare how an Indian and an international outlet report the same story when both cover it.
 Two outlets running the same wire story (Reuters, AP, PTI) count as one source.
 

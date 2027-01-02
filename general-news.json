@@ -1,0 +1,17 @@
+{
+  "minOutlets": 4,
+  "maxStories": 12,
+  "feeds": [
+    { "outlet": "CBS News", "owner": "CBS", "url": "https://www.cbsnews.com/latest/rss/main" },
+    { "outlet": "ABC News", "owner": "ABC", "url": "https://abcnews.com/abcnews/topstories" },
+    { "outlet": "ABC News International", "owner": "ABC", "url": "https://abcnews.com/abcnews/internationalheadlines" },
+    { "outlet": "BBC News", "owner": "BBC", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "outlet": "NBC News", "owner": "NBC", "url": "https://feeds.nbcnews.com/nbcnews/public/news" },
+    { "outlet": "Al Jazeera", "owner": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "outlet": "Google News", "owner": "Google", "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en" },
+    { "outlet": "The Hindu", "owner": "The Hindu", "url": "https://www.thehindu.com/news/international/feeder/default.rss" },
+    { "outlet": "The Indian Express", "owner": "The Indian Express", "url": "https://indianexpress.com/section/world/feed/" },
+    { "outlet": "Mint", "owner": "HT Media", "url": "https://www.livemint.com/rss/news" },
+    { "outlet": "Hindustan Times", "owner": "HT Media", "url": "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml" }
+  ]
+}

@@ -12,9 +12,9 @@ const MIN_FEEDS = 3;
 
 // Topics that editorial-rules.md rules out, and routine pages that every outlet publishes daily.
 const SKIP =
-  /pregnan|baby|hospitali[sz]|health scare|leaked|affair|rumou?r|horoscope|wordle|connections hints|deals?\b|discount|best (phones|laptops)|live updates|how to watch|box office day|\breview\b|price and spec/i;
+  /pregnan|baby|hospitali[sz]|health scare|leaked|affair|rumou?r|horoscope|wordle|connections hints|deals?\b|discount|best (phones|laptops)|how to watch|box office day|\breview\b|price and spec/i;
 const COMMON = new Set(
-  "about after again against ahead also amid announces back been before being best between beyond biggest calls could does during every explained first from gets have here highlights india indian into just know latest launch launches look make makes more most movie much need news next over people review says season series show some star than that their them then there these they this those time today trailer under update video watch week were what when where which while will with world would year years your".split(" "),
+  "about after again against ahead also amid announces back been before being best between beyond biggest calls could does during every explained first from gets have here highlights india indian into just know latest launch launches live look make makes more most movie much need news next over people review says season series show some star than that their them then there these they this those time today trailer under update updates video watch week were what when where which while will with world would year years your".split(" "),
 );
 
 const decode = (text: string) =>
@@ -100,11 +100,19 @@ if (openIssues) {
   past = await github(`issues?labels=breaking&state=all&since=${since}&per_page=100`);
 }
 
+// Each account's own topics, then general news, so a very big story is seen whatever it is about.
+const lists = readdirSync("accounts")
+  .filter((account) => {
+    const plan = `accounts/${account}/content-plan.json`;
+    return existsSync(plan) && JSON.parse(readFileSync(plan, "utf8")).breakingNews;
+  })
+  .map((account) => ({ account, file: `accounts/${account}/watchlist.json` }));
+// General news has no account of its own and would open an issue most hours, so it is only printed.
+if (!openIssues) lists.push({ account: "general news", file: "general-news.json" });
+
 let unhealthy = false;
-for (const account of readdirSync("accounts")) {
-  const plan = `accounts/${account}/content-plan.json`;
-  if (!existsSync(plan) || !JSON.parse(readFileSync(plan, "utf8")).breakingNews) continue;
-  const { feeds, minOutlets } = JSON.parse(readFileSync(`accounts/${account}/watchlist.json`, "utf8"));
+for (const { account, file } of lists) {
+  const { feeds, minOutlets, maxStories } = JSON.parse(readFileSync(file, "utf8"));
 
   const results = await Promise.allSettled(feeds.map((feed) => readFeed(feed)));
   results.forEach((result, i) => {
@@ -118,7 +126,7 @@ for (const account of readdirSync("accounts")) {
   }
 
   const recent = working.flatMap((result) => result.value).filter((item) => item.time > Date.now() - HOURS * 3600_000);
-  const stories = findStories(recent, minOutlets);
+  const stories = findStories(recent, minOutlets).slice(0, maxStories);
   console.log(`${account}: ${working.length}/${feeds.length} feeds, ${recent.length} recent headlines, ${stories.length} stories`);
 
   for (const story of stories) {
