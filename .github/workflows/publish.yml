@@ -17,8 +17,6 @@ permissions:
 concurrency: publish-instagram
 jobs:
   publish:
-    # Test phase: one account. Add the others here and below after it works.
-    if: startsWith(inputs.post, 'accounts/notes-progress/')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -31,4 +29,9 @@ jobs:
       - run: npm run check -- "$POST"
       - run: npm run publish -- "$POST" ${{ inputs.publish && '--publish' || '' }}
         env:
-          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_NOTES_PROGRESS }}
+          # Each account has its own token. publish.ts also checks that the token is for the right account.
+          INSTAGRAM_TOKEN: >-
+            ${{ startsWith(inputs.post, 'accounts/current-byte/') && secrets.INSTAGRAM_TOKEN_CURRENT_BYTE
+            || startsWith(inputs.post, 'accounts/notes-progress/') && secrets.INSTAGRAM_TOKEN_NOTES_PROGRESS
+            || startsWith(inputs.post, 'accounts/flickbriefs/') && secrets.INSTAGRAM_TOKEN_FLICKBRIEFS
+            || '' }}

@@ -78,9 +78,9 @@ Keep every run lean:
 
 1. Measure the first daily runs on 2 and 3 January and correct the table above.
 2. Explainer videos for Reels are built (`--video`) and silent. Next: decide with Sumit whether to add their recorded voice, and raise the number from one a day if results and usage allow. Sumit reposts official trailers in the app.
-3. Publishing through Instagram's official API. Built for a test on Progress Notes; Meta needs no app review for our own accounts.
-   - First a practice run, then one real post that Sumit approves for the test. Then add the other two accounts and scheduled tasks at posting times.
-   - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before adding accounts.
-   - Images only for now: clips need re-exporting without an edit list before Instagram accepts them.
+3. Publishing through Instagram's official API. Built for all three accounts, and waiting for Sumit to add a token for each; Meta needs no app review for our own accounts.
+   - First a practice run, then one real post that Sumit approves for the test. Then add scheduled tasks at posting times, because GitHub's own timer can run hours late.
+   - Tokens live only in the repo's Actions secrets, entered by Sumit. They last 60 days, so build renewal or a reminder before daily use.
+   - A clip in `motion` takes the place of its slide. If Instagram refuses it, the still slide goes out instead. Clips made before this was added, on 2 January 2027, have an edit list, so they may be refused.
    - The workflow never writes to the repo. The next Claude session records the link in `publishedUrl`.
 4. After 4 weeks: compare posting times and results.
