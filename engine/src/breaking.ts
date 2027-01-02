@@ -13,8 +13,6 @@ const MIN_FEEDS = 3;
 // Topics that editorial-rules.md rules out, and routine pages that every outlet publishes daily.
 const SKIP =
   /pregnan|baby|hospitali[sz]|health scare|leaked|affair|rumou?r|horoscope|wordle|connections hints|deals?\b|discount|best (phones|laptops)|how to watch|box office day|\breview\b|price and spec/i;
-// In general news, words like "deal" or "hospitalised" can be the story, so skip only the routine pages.
-const ROUTINE = /horoscope|wordle|connections hints|how to watch|best (phones|laptops)|price and spec/i;
 const COMMON = new Set(
   "about after again against ahead also amid announces back been before being best between beyond biggest calls could does during every explained first from gets have here highlights india indian into just know latest launch launches live look make makes more most movie much need news next over people review says season series show some star than that their them then there these they this those time today trailer under update updates video watch week were what when where which while will with world would year years your".split(" "),
 );
@@ -42,7 +40,7 @@ const wordsOf = (title: string) =>
       .filter((word) => word.length > 3 && !COMMON.has(word) && !/^\d+$/.test(word)),
   );
 
-async function readFeed({ outlet, owner, url }: { outlet: string; owner: string; url: string }, skip: RegExp): Promise<Item[]> {
+async function readFeed({ outlet, owner, url }: { outlet: string; owner: string; url: string }): Promise<Item[]> {
   const response = await fetch(url, {
     headers: { "user-agent": "Mozilla/5.0 (compatible; rss-reader)" },
     signal: AbortSignal.timeout(20_000),
@@ -56,7 +54,7 @@ async function readFeed({ outlet, owner, url }: { outlet: string; owner: string;
     const title = field("title");
     const link = field("link");
     const time = Date.parse(field("pubDate"));
-    if (!title || !link.startsWith("https://") || Number.isNaN(time) || skip.test(title)) return [];
+    if (!title || !link.startsWith("https://") || Number.isNaN(time) || SKIP.test(title)) return [];
     return [{ outlet, owner, title, link, time, words: wordsOf(title) }];
   });
 }
@@ -108,18 +106,15 @@ const lists = readdirSync("accounts")
     const plan = `accounts/${account}/content-plan.json`;
     return existsSync(plan) && JSON.parse(readFileSync(plan, "utf8")).breakingNews;
   })
-  .map((account) => ({ account, file: `accounts/${account}/watchlist.json`, skip: SKIP }));
+  .map((account) => ({ account, file: `accounts/${account}/watchlist.json` }));
 // General news has no account of its own and would open an issue most hours, so it is only printed.
-if (!openIssues) {
-  lists.push({ account: "general news", file: "general-news.json", skip: ROUTINE });
-  lists.push({ account: "india news", file: "india-news.json", skip: ROUTINE });
-}
+if (!openIssues) lists.push({ account: "general news", file: "general-news.json" });
 
 let unhealthy = false;
-for (const { account, file, skip } of lists) {
+for (const { account, file } of lists) {
   const { feeds, minOutlets, maxStories } = JSON.parse(readFileSync(file, "utf8"));
 
-  const results = await Promise.allSettled(feeds.map((feed) => readFeed(feed, skip)));
+  const results = await Promise.allSettled(feeds.map((feed) => readFeed(feed)));
   results.forEach((result, i) => {
     if (result.status === "rejected") console.log(`${account}: ${feeds[i].outlet} failed: ${result.reason.message}`);
   });

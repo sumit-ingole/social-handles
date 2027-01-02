@@ -23,7 +23,7 @@ Posts are made the evening before, every day at 6:10 pm India time. Sumit review
 Make them in the table's order, left to right, so if the Pro limit is reached, the earliest post is already done.
 Automatic: the scheduled task "Make social-handles posts" does this, starting on Saturday 2 January 2027.
 Breaking news for Current Byte and FlickBriefs comes on top of the daily posts, with no weekly limit: check on schedule, and for a story worth it, make the post, open a pull request, get Sumit's approval, then send a reminder with everything needed to publish.
-The scheduled task "Check social-handles breaking news" searches the account feeds, world news and India's national news without AI, and the open web, every 3 hours, day and night (2:43 am, 5:43 am, 8:43 am and so on, India time), then drafts the good stories. A story that is still developing is followed every hour by "Follow ongoing breaking stories", which prepares an update post only when a confirmed new fact changes the picture. A free GitHub workflow also searches the account feeds, but not general news, and its hourly timer isn't reliable.
+The scheduled task "Check social-handles breaking news" searches the account feeds and general news without AI, and the open web, every 3 hours, day and night (2:43 am, 5:43 am, 8:43 am and so on, India time), then drafts the good stories. A story that is still developing is followed every hour by "Follow ongoing breaking stories", which prepares an update post only when a confirmed new fact changes the picture. A free GitHub workflow also searches the account feeds, but not general news, and its hourly timer isn't reliable.
 Sumit publishes from their phone until automatic publishing is built.
 
 ## Style trial
