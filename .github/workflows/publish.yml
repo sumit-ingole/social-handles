@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       post:
-        description: Post folder, such as accounts/notes-progress/posts/2027/01/2027-01-02-fresh-start-effect
+        description: Post folder, such as accounts/notes-progress/posts/2027/01/2027-01-01-marshmallow-test
         required: true
         type: string
       publish:

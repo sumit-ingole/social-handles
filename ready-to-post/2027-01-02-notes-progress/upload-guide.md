@@ -6,15 +6,16 @@
 
 Button names can differ a little between phones.
 
-1. Save the 6 images and the clip to your phone, then open Instagram and check you are on @notes.progress.
+1. Save the 7 images and the clip to your phone, then open Instagram and check you are on @notes.progress.
 2. Tap **Create (+)**, **Post**, then **Select multiple**. Tap them in this order:
-   1. 01.jpg: "January 1 isn't your only start date"
-   2. 02.jpg: "At this gym, a new week beat the new year"
-   3. 03.jpg: "Same date, two names"
-   4. 04.jpg: "Starting is only the first part"
-   5. 05.mp4: "said their resolution was a success"
-   6. 06.jpg: "Your fresh start card"
-   7. 07.jpg: "What's your next start date?"
+   1. 01.jpg: "Their phones lost the internet. Their focus improved."
+   2. 02.jpg: "years of age-related decline: about the size of the attention gain"
+   3. 03.jpg: "Phone time nearly halved, then partly returned"
+   4. 04.jpg: "The internet didn't disappear"
+   5. 05.jpg: "Less phone, more people, exercise and nature"
+   6. 06.mp4: "467 signed up. Only 119 kept it up."
+   7. 07.jpg: "Plan a smaller version for tonight"
+   8. 08.jpg: "Keep the phone. Move the internet."
 3. Keep the full portrait shape (4:5), so no text is cut off. Tap **Next**.
 4. Add no filter, text or stickers. If the order is wrong, hold an image and drag it. Tap **Next**.
 5. Music: **none**. Instagram says its song library is for [personal, non-commercial use](https://help.instagram.com/402084904469945), so skipping it is safest for the account. Never add a song to the files yourself.
@@ -23,34 +24,36 @@ Button names can differ a little between phones.
 8. Alt text, if you see it under accessibility or advanced settings: paste the lines below. It is optional.
 9. Check the account name and the first image once more, then tap **Share**.
 
-05.mp4 is a silent 6-second clip that takes the place of image 5. If it won't upload, use 05.jpg instead. Instagram doesn't allow music on a carousel with a video.
+06.mp4 is a silent 6-second clip that takes the place of image 6. If it won't upload, use 06.jpg instead. Instagram doesn't allow music on a carousel with a video.
 
 ## Caption to copy
 
 ```
-🌱 Your New Year goals can start on any date. Monday, a new month or your birthday can be a fresh start too.
+📵 Blocking the internet on a phone for two weeks improved attention in a trial. Only about 1 in 4 stuck with it.
 
-📊 The 2014 study by Dai, Milkman and Riis also looked at stickK, a website where people commit to goals. Among 43,012 users, new commitments were 62.9% more likely at the start of a week and 145.3% more likely at the start of a year, relative to baseline. That counts goals set, and says nothing about goals reached.
+The volunteers were 467 iPhone users in the US and Canada. An app called Freedom cut off Wi-Fi and mobile data on their phones. Calls and texts still worked, and they could go online on a computer or tablet.
 
-🎂 Birthdays showed a smaller link in the same study's gym data. The chance of a visit rose 7.5% relative to baseline after a birthday, except the 21st. That figure covers only members whose birth dates were known.
+🧠 Attention, tested with a computer task, improved. The authors compare the size of the gain with 10 years of age-related decline. It is a striking yardstick for what was, statistically, a small effect.
 
-🧠 A date won't do all the work. In a 2020 study, 55% of the people who answered a year later called their resolution a success. In a trial of adults in Sweden, published in December 2026, people kept to their resolutions less as the 12 months went on. The same trial found no clear difference between goals to do something and goals to stop something.
+🌿 Well-being and mental health, as people rated their own, improved too. They reported more time with others, exercising and in nature, and less with TV, YouTube and news. That shift partly explained those two gains. Nothing the researchers tested explained the gain in attention.
 
-Try this today:
-📅 Pick your start date
-👟 Write down one small first step
-🔁 Choose what you will do if you miss a day
+⏳ Two weeks after the internet came back, in the group that went first:
+• Phone time had risen again, though not to its old level
+• Well-being and mental health were still better than at the start
 
-If you drop the goal, use the next new week to pick it up again.
+🔎 Now the limits. Only 119 people kept the internet off for at least 10 of the 14 days. Most volunteers already wanted to use their phones less, and they knew their internet was off. The authors say expectations could have played a part.
 
-Save this for your next start date, and follow @notes.progress for one usable idea at a time.
+💻 A gentler place to begin: tonight, choose one thing you would do on your phone and do it on a computer instead. This is our suggestion, and the study did not test it.
 
-Sources: Dai, Milkman and Riis (Management Science; Psychological Science); Oscarsson and colleagues (PLOS ONE).
+📌 Save the planning card for this evening, and follow @notes.progress for one useful idea at a time.
 
-#NewYearGoals #FreshStartEffect #GoalSetting #HabitBuilding #Psychology
+Source: Castelo et al., PNAS Nexus
+Photo: Kārlis Dambrāns (CC BY 2.0)
+
+#Smartphone #DigitalDetox #ScreenTime #Focus #Psychology
 ```
 
-Hashtags: these fit the post, but Claude can't see Instagram's live trends. To check one, search for it in the app. Swap it only for one that fits just as well, and keep to 5 at most.
+Hashtags: these are the best of about 30 compared for this post, but Claude can't see Instagram's live trends. To check one, search for it in the app. Swap it only for one that fits just as well, and keep to 5 at most.
 
 ## After posting
 
@@ -61,10 +64,11 @@ Hashtags: these fit the post, but Claude can't see Instagram's live trends. To c
 
 ## Alt text (optional)
 
-1. Fresh starts. January 1 isn't your only start date.
-2. At this gym, a new week beat the new year. Rise in the chance of a gym visit, compared with baseline. New semester: 47.1%. New week: 33.4%. New month: 14.4%. New year: 11.6%.
-3. Same date, two names. Third Thursday in March: 7.23% picked it for a goal reminder. First day of spring: 25.61% picked it for a goal reminder.
-4. The limit. Starting is only the first part. One study counted gym visits, the other reminder choices. Neither shows that a fresh start date helps anyone reach a goal.
-5. 55 in 100. said their resolution was a success. People who answered one year after making a New Year's resolution. They judged it themselves.
-6. Your fresh start card. My start date: Next Monday. My first step: Walk for ten minutes. If I miss a day: I pick another date.
-7. What's your next start date? Write it in the comments. Then send the card to a friend who is setting a goal.
+1. Illustration: A phone's Wi-Fi bars go out and its app icons drop off the screen one by one. Two icons stay and light up, labeled "Calls" and "Texts". Their phones lost the internet. Their focus improved. The task: two weeks of calls and texts, no phone internet.
+2. 10. years of age-related decline: about the size of the attention gain. So say the authors of a two-week trial of blocking phone internet. It was still a small effect, on one computer task.
+3. Phone time nearly halved, then partly returned. Average minutes a day on the phone, in the group that gave up phone internet first. Before: 314. During the two weeks: 161. Two weeks after: 265.
+4. Photo slide. The internet didn't disappear. Computers stayed online. Phones went back to basics: calls and texts.
+5. Illustration: A phone shrinks, and the space it leaves fills with three small scenes labeled "People", "Exercise" and "Nature". Then a moon rises with the label "+17 min sleep". Less phone, more people, exercise and nature. People reported more time for all three, and about 17 more minutes of sleep.
+6. Illustration: A wide crowd of dots labeled "467 agreed" walks along a path. It thins to "266 set up the blocker", then to "119 kept it on 10+ days". Dot numbers shrink in proportion. 467 signed up. Only 119 kept it up. Those 119 kept phone internet off for at least 10 of the 14 days.
+7. Plan a smaller version for tonight. What I usually do: Read the news on my phone. Where it moves: My computer, at the desk. What stays on: Calls and texts. What comes after: A walk with a friend.
+8. Keep the phone. Move the internet. Send this to the friend who still picks up when you call.
