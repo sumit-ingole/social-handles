@@ -1,6 +1,6 @@
 # Upload guide: @current.byte
 
-**Post at:** Saturday, January 2 at 2:30 PM India (Saturday, January 2 at 4:00 AM New York)
+**Post at:** Saturday, January 2 at 11:20 AM India (Saturday, January 2 at 12:50 AM New York)
 
 ## Steps, on your phone
 
@@ -42,7 +42,7 @@ The US says it dropped a MOAB, its 21,600 lb "Mother of All Bombs", on an Irania
 
 🌍 The IRGC says the strikes failed in their aims, and that it is firing missiles and drones at US and Israeli targets. Saudi Arabia, Kuwait and Israel have reported incoming fire.
 
-🕒 Last checked 10:45 am in India, 12:15 am in New York, 2 January. President Trump said the operation is not over, NBC News reported. Details may change.
+🕒 Last checked 11:10 am in India, 12:40 am in New York, 2 January. President Trump said the operation is not over, NBC News reported. Details may change.
 
 Send this to someone asking what a MOAB is, and follow @current.byte for technology explained with care.
 
@@ -69,4 +69,4 @@ Hashtags: these fit the post, but Claude can't see Instagram's live trends. To c
 4. Illustration: Two simple bombs fall side by side toward a cutaway of the ground. The left one, labeled "MOAB", bursts above the surface, shown as plain expanding rings labeled "Above ground". The right one, labeled "GBU-57 bunker buster", passes through the surface and stops deep below, where smaller rings appear beside a depth marker labeled "Up to 200 ft (61 m)". Abstract concept only: no people, buildings, aircraft, flames or internal parts. One bursts above ground, the other below. The bunker buster, which digs in before exploding, is shown only for comparison.
 5. Often called the largest, but not the heaviest. Total weight of each US bomb, in pounds. Both figures are approximate. MOAB (GBU-43): 21,600 lb. GBU-57 bunker buster: 30,000 lb.
 6. What is known, and what is not. US says: It used a MOAB on an Iranian island. Reported: Farsi Island, two sources told CBS News. Unknown: Damage to the island. Unknown: Any casualties there. Unclear: Which aircraft dropped it.
-7. Before you share, check the time stamp. Last checked 10:45 am in India, 12:15 am in New York, 2 January. Trump said the operation is not over. Send this to someone asking about it.
+7. Before you share, check the time stamp. Last checked 11:10 am in India, 12:40 am in New York, 2 January. Trump said the operation is not over. Send this to someone asking about it.
