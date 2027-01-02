@@ -1,0 +1,48 @@
+<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">
+<style>
+.fallA { animation: fallA 0.9s 0.2s cubic-bezier(.5,0,.9,.6) both, gone 0.1s 1.1s both; }
+.fallB { animation: fallB 2s 1.9s linear both, gone 0.1s 3.9s both; }
+.shaft { transform-box: fill-box; transform-origin: 50% 0; animation: dig 1.3s 2.6s linear both; }
+.ring, .core { transform-box: fill-box; transform-origin: center; animation: grow 0.6s both; }
+.wave { transform-box: fill-box; transform-origin: center; animation: wide 0.7s 1.3s ease-out both; }
+.a0 { animation-delay: 1.1s; } .a1 { animation-delay: 1.15s; } .a2 { animation-delay: 1.3s; } .a3 { animation-delay: 1.45s; }
+.b0 { animation-delay: 3.9s; animation-duration: .3s; } .b1 { animation-delay: 3.95s; animation-duration: .4s; } .b2 { animation-delay: 4.05s; animation-duration: .4s; }
+.ga { animation: show 0.3s 0.8s both; } .gb { animation: show 0.3s 2.4s both; }
+.la { animation: show 0.3s 1.6s both; } .lb { animation: show 0.3s 4.1s both; }
+@keyframes fallA { from { transform: translateY(0); } to { transform: translateY(144px); } }
+@keyframes fallB { 0% { transform: translateY(0); } 35% { transform: translateY(170px); } 100% { transform: translateY(460px); } }
+@keyframes gone { to { opacity: 0; } }
+@keyframes dig { from { transform: scaleY(0); } }
+@keyframes grow { from { transform: scale(0); opacity: 0; } }
+@keyframes wide { from { transform: scaleX(0); } }
+@keyframes show { from { opacity: 0; } }
+</style>
+<defs>
+<clipPath id="air"><rect x="-120" width="1160" height="340"/></clipPath>
+<g id="moab"><path d="M-30-46H30V-26H-30Z"/><path d="M-22-26H22V26L10 44H-10L-22 26Z"/></g>
+<g id="gbu"><path d="M-22-54H22V-36H-22Z"/><path d="M-12-36H12V34L0 56L-12 34Z"/></g>
+</defs>
+<text class="big" x="215" y="40" text-anchor="middle" style="font-size:36px">MOAB</text>
+<text class="big" x="660" y="40" text-anchor="middle" style="font-size:36px">GBU-57 bunker buster</text>
+<g fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="9 8" opacity=".55"><g class="ga"><use href="#moab" x="215" y="112"/></g><g class="gb"><use href="#gbu" x="640" y="118"/></g><path d="M640 184V332"/></g>
+<g clip-path="url(#air)">
+<ellipse class="ring a3" cx="215" cy="256" rx="195" ry="92" fill="color-mix(in srgb, var(--key) 18%, var(--ground))" stroke="var(--key)" stroke-width="8"/>
+<ellipse class="ring a2" cx="215" cy="256" rx="134" ry="63" fill="color-mix(in srgb, var(--key) 38%, var(--ground))" stroke="var(--key)" stroke-width="9"/>
+<ellipse class="ring a1" cx="215" cy="256" rx="76" ry="36" fill="color-mix(in srgb, var(--key) 62%, var(--ground))" stroke="var(--key)" stroke-width="10"/>
+<rect class="core a0" x="199" y="240" width="32" height="32" fill="var(--ink)"/>
+</g>
+<rect x="-120" y="340" width="1160" height="380" fill="var(--primary)"/>
+<rect x="-120" y="470" width="1160" height="250" fill="color-mix(in srgb, var(--primary) 88%, var(--surface))"/>
+<rect x="-120" y="600" width="1160" height="120" fill="color-mix(in srgb, var(--primary) 78%, var(--surface))"/>
+<rect x="-120" y="334" width="1160" height="12" fill="var(--surface)"/>
+<rect class="wave" x="20" y="328" width="390" height="24" fill="var(--key)"/>
+<text class="la" x="215" y="402" text-anchor="middle" style="font-size:36px;fill:var(--surface)">Above ground</text>
+<rect class="shaft" x="624" y="346" width="32" height="232" fill="color-mix(in srgb, var(--surface) 45%, var(--primary))"/>
+<ellipse class="ring b2" cx="640" cy="578" rx="80" ry="80" fill="color-mix(in srgb, var(--accent) 25%, var(--primary))" stroke="var(--accent)" stroke-width="8"/>
+<ellipse class="ring b1" cx="640" cy="578" rx="46" ry="46" fill="color-mix(in srgb, var(--accent) 55%, var(--primary))" stroke="var(--accent)" stroke-width="9"/>
+<rect class="core b0" x="624" y="562" width="32" height="32" fill="var(--surface)"/>
+<g class="lb"><path d="M748 352V578M730 352H766M730 578H766" fill="none" stroke="var(--surface)" stroke-width="7"/>
+<text x="772" y="432" style="font-size:32px;fill:var(--surface)">Up to</text><text class="big" x="772" y="476" style="font-size:40px;fill:var(--surface)">200 ft</text><text x="772" y="516" style="font-size:32px;fill:var(--surface)">(61 m)</text></g>
+<g fill="var(--ink)"><g class="fallA"><use href="#moab" x="215" y="112"/></g></g>
+<g fill="var(--surface)" stroke="var(--ink)" stroke-width="6"><g class="fallB"><use href="#gbu" x="640" y="118"/></g></g>
+</svg>
