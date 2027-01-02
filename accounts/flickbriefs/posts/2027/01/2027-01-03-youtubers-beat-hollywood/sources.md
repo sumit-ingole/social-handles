@@ -6,13 +6,14 @@
 - Country limits or doubts: see the list below.
 - Suggested visual (recipe: tickets): three tickets with film, director, budget and gross. Then one chart, worldwide gross: Obsession "$500M+", Backrooms $394.1M, The Mandalorian and Grogu $345.4M, with budgets $750,000, $10M and about $165M. Do not put Iron Lung on that chart (different measure).
 - Timeline (2026): early February, Iron Lung opens; late May, Obsession and then Backrooms are in cinemas together (31 May weekend report); early September, Obsession is past $500M worldwide.
-- People: Kane Parsons, Markiplier (Mark Fischbach), Curry Barker. Photos of Parsons and Markiplier exist, per the brief from Sumit's side. Films and leads: Obsession (Michael Johnston, Inde Navarrette; directed by Curry Barker); Backrooms (cast includes Mark Duplass; directed by Kane Parsons); Iron Lung (directed by Markiplier).
+- People: Kane Parsons, Markiplier (Mark Fischbach), Curry Barker. Photos of all three are in media/ (see Images; Barker's is CC BY-SA). Films and leads: Obsession (Michael Johnston, Inde Navarrette; directed by Curry Barker); Backrooms (cast includes Mark Duplass; directed by Kane Parsons); Iron Lung (directed by Markiplier).
 - Official trailer to repost: none opened. Search results show Focus Features has released a trailer for Barker's next film, Anything But Ghosts. Sumit would need to find it on the studio's own Instagram account before reposting. Never download it.
 - First-reader questions (answered in the table): Who are they? How much did the films cost and make? Does that mean they made that much profit?
 - Honest limits for the caption or a slide: gross is ticket sales, not profit (cinemas keep a share); budgets are reported production costs and leave out marketing; Focus bought Obsession for a reported $15 million, 20 times its $750,000 budget; Backrooms had a studio (A24) behind it.
 - Country differences:
   - India: Obsession's cinema version had 38 seconds cut and an adults-only "A" certificate. An uncut version streams on The Peacock Hub on JioHotstar from 30 October 2026.
-  - United States: Netflix lists Obsession among recent cinema releases now streaming (17 November 2026). The page does not give other countries, so do not say it is on Netflix worldwide.
+  - United States: where Obsession streams is NOT confirmed. Search results (peacocktv.com and The Hollywood Reporter, neither opened) say Peacock from 17 July 2026. Do not print it unless one of those pages is opened.
+  - Where to watch, for the caption: only "India: JioHotstar (The Peacock Hub)" is confirmed. Do not name Netflix: its pages name no country.
   - Backrooms and Iron Lung streaming: not checked on an opened page. Do not name a service.
 - Not repeating the recent King v Avengers post: the comparison here is budget against gross, not two releases clashing.
 - DOUBT: Backrooms' $394.1M is from early September 2026. Search results (NPR, Collider, not opened) say about $400M. Say "about $394 million, as of September".
@@ -36,16 +37,17 @@
 | Parsons, 20, grew Backrooms out of his own YouTube series of found-footage videos set in a mysterious office space. Its $81.4 million North American opening was a record for A24. | https://techcrunch.com/2026/05/31/this-weekends-two-biggest-movies-were-both-directed-by-youtubers/ | 2026-05-31 | NBC News https://www.nbcnews.com/pop-culture/pop-culture-news/backrooms-kane-parsons-box-office-records-indie-horror-youtuber-rcna347245 (age, $81.4M record; $118M worldwide opening) |
 | Barker, 26, was known on YouTube for the found-footage horror film Milk & Serial (2024) and the "that's a bad idea" channel with Cooper Tomlinson. | https://www.nbcnews.com/pop-culture/pop-culture-news/backrooms-kane-parsons-box-office-records-indie-horror-youtuber-rcna347245 | 2026-05-31 | TechCrunch (age, Milk & Serial) |
 | What's next for Barker: a film titled Anything But Ghosts, and A24 has tapped him for a reimagining of The Texas Chain Saw Massacre. | https://www.nbcnews.com/pop-culture/pop-culture-news/obsession-curry-barker-box-office-hit-focus-features-rcna346824 | 2026-05-25 | single source |
+| Gross is not what a studio keeps: studios share ticket sales with cinemas, typically 50-50 by the end of a run. Reported production budgets also leave out marketing. | https://www.cnbc.com/amp/2026/02/25/paramount-wbd-david-ellison-box-office-history.html | 2026-02-25 | Marketing point: CNBC https://www.cnbc.com/2026/05/22/disneys-star-wars-the-mandalorian-and-grogu-box-office-preview.html. Split: single source |
 | In India, the censor board cut 38 seconds from Obsession and gave it an adults-only "A" certificate. | https://www.bollywoodhungama.com/news/features/exclusive-cbfc-deletes-38-seconds-of-footage-in-obsession-censors-scenes-of-extreme-violence-graphic-sexual-activity/ | 2026-05-28 | single source |
-
-Availability notes (for the brief, not slide claims):
-- https://www.bollywoodhungama.com/news/international/obsession-to-stream-on-the-peacock-hub-on-jiohotstar-from-october-30-in-its-uncut-version/ (2026-10-15)
-- https://www.netflix.com/tudum/articles/movies-you-missed-in-theaters-2026 (2026-11-17)
+| Where to watch, India: Obsession streams uncut on The Peacock Hub on JioHotstar, from 30 October 2026. | https://www.bollywoodhungama.com/news/international/obsession-to-stream-on-the-peacock-hub-on-jiohotstar-from-october-30-in-its-uncut-version/ | 2026-10-15 | Still streaming: Bollywood Hungama, 2026-11-17 https://www.bollywoodhungama.com/news/international/curry-barker-reveals-christopher-nolan-steven-spielberg-and-quentin-tarantino-reached-out-after-watching-obsession/ (same outlet, so single source) |
 
 # Images and video
 
 | File | Origin | Licence or permission |
 |---|---|---|
+| media/kane-parsons.jpg | Lachlan and Austin Macfarlane, https://commons.wikimedia.org/wiki/File:Kane_Parsons.jpg (taken 2026-05-29) | CC BY 4.0. Resized, cropped on the slide. Personality rights apply |
+| media/curry-barker.jpg | Kevin Payravi, https://commons.wikimedia.org/wiki/File:Curry_Barker_at_the_2025_Toronto_International_Film_Festival.jpg (taken 2025-09-05) | CC BY-SA 4.0: share that slide under the same licence, say so in its credit and tell Sumit. No free alternative found. Resized, cropped on the slide. Personality rights apply |
+| media/markiplier.jpg | Gage Skidmore, https://commons.wikimedia.org/wiki/File:Markiplier_(29479442667).jpg, first published https://www.flickr.com/photos/gageskidmore/29479442667/ (taken at PAX West, Seattle, 2018) | CC BY-SA 2.0: share that slide under the same licence, say so in its credit and tell Sumit. Chosen because the free CC BY photo had an unreviewed licence |
 
 # Hashtags
 

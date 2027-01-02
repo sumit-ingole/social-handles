@@ -50,7 +50,8 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 - Saturday 2 January 2027, Progress Notes and FlickBriefs: Sumit rejected the fresh start and Netflix January posts as not catchy enough, and both are deleted. Replaced in the `house` style by `two-weeks-offline-phone` and `king-vs-avengers`, both approved, in `ready-to-post/2027-01-02-<account>`.
 - Saturday 2 January 2027, Current Byte breaking post on the US bomb dropped on an Iranian island: `moab-strike-iran`, [published](https://www.instagram.com/p/Dhrpvo0HsVQ/) at about 11:13 am India.
 - Saturday 2 January 2027, Current Byte update on the weapons in the Iran strikes: `us-weapons-iran-strikes`, [published](https://www.instagram.com/p/DhrzxohnsGZ/) at about 12:40 pm India.
-- Sunday 3 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
+- Sunday 3 January 2027, first daily run: `ai-agents-planned-a-wedding`, `spotlight-effect-t-shirt` and `youtubers-beat-hollywood`, waiting for Sumit's approval.
+- Monday 4 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
 
 ## Runs without the Mac
 
