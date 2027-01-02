@@ -1,6 +1,6 @@
 # Upload guide: @current.byte
 
-**Post at:** Saturday, January 2 at 1:30 PM India (Saturday, January 2 at 3:00 AM New York)
+**Post at:** Saturday, January 2 at 12:45 PM India (Saturday, January 2 at 2:15 AM New York)
 
 ## Steps, on your phone
 
@@ -43,7 +43,7 @@ The US military has shown Tomahawk missiles fired in the Iran strikes. Officials
 
 🔎 We found no report that a B-2 bomber took part.
 
-🕒 Last checked 12:30 pm in India, 2:00 am in New York, 2 January. Details may change.
+🕒 Last checked 12:35 pm in India, 2:05 am in New York, 2 January. Details may change.
 
 Send this to the friend who asks what a Tomahawk is, and follow @current.byte for technology explained with care.
 
@@ -70,4 +70,4 @@ Hashtags: these fit the post, but Claude can't see Instagram's live trends. To c
 4. Two reported aircraft, two different strengths. F‑35 fighter, reported: Stealth jet, shaped to be hard for radar to see. B‑1 bomber, reported: Supersonic, carries a large load, cannot carry nuclear weapons.
 5. The other direction. Saudi Arabia says it intercepted five missiles. These were ballistic missiles from Iran, it says. Israel says its defenses also worked to intercept Iranian missiles. The reports name no system.
 6. Sort the official from the reported. Confirmed: By the US: Tomahawks, drones, carrier aircraft, MOAB. Reported: B-1s, F-35s and Growlers. Claimed: Saudi Arabia: five missiles intercepted. Not named: The systems that intercepted them.
-7. Know the machine, and who confirmed it. Last checked 12:30 pm in India, 2:00 am in New York, 2 January. Details may change. Send this to the friend who asks what a Tomahawk is.
+7. Know the machine, and who confirmed it. Last checked 12:35 pm in India, 2:05 am in New York, 2 January. Details may change. Send this to the friend who asks what a Tomahawk is.

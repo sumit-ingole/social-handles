@@ -8,17 +8,17 @@
   "style": "house",
   "fewPhotosReason": "",
   "noSceneReason": "",
-  "status": "review",
+  "status": "approved",
   "breaking": true,
-  "scheduledFor": "2027-01-02T03:00:00-05:00",
+  "scheduledFor": "2027-01-02T02:15:00-05:00",
   "publishedUrl": "",
   "needsAiLabel": false,
   "checks": {
     "factsSourced": true,
     "imageRightsOk": true,
     "personRiskReviewed": true,
-    "regionsReviewed": false,
-    "approvedBySumit": false
+    "regionsReviewed": true,
+    "approvedBySumit": true
   },
   "results": {
     "measuredOn": "",

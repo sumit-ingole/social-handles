@@ -40,3 +40,5 @@ None for the agents to fix.
 ## Open question for Sumit
 
 Country legal restrictions were not checked. Is that acceptable for a post on strikes and interceptions that will also be seen in the Gulf and Israel? To be asked with the approval request.
+
+Recheck before publishing, 2 January, 12:35 pm India: CBS, NBC and ABC pages reopened, nothing contradicts the post. Sumit accepted the open country question when approving.
