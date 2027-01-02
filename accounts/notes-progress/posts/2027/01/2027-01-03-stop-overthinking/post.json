@@ -8,7 +8,7 @@
   "style": "house",
   "fewPhotosReason": "",
   "noSceneReason": "Full photos of real places carry the zoom-out idea better than a drawing",
-  "status": "review",
+  "status": "approved",
   "breaking": false,
   "scheduledFor": "2027-01-03T10:00:00-05:00",
   "publishedUrl": "",
@@ -18,7 +18,7 @@
     "imageRightsOk": true,
     "personRiskReviewed": true,
     "regionsReviewed": true,
-    "approvedBySumit": false
+    "approvedBySumit": true
   },
   "results": {
     "measuredOn": "",
