@@ -83,7 +83,7 @@ This repo is public, so storing something here is publishing it.
 
 - Needs one official source, or two reputable outlets that reported it independently.
 - Drop it if it isn't approved within 24 hours of the alert.
-- Keep at least 4 hours between posts on the same account. Move the planned post if needed.
+- Post it as soon as Sumit approves, whatever the time. Recheck the facts just before. If a planned post on the same account falls within 4 hours after it, suggest moving that one.
 
 ## Every post
 
