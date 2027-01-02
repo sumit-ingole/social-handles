@@ -16,7 +16,7 @@ You are the orchestrator. You choose topics, create folders, hand out work and o
 
 ## 2. Choose the topic
 
-Search briefly for each slot. Prefer stories that are recent, matter in several countries, are worth sending to a friend, and fit both the slot and `mixPercent`. Check recent posts so nothing repeats, including posts on `origin/claude/*` branches that aren't merged yet. Prefer topics whose people, places or products are likely to have free photos: try one `npm run photo -- find "<name>"` for the main subject before you hand out any work. If Sumit gave a topic, use it.
+Search briefly for each slot. Prefer stories that are recent, matter in several countries, are worth sending to a friend, and fit both the slot and `mixPercent`. Check recent posts so nothing repeats, including posts on `origin/claude/*` branches that aren't merged yet. Prefer topics whose people, places or products are likely to have free photos: try one `npm run photo -- find "<name>"` for the main subject before you hand out any work. If Sumit gave a topic, use it. For Progress Notes, start from `topics` in its `content-plan.json`: a problem people say out loud, never a study.
 
 Copy `engine/post-template` to `accounts/<account>/posts/YYYY/MM/YYYY-MM-DD-slug`. The date is the posting date. Fill in `account`, `slug`, `pillar`, `scheduledFor` (from `postTime` and `timeZone`, as an ISO time with offset) `breaking`, `look` and `style` (see "Post style" in `design-system.md`). Choose the look from the account's `brand.json` to suit the topic, never the same as its previous post, merged or not. Current Byte's yellow `alert` is for breaking news only, and every breaking post there uses it, even two in a row. Choose a `recipe` from `design-system.md` that suits the story, not the account's last one. Set `status` to `draft`.
 
@@ -29,6 +29,7 @@ Run these in order within a post:
 3. `writer`: give it the folder, account, the suggested angle and the one thread that runs through the post (see "Hook and flow" in `design-system.md`). If there is no photo, say so: it then uses a big-type cover and no `photo` slide, whatever the recipe says.
 4. `illustrator`: give it the folder, if `slides.json` has a `scene`. Ask for the explainer video too if this is the day's story that gains most from one (see "Drawings and explainers" in `design-system.md`): at most one a day across the accounts, and none for breaking news unless it is ready in time.
 5. `designer`: give it the folder. It also reads the post as a first-time viewer. Send its points to the writer once, then render again. Don't repeat this for matters of taste.
+   Then run "The stranger test" in `design-system.md`: give a fresh agent only the slide images, no other file, and ask what the post is about, who is in it, who said or did what, what to do, and which slide lost them. Send each wrong or unsure answer to the writer or illustrator.
 6. Save the moving slide: `npm run render -- <post folder> --motion <slide>` for the drawing or chart that gains most from movement. It can replace that slide in the carousel. One per post, and none if nothing would be lost by standing still. If the post has a `video.json`, run `npm run render -- <post folder> --video` after the last change to it or its drawings.
 7. Run `npm run check -- <post folder>` yourself. It needs no AI.
 8. `verifier`: give it the folder.

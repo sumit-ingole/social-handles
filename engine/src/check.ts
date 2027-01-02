@@ -157,8 +157,8 @@ if (post.style === "house") {
 }
 const video = existsSync(join(dir, "video.json")) ? JSON.parse(read("video.json")) : [];
 for (const slide of [...slides, ...video]) {
-  if (slide.type !== "scene") continue;
-  problems.push(...drawingProblems(dir, slide.drawing, slide.size === "full"));
+  if (slide.type !== "scene" && !(slide.type === "outro" && slide.drawing)) continue;
+  problems.push(...drawingProblems(dir, slide.drawing, slide.size === "full" || slide.type === "outro"));
   if (!slide.show) problems.push(`${slide.drawing}: add "show", what the drawing demonstrates`);
 }
 if (video.length) {

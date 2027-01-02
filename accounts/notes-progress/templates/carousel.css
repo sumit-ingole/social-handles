@@ -143,8 +143,9 @@ footer { gap: 24px; }
 
 /* Full size and guess. A full drawing carries the line itself: it must leave the slide at 1130px,
    which is 550 in the drawing. */
-#stage.scene.full:not(.video)::before { display: none; }
+#stage.scene.full:not(.video)::before, #stage.drawn:is(*, .outro)::before, #stage.drawn.outro::after { display: none; }
 .stat.full .value { font-size: 560px; }
 ol.options { gap: 20px; }
 ol.options li { min-height: 150px; padding: 18px 36px 18px 24px; border-width: 6px; border-radius: 75px; font: 640 50px/1.15 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 0; }
 ol.options li::before { border-radius: 50%; }
+.speaker { border-radius: 40px; font-family: "Fraunces"; }

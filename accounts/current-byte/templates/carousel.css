@@ -121,3 +121,4 @@ footer { gap: 20px; }
 /* Full size and guess: the photo keeps its chip, and each answer is a cell with its letter in a solid cell. */
 .stat.full .value { font-size: 460px; }
 ol.options li::before { font-family: "Space Grotesk"; }
+.speaker { font-family: "Space Grotesk"; }

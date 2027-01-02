@@ -86,9 +86,9 @@ Our own formats. Pick the one that suits the story, record it as `recipe` in `po
 | Current Byte | `patch-notes` | New rules, launches, app changes | The change as tagged patch notes (`cards`), a `timeline`, what to do |
 | Current Byte | `follow-the-money` | Deals, fines, funding | One big `stat`, a `chart` to give it scale, who pays and who gains |
 | Current Byte | `explain-it` | One idea people keep hearing about | Question cover, three `point` slides, a worked example |
-| Progress Notes | `show-the-data` | A study worth knowing | A `chart` early, the honest limit, then a filled-in planning card (`cards`) |
-| Progress Notes | `one-small-change` | A habit or method | The problem, the change, the planning card |
-| Progress Notes | `book-in-a-line` | A lesson from a book | The idea in our own words, where it fits, where it doesn't |
+| Progress Notes | `fix-one-problem` | The default: a daily problem such as overthinking or putting things off | One example person has it, tries the method in 3 steps, and the steps as a card (`cards`) |
+| Progress Notes | `book-to-life` | One idea from a famous book | The problem, the idea in our own words, one real morning with it, the card |
+| Progress Notes | `small-habit` | A habit, money or career step | Before, the smallest first step, a week of it, the card |
 
 - `cards` is each account's calling card: tickets, patch notes or a planning card. Use it at most once per post, near the end, as the slide worth saving.
 - Once a month, compare results by recipe, using `results` in `post.json` (see "Style trial" in `workflow-plan.md`). Do more of what works after at least 4 posts of a recipe, and replace the weakest.
@@ -144,6 +144,43 @@ A good fact shown flatly is scrolled past. Sumit asked for covers that stop peop
 - Sizes that stop people: `photo` with `"size": "full"`, two people in one frame with `image2`, `scene` with `"size": "full"`, `stat` with `"size": "full"`, and `guess`.
 - `guess` asks for a pick from 2 or 3 answers. The next slide must give the answer. One per post at most, with no trick and no false answer that could be taken as news or hurt someone.
 - Curiosity comes from a true gap, never from hiding what the post is about. Everything in "Our own format" in `.claude/agents/writer.md` still applies.
+
+### Progress Notes: a problem, a person, a method
+
+Sumit couldn't follow the study-led posts of this account, and asked on 2 January 2027 for posts in the spirit of Atomic Habits, Eat That Frog, Think and Grow Rich, Stop Overthinking and Think Like a Monk. So this account helps with a problem people already have. It no longer reports studies.
+
+1. Start from a sentence a friend would say: "I can't stop replaying what I said". If people wouldn't say it, pick another topic.
+2. One method, in up to 3 steps, which a reader can try today with nothing to buy.
+3. Show one drawn example person doing it, from the problem to the result. Same person on every slide, in the same clothes. Say in the caption that they are made up.
+4. Every step starts with a verb and shows a filled-in example: the real words on the note, the real time on the clock.
+5. Research is support, not the subject: at most one line on one slide. No percentages, study design or researchers' names on the slides. The source and the limits go in the caption.
+6. The next to last slide is the whole method on one card (`cards`). It must make sense to someone who sees only that slide.
+7. Books: name the book and author, explain one idea in our own words, and add our own example. Never copy passages, chapter lists or the cover. Check what the book says from its publisher, author or a good review. Say "the book argues", because popular books aren't proof.
+8. No promise to cure, heal or make rich. On worry, sleep or low mood, the caption says to see a doctor or therapist if it is often there or hard to live with.
+
+| Slide | Job |
+|---|---|
+| 1 | The problem, as the person feels it, in a drawn moment |
+| 2 | Why the usual answer fails, in one picture, and the one idea that helps |
+| 3 to 5 | Step 1, step 2, step 3, each shown being done |
+| 6 | The card to save |
+| 7 | The person afterwards, and who to send it to |
+
+### FlickBriefs: who, what, when
+
+Sumit liked the content but couldn't tell who said what or what had happened. So every slide answers that before it tries to be clever.
+
+1. Slide 1 states the news as a full sentence with the full names: "Gracie Abrams and Paul Mescal are engaged".
+2. Slide 2 says who they are, in a few words each, with what most people know them for.
+3. Then what happened, in order: when, where, what was posted or said.
+4. Use a `quote` slide for words: the speaker's name and role on the name plate, the exact words, then where and to whom they said them. Never a quote as a title with the speaker below.
+5. Names, not "she", "he", "they" or "his mother", in the first mention on every slide. Explain a film, a show or a word such as "singular" on the same slide.
+6. Say what isn't known yet. Say whose report it is when only one outlet has it.
+7. The next to last slide is the story in 3 or 4 short lines (`cards` or `timeline`), for someone who sees only that slide.
+
+### The stranger test
+
+Every post of every account passes it before it is shown to Sumit. Someone who has seen only the slides, never the caption or the notes, answers: what is this about, who is it about, what happened or what should I do, and which slide lost me? Any wrong or unsure answer goes back to the writer. Each slide must also make sense alone.
 
 Adapted in our own words from four open-source skills (MIT licence): [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill), [marketingskills](https://github.com/coreyhaines31/marketingskills), [instagram-skills](https://github.com/sergebulaev/instagram-skills) and [wondelai/skills](https://github.com/wondelai/skills). Stars on GitHub don't prove results on Instagram, so judge these rules by our own saves, shares and reach.
 

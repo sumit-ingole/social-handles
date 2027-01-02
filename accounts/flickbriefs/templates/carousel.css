@@ -147,3 +147,5 @@ footer { gap: 16px; }
 ol.options li { border: 0; padding-left: 56px; isolation: isolate; position: relative; color: var(--ground); font: 850 76px/0.95 "Archivo"; font-stretch: 62%; text-transform: uppercase; }
 ol.options li::after { content: ""; position: absolute; inset: 0 18px; z-index: -1; background: var(--ink); transform: skewX(-8deg); }
 ol.options li::before { background: var(--fill); color: var(--on); font-size: 84px; transform: skewX(-8deg); }
+.speaker { padding: 14px 52px 12px 40px; background: var(--fill); color: var(--on); font: 850 60px/1 "Archivo"; font-stretch: 62%; text-transform: uppercase; clip-path: polygon(26px 0, 100% 0, calc(100% - 26px) 100%, 0 100%); }
+.quote h2 { font-size: 150px; }

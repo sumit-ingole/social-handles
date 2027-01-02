@@ -11,6 +11,19 @@
     "Financial discipline": 15,
     "Books and life lessons": 15
   },
+  "topics": {
+    "about": "Problems people say out loud, each with one method. Pick the one that suits the day, and don't repeat it within 8 weeks. Books are named, explained in our own words and never copied.",
+    "ideas": [
+      "I can't stop overthinking: worry time (made for 3 January 2027)",
+      "I keep putting off the big task: do the hardest one first (Eat That Frog, Brian Tracy)",
+      "My habits never last: make it tiny and tie it to something you already do (Atomic Habits, James Clear)",
+      "My mind is never quiet: one small daily practice (Think Like a Monk, Jay Shetty)",
+      "I want more but have no plan: write one clear goal with a date (Think and Grow Rich, Napoleon Hill; leave out its promises of wealth)",
+      "I say yes to everything: a kind way to say no",
+      "My money is gone by the 20th: pay yourself first",
+      "I pick up my phone without thinking: put it in another room"
+    ]
+  },
   "weekly": {
     "Mon": "Psychology lesson",
     "Tue": "Money habit",

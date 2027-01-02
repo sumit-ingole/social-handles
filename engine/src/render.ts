@@ -41,7 +41,7 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
     document.documentElement.style.setProperty(`--${name}`, value);
   }
   const stage = document.querySelector<HTMLElement>("#stage")!;
-  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size ? ` ${slide.size}` : ""}${slide.image2 ? " duo" : ""}${moving ? " moving" : ""}${video ? " video" : ""}`;
+  stage.className = `${slide.type} ${template.dataset.family ?? ""} look-${look}${slide.size ? ` ${slide.size}` : ""}${slide.image2 ? " duo" : ""}${slide.type === "outro" && slide.drawing ? " drawn" : ""}${moving ? " moving" : ""}${video ? " video" : ""}`;
   stage.replaceChildren(template.content.cloneNode(true));
   for (const img of stage.querySelectorAll<HTMLImageElement>(".art")) img.src = art;
 
@@ -112,7 +112,8 @@ async function buildSlide({ slide, index, total, look, art, brand, postUrl, icon
   // Drawings are our own SVG files, already checked by drawingProblems.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-drawing]")) {
     unused.delete("drawing");
-    el.innerHTML = drawing;
+    if (drawing) el.innerHTML = drawing;
+    else el.remove();
   }
   // "7 in 10" draws 10 figures with 7 filled in.
   for (const el of stage.querySelectorAll<HTMLElement>("[data-people]")) {
@@ -245,8 +246,8 @@ async function main() {
     return typeof slide.icon === "string" && /^[a-z0-9-]+$/.test(slide.icon) && existsSync(path) ? readFileSync(path, "utf8") : "";
   };
   const drawing = (slide: Slide) => {
-    if (slide.type !== "scene") return "";
-    const found = drawingProblems(postDir, slide.drawing, slide.size === "full");
+    if (slide.type !== "scene" && !(slide.type === "outro" && slide.drawing)) return "";
+    const found = drawingProblems(postDir, slide.drawing, slide.size === "full" || slide.type === "outro");
     if (found.length) throw new Error(`Nothing saved.\n${found.join("\n")}`);
     return readFileSync(join(postDir, slide.drawing), "utf8");
   };

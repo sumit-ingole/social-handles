@@ -22,6 +22,7 @@ Slides: use the post's `recipe` in `design-system.md`, and let the journey win w
 - `cover`: `kicker` (topic, 1 to 3 words) and `title` (up to 9 words, or 6 if `look` in `post.json` is `alert` or `dark`). It must make sense alone and be fully true.
 - `point`: `title` (up to 8 words), `body` (up to 25 words), optional `kicker` and `source`, and `icon`: a name from `engine/icons/names.txt` that shows the meaning.
 - `stat`: `value` (up to 5 characters), `title`, optional `body` and `source`. `"size": "full"` makes the number huge: use up to 3 characters, for the fact the post turns on.
+- `quote`: someone's exact words. `speaker` ("Gracie Abrams, singer"), `title` (the words in quotation marks, up to 10), `body` (where, when and about what, up to 18 words), `source`.
 - `guess`: `title` (a question of up to 9 words), `options` (2 or 3 answers, up to 4 words each), `next`, optional `kicker` and `source`. The next slide gives the answer.
 - `list`: `title`, `items` (2 to 4, up to 9 words each), optional `source`.
 - `chart`: `title`, `measure` (what is being compared, up to 20 words), `bars` (2 to 5 rows written "label | value", all the same measure and unit) and `source`. Never mix studies or measures in one chart.
@@ -32,7 +33,7 @@ Slides: use the post's `recipe` in `design-system.md`, and let the journey win w
 - `photo`: `image` (a file already in the post's `media` folder), `title`, `credit` ("Photo: author / licence", with no year; add the place or event only if the photo could pass for the one in the post; in breaking news "File photo:" unless it shows the event itself; for a CC BY-SA photo add "Slide: " and the same licence, such as "Slide: CC BY-SA 4.0"), optional `kicker`, `body` (up to 20 words), `source`, `size` ("tall" makes the picture fill two thirds: use it whenever the photo is good enough, with a title of up to 7 words and one sentence of up to 12), or `"full"` for a cover or a turning point: a title of 3 to 8 words at poster size and no body), and either `focus` (such as "50% 20%", the part to keep in view) or `crop` ("top right bottom left", how much to cut off each side). With `"full"` you can add `image2`, with `focus2` or `crop2`, to put two people in one frame: credit both, and only when the post is about both. Show only people the post is about. Name the person in the title or body, and never word it as if the photo shows the news or the film.
 - `scene`: our own animated drawing of the point. `drawing` (`art/<short-name>.svg`, which the illustrator makes next), `show` (one or two sentences: what happens in the drawing, with the exact labels and numbers), `title` (up to 8 words), `body` (one sentence of up to 15 words), optional `kicker` and `source`. Use 1 to 3 per post, for the slides where seeing it happen explains more than words: a process, a cause, a comparison, a journey, a wait. Describe an action, not an object. `"size": "full"` lets the drawing fill the slide under a poster headline of up to 7 words, with no `body`: use it for a cover or the big moment.
 - `cards`: `title`, `cards` (3 to 6 rows written "label | text") and optional `source`. FlickBriefs: tickets, "day | film". Current Byte: patch notes, "one-word tag | change". Progress Notes: a planning card filled in as an example, "prompt | answer".
-- `outro`: `title` and `body`. Give a reason to save it or send it to someone. No begging for likes.
+- `outro`: `title` and `body`, and for Progress Notes a `drawing` with `show`: the same person afterwards, full size, in place of the line and dot. Give a reason to save it or send it to someone. No begging for likes.
 - Slide 2 must also work as an opening, because Instagram may show it to people who skipped the cover.
 - Leave out optional fields you don't use. Put `*asterisks*` around one key phrase in a title at most.
 
@@ -44,6 +45,8 @@ Caption
 - Name the main sources. If there are photos, add one line: "Photos: author (licence)". No years or dates on either line. Say where it's available if that matters.
 - End with exactly 5 hashtags, all on the last line, chosen from the Hashtags table in `sources.md`: 2 or 3 `exact` or `topic` tags that name the subject, then 2 or 3 `topic` or `broad` ones that many people use. Between tags that fit equally well, take the one with more posts on the same counting site. Fit comes before size. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
 
+Accounts: Progress Notes follows "Progress Notes: a problem, a person, a method" and FlickBriefs follows "FlickBriefs: who, what, when", both in `design-system.md`. They win over the general rules where they differ.
+
 The house style: write like the editor of a respected magazine, for an intelligent reader who is new to the subject. Polished, assured, easy to follow. Good examples: the captions and slides in `engine/examples/<account>-house`, and the posts of 2 January 2027.
 - Titles carry an insight, a tension or a turn, in precise words. "A kept promise *bought nine more minutes*" and "Self-driving comes in *two versions*", not "Children waited longer" (flat) and not "The trust dividend" (obscure).
 - Choose the exact word over the easy one: "recalled", "predict", "distinction", "setback". Never a rare word where a familiar one is just as exact.
@@ -51,6 +54,7 @@ The house style: write like the editor of a respected magazine, for an intellige
 - Connect ideas, so the post reads as an argument and not a list: what happened, why it matters, where it stops being true.
 - Explain a specialist term on the same slide, in a few words. At most one new term per slide.
 - One light touch of wit per post is welcome, mostly on the outro. Never at the expense of clarity, or of a person.
+- For Progress Notes, be plainer still: the words a friend would use out loud, short sentences, and "you".
 - Two tests. Read it aloud: would a good presenter say it? Read it once: does someone who knows nothing about the topic, and reads English as a second language, get it? If a line fails either, rewrite it.
 
 Our own format, not a copy of what other accounts do: no "Did you know", "Here's why", "Let that sink in", "Game changer", "You need to see this", numbered threads or stacks of one-line paragraphs.

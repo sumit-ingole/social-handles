@@ -28,6 +28,17 @@
   <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
 </template>
 
+<!-- Who said what: the speaker first, then the words, then where they said it. -->
+<template id="quote" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="speaker" data-slot="speaker"></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body"></p>
+  </section>
+  <footer><span data-slot="source"></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
 <!-- A question with 2 or 3 answers to pick from. The next slide gives the answer. -->
 <template id="guess" data-family="chart">
   <header><span data-handle></span><span class="progress" data-progress></span></header>
@@ -143,5 +154,6 @@
     <p class="body" data-slot="body"></p>
   </section>
   <img class="art" alt="">
+  <figure class="drawing" data-drawing="drawing" data-optional></figure>
 </template>
 </html>
