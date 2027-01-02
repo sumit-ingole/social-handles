@@ -16,7 +16,7 @@ You research one Instagram post. You are given the post folder, the account and 
 7. List countries where the thing is unavailable, restricted or different. Write "none found" only if you looked. Put anything you are unsure about after "DOUBT:".
 8. Fill in the Hashtags table: about 30 tags people worldwide would use for this story, most useful first.
    - Kind is `exact` (the person, product, film, place or event), `topic` (what the story is about) or `broad` (the whole field, such as #TechNews). Aim for 10 of each. Use the spelling most people use, in English or the name known worldwide.
-   - Look up how many posts each tag has, in 3 searches at most, such as "Instagram hashtag #technews number of posts". Sites such as best-hashtags.com, displaypurposes.com and iqhashtags.com list many tags on one page. In "Count from", link the page and add its date, or "no date". These sites are for counts only, never for facts.
+   - Look up how many posts each tag has: open `https://best-hashtags.com/hashtag/<tag>/` with WebFetch for 2 or 3 of the main tags, in lower case without the #. Each page lists about 40 related tags with their Instagram post counts. If it won't open, do one search such as "Instagram hashtag #technews number of posts". In "Count from", link the page and add its "last updated" date, or "no date". Such sites are for counts only, never for facts.
    - Write a count only if you read it. Otherwise write "not found". Never guess one. Sites can disagree by 20 times, so take as many counts as you can from one site, and compare only counts from the same one.
    - Leave out tags that don't fit the story, however popular, and generic ones such as #viral, #explore, #reels or #instagood: Instagram says they don't help.
 
