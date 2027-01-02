@@ -28,7 +28,7 @@ if (post.scheduledFor && !/T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(post.
   problems.push("post.json: scheduledFor needs a time and UTC offset");
 }
 
-// The look must exist, and differ from the account's previous post so the grid stays varied.
+// The look must exist, and differ from the account's previous post so the grid stays varied. Breaking posts are exempt: they keep their own look.
 const accountDir = resolve(import.meta.dirname, "../../accounts", post.account || "missing");
 if (existsSync(accountDir)) {
   const { looks } = JSON.parse(readFileSync(join(accountDir, "brand/brand.json"), "utf8"));
@@ -38,7 +38,7 @@ if (existsSync(accountDir)) {
     .map((path) => join(accountDir, "posts", path))
     .sort();
   const previous = folders[folders.indexOf(join(dir, "post.json")) - 1];
-  if (previous && JSON.parse(readFileSync(previous, "utf8")).look === post.look) {
+  if (previous && !post.breaking && JSON.parse(readFileSync(previous, "utf8")).look === post.look) {
     problems.push(`post.json: the previous post also used the "${post.look}" look, choose another`);
   }
 }
@@ -47,7 +47,7 @@ const caption = read("caption.txt").trim();
 if (!caption) problems.push("caption.txt is empty");
 if (caption.length > 2200) problems.push(`caption.txt is ${caption.length} characters, the limit is 2200`);
 const hashtags = caption.match(/(?<![\w&/])#[\p{L}\p{N}_]+/gu) ?? [];
-if (hashtags.length < 3 || hashtags.length > 5) problems.push(`caption.txt has ${hashtags.length} hashtags, use 3 to 5`);
+if (hashtags.length !== 5) problems.push(`caption.txt has ${hashtags.length} hashtags, use 5`);
 const lines = caption.split("\n");
 if (!/^#[\p{L}\p{N}_]+( #[\p{L}\p{N}_]+)*$/u.test(lines.at(-1)!) || lines.at(-1)!.split(" ").length !== hashtags.length) {
   problems.push("caption.txt: put all the hashtags on the last line, and nothing else there");
@@ -62,6 +62,14 @@ const rows = sources.split("\n").filter((line) => line.startsWith("|")).slice(2)
 if (!rows.length) problems.push("sources.md has no sources");
 for (const row of rows) {
   if (!/https?:\/\/\S+/.test(row)) problems.push(`sources.md: no link in "${row.slice(0, 60)}"`);
+}
+
+// The 5 hashtags are picked from about 30 compared in the Hashtags table. Posts already published keep the ones they have.
+if (!post.publishedUrl) {
+  const table = read("sources.md").split(/^# /m).find((part) => part.startsWith("Hashtags")) ?? "";
+  const compared = new Set(table.split("\n").map((line) => line.match(/^\|\s*(#[\p{L}\p{N}_]+)/u)?.[1].toLowerCase()).filter(Boolean));
+  if (compared.size < 25) problems.push(`sources.md: the Hashtags table compares ${compared.size} tags, use about 30`);
+  for (const tag of hashtags) if (!compared.has(tag.toLowerCase())) problems.push(`caption.txt: ${tag} is not in the Hashtags table in sources.md`);
 }
 
 const slides = JSON.parse(read("slides.json") || "[]");

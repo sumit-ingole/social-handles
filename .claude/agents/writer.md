@@ -41,7 +41,7 @@ Caption
 - Use 3 to 10 emojis as signposts: one at the start of a block or list line, matched to its meaning. None in the middle of a sentence, and none that make light of harm, death, crime or court claims.
 - Near the end, one line with a reason to save it or send it to someone, and to follow the account.
 - Name the main sources. If there are photos, add one line: "Photos: author (licence)". No years or dates on either line. Say where it's available if that matters.
-- End with 3 to 5 hashtags, all on the last line: the exact subject first, then its topic. Mix 2 or 3 exact names with 1 or 2 broad topic tags that many people use, such as #Netflix or #Psychology. Each must fit this post. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
+- End with exactly 5 hashtags, all on the last line, chosen from the Hashtags table in `sources.md`: 2 or 3 `exact` or `topic` tags that name the subject, then 2 or 3 `topic` or `broad` ones that many people use. Between tags that fit equally well, take the one with more posts on the same counting site. Fit comes before size. Never call one trending, because we can't see Instagram's live trends. No generic ones such as #viral, #explore or #instagood.
 
 The house style: write like the editor of a respected magazine, for an intelligent reader who is new to the subject. Polished, assured, easy to follow. Good examples: the captions and slides in `engine/examples/<account>-house`, and the posts of 2 January 2027.
 - Titles carry an insight, a tension or a turn, in precise words. "A kept promise *bought nine more minutes*" and "Self-driving comes in *two versions*", not "Children waited longer" (flat) and not "The trust dividend" (obscure).

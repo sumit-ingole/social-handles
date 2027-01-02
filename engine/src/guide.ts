@@ -62,7 +62,7 @@ explainer.mp4 tells the same story as a short, silent, vertical video. Post it a
 ${caption}
 \`\`\`
 
-Hashtags: these fit the post, but Claude can't see Instagram's live trends. To check one, search for it in the app. Swap it only for one that fits just as well, and keep to 5 at most.
+Hashtags: these are the best of about 30 compared for this post, but Claude can't see Instagram's live trends. To check one, search for it in the app. Swap it only for one that fits just as well, and keep to 5 at most.
 
 ## After posting
 

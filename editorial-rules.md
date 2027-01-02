@@ -88,7 +88,7 @@ This repo is public, so storing something here is publishing it.
 ## Every post
 
 - Each factual claim has a link in sources.md.
-- 3 to 5 specific hashtags on the last line of the caption. Instagram allows [5 at most](https://help.instagram.com/351460621611097), checked 1 January 2027.
+- Exactly 5 hashtags on the last line of the caption, the most Instagram [allows](https://help.instagram.com/351460621611097), checked 1 January 2027. They are the best of about 30 compared for that post in its `sources.md`, by fit first and then by how many posts use them worldwide.
 - 3 to 10 emojis in the caption, as signposts. Never to joke about harm, or to hint at something we can't source.
 - No music on carousels. Instagram's song library is for [personal, non-commercial use](https://help.instagram.com/402084904469945), and our accounts are media brands. On our own videos: silence, Sumit's own voice, or Meta's Sound Collection.
 - Sumit approves before publishing.

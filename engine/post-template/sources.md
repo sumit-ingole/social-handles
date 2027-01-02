@@ -13,3 +13,8 @@
 
 | File | Origin | Licence or permission |
 |---|---|---|
+
+# Hashtags
+
+| Tag | Kind | Posts on Instagram | Count from |
+|---|---|---|---|
