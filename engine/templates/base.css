@@ -230,3 +230,6 @@ ol.options li::before { content: counter(option, upper-alpha); flex: none; width
 .wipe.close { animation: wipe-close 0.3s calc(var(--length) - 0.3s) cubic-bezier(.6, 0, .3, 1) both; }
 @keyframes wipe-open { from { transform: var(--wipe-shape, none); } to { transform: translateX(110%) var(--wipe-shape, translateX(0)); } }
 @keyframes wipe-close { from { transform: translateX(-110%) var(--wipe-shape, translateX(0)); } to { transform: var(--wipe-shape, none); } }
+/* Instagram covers the top 220 and bottom 300 pixels of a Reel with its own buttons, so no words go there. */
+#stage#stage#stage.video.splash { padding-top: 230px; padding-bottom: 310px; }
+.video.splash section, .video.splash.outro section { height: 700px; }

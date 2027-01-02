@@ -28,10 +28,10 @@ The clips are silent and 6 seconds long, and each takes the place of the image w
 
 ## The explainer video
 
-explainer.mp4 tells the same story as a short, silent, vertical video. Post it as a Reel at least 4 hours after the carousel.
+explainer.mp4 tells the same story as a short vertical video, with a voice and our own soft beat. Post it as a Reel at least 4 hours after the carousel.
 
 1. Tap **Create (+)**, **Reel**, and choose explainer.mp4. Tap **Next**.
-2. Sound: leave it silent, record your own voice over it, or use a track from Meta's Sound Collection. Never use the song library.
+2. Sound: add nothing, the voice and beat are already in it. Turn the **AI label on**, because Instagram requires it for an AI voice.
 3. Cover: pick a frame from the first scene, once its drawing is complete.
 4. Caption: the first two paragraphs of the caption below, then its hashtag line. Keep the photo credit line if the video shows a photo.
 5. Check the account name, then tap **Share**.

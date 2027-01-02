@@ -19,6 +19,7 @@ const images = slides.length - clips.length;
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const explainer = existsSync(join(dir, "video/explainer.mp4"));
+const voiced = existsSync(join(dir, "video/voice.json")); // explainer.mp4 then has our AI voice and beat
 
 const plain = (text: string) => text.replaceAll("*", "").replace(/\s+/g, " ").trim();
 const time = (timeZone: string) => new Date(post.scheduledFor).toLocaleString("en-US", { timeZone, weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
@@ -51,10 +52,10 @@ The clips are silent and 6 seconds long, and each takes the place of the image w
 ` : ""}${explainer ? `
 ## The explainer video
 
-explainer.mp4 tells the same story as a short, silent, vertical video. Post it as a Reel at least 4 hours after the carousel.
+explainer.mp4 tells the same story as a short vertical video${voiced ? ", with a voice and our own soft beat" : ", without sound"}. Post it as a Reel at least 4 hours after the carousel.
 
 1. Tap **Create (+)**, **Reel**, and choose explainer.mp4. Tap **Next**.
-2. Sound: leave it silent, record your own voice over it, or use a track from Meta's Sound Collection. Never use the song library.
+2. Sound: ${voiced ? "add nothing, the voice and beat are already in it. Turn the **AI label on**, because Instagram requires it for an AI voice" : "leave it silent, record your own voice over it, or use a track from Meta's Sound Collection. Never use the song library"}.
 3. Cover: pick a frame from the first scene, once its drawing is complete.
 4. Caption: the first two paragraphs of the caption below, then its hashtag line.${/Photos?:/.test(caption) ? " Keep the photo credit line if the video shows a photo." : ""}
 5. Check the account name, then tap **Share**.

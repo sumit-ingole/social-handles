@@ -1,0 +1,115 @@
+{
+  "beats": [
+    [
+      [
+        "One crying emoji.",
+        1.04,
+        0.2
+      ],
+      [
+        "That's how Gracie Abrams announced she's engaged to Paul Meskel.",
+        1.14,
+        0.28
+      ]
+    ],
+    [
+      [
+        "She's a Grammy-nominated singer, and J.J. Abrams' daughter.",
+        1.14,
+        0.28
+      ]
+    ],
+    [
+      [
+        "He's an Oscar-nominated actor, last seen in Hamnet.",
+        1.12,
+        0.28
+      ]
+    ],
+    [
+      [
+        "The rumors began in June twenty twenty-four, after they were seen together in London.",
+        1.16,
+        0.28
+      ]
+    ],
+    [
+      [
+        "Her photos hold a clue: a red heart, and December twenty-ninth.",
+        1.1,
+        0.12
+      ],
+      [
+        "Seemingly, the day he proposed.",
+        1.08,
+        0.3
+      ]
+    ],
+    [
+      [
+        "In August, she told Rolling Stone the relationship is, quote:",
+        1.14,
+        0.1
+      ],
+      [
+        "The greatest gift. Period.",
+        0.98,
+        0.36
+      ]
+    ],
+    [
+      [
+        "So... happy tears?",
+        1.0,
+        0.24
+      ],
+      [
+        "Send this to a friend who'd cry too.",
+        1.08,
+        0.5
+      ]
+    ]
+  ],
+  "sounds": [
+    [
+      "whoosh",
+      1,
+      0
+    ],
+    [
+      "whoosh",
+      2,
+      0
+    ],
+    [
+      "whoosh",
+      3,
+      0
+    ],
+    [
+      "whoosh",
+      4,
+      0
+    ],
+    [
+      "whoosh",
+      5,
+      0
+    ],
+    [
+      "whoosh",
+      6,
+      0
+    ],
+    [
+      "ping",
+      0,
+      0.1
+    ],
+    [
+      "pong",
+      4,
+      1.4
+    ]
+  ]
+}
