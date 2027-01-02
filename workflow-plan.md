@@ -24,7 +24,7 @@ Posts are made the evening before, every day at 6:10 pm India time. Sumit review
 Make them in the table's order, left to right, so if the Pro limit is reached, the earliest post is already done.
 Automatic: the scheduled task "Make social-handles posts" does this, starting on Saturday 2 January 2027.
 Breaking news for Current Byte and FlickBriefs comes on top of the daily posts, with no weekly limit: check on schedule, and for a story worth it, make the post, open a pull request, get Sumit's approval, then send a reminder with everything needed to publish.
-The scheduled task "Check social-handles breaking news" searches the account feeds and general news without AI, and the open web, every 3 hours, day and night (2:43 am, 5:43 am, 8:43 am and so on, India time), then drafts the good stories. A story that is still developing is followed every hour by "Follow ongoing breaking stories", which prepares an update post only when a confirmed new fact changes the picture. A free GitHub workflow also searches the account feeds, but not general news, and its hourly timer isn't reliable.
+The scheduled task "Check social-handles breaking news" searches the account feeds and general news without AI, and the open web, twice a day, at 8:43 am and 8:43 pm India time, then drafts the good stories. The same check looks once at each story that is still developing, and prepares an update post only when a confirmed new fact changes the picture. A free GitHub workflow also searches the account feeds, but not general news, and its hourly timer isn't reliable.
 Sumit publishes from their phone until automatic publishing is built.
 
 ## Style trial
@@ -52,7 +52,8 @@ Look first at saves and shares per 100 people reached, then follows, then reach.
 - Saturday 2 January 2027, Progress Notes and FlickBriefs: Sumit rejected the fresh start and Netflix January posts as not catchy enough, and both are deleted. Replaced in the `house` style by `two-weeks-offline-phone` and `king-vs-avengers`, both approved, in `ready-to-post/2027-01-02-<account>`. `two-weeks-offline-phone` was [published](https://www.instagram.com/p/DhssKImiqHn/) at about 8:54 pm India, and `king-vs-avengers` was [published](https://www.instagram.com/p/Dhs2MbyFpAD/) at about 10:20 pm India.
 - Saturday 2 January 2027, Current Byte breaking post on the US bomb dropped on an Iranian island: `moab-strike-iran`, [published](https://www.instagram.com/p/Dhrpvo0HsVQ/) at about 11:13 am India.
 - Saturday 2 January 2027, Current Byte update on the weapons in the Iran strikes: `us-weapons-iran-strikes`, [published](https://www.instagram.com/p/DhrzxohnsGZ/) at about 12:40 pm India.
-- Sunday 3 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
+- Sunday 3 January 2027, first daily run: `ai-agents-planned-a-wedding`, `stop-overthinking` and `abrams-mescal-engaged`, all approved by Sumit on 3 January, for 7:00, 8:30 and 9:30 pm India, in `ready-to-post/2027-01-03-<account>`. The last two replaced `spotlight-effect-t-shirt` and `youtubers-beat-hollywood`, which Sumit found too flat to hold attention. A third, `wrong-guess-friendships`, was dropped because it was hard to follow. Progress Notes now brings a new idea and a reading list, and both use full photos on every slide. The voiced `abrams-mescal-engaged` Reel, suggested for Monday 4 January at 3:00 pm India, is that week's FlickBriefs Reel, so none is made for Saturday 9 January.
+- Monday 4 January onwards, all three accounts: made by the daily run the evening before, in the `house` style with our own drawings.
 
 ## Runs without the Mac
 

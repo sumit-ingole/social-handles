@@ -101,3 +101,31 @@ ol.flow li:not(:last-child)::after { bottom: -46px; width: 50px; height: 30px; m
 /* Video: a byte-blue panel with a stepped edge wipes between scenes. */
 .drawing .big { font-family: "Space Grotesk"; letter-spacing: -0.03em; }
 .wipe { --wipe: var(--background); clip-path: polygon(0 0, 92% 0, 92% 12.5%, 96% 12.5%, 96% 25%, 92% 25%, 92% 37.5%, 96% 37.5%, 96% 50%, 92% 50%, 92% 62.5%, 96% 62.5%, 96% 75%, 92% 75%, 92% 87.5%, 96% 87.5%, 96% 100%, 0 100%); }
+
+/* The strip: one track of byte cells along the foot of every slide. 30 cells of 36px make exactly 1080px,
+   so it runs off the right edge and comes in at the same height on the next slide. */
+#stage:not(.video)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, var(--key) 0 30px, transparent 30px 36px);
+}
+
+/* Next: a solid block with a stepped corner, running off the right edge. Negative margins
+   keep its layout size the same as plain text, so it never pushes the copy. At most 94px tall, or the renderer counts 3 lines. */
+footer { gap: 20px; }
+.next { max-width: 516px; margin-block: -9px; margin-right: -80px; padding: 9px 64px 9px 32px; background: var(--key); color: var(--ground); clip-path: polygon(0 24px, 12px 24px, 12px 12px, 24px 12px, 24px 0, 100% 0, 100% 100%, 0 100%); }
+
+/* Full size and guess: the photo keeps its chip, and each answer is a cell with its letter in a solid cell. */
+.stat.full .value { font-size: 460px; }
+ol.options li::before { font-family: "Space Grotesk"; }
+.speaker { font-family: "Space Grotesk"; }
+
+/* Splash: the photo fills the slide; the strip and the chips stay. */
+.splash#stage#stage { --key: var(--highlight); }
+.splash .shot::after { background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 82%, transparent) 42%, var(--ground) 66%); }
+.splash [data-handle], .splash .progress { padding: 14px 18px; background: var(--background); }
+.splash .tag { font-family: "Space Grotesk"; }
+.splash mark { color: var(--highlight); }

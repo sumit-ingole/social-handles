@@ -148,6 +148,61 @@ ol.cards b { display: block; }
 .scene h2 { font-size: 72px; }
 .scene .body { font-size: 38px; line-height: 1.32; }
 
+/* Full size. A photo with a poster headline under it, or two photos side by side, on the post's own background. */
+.photo.full .shot { height: 800px; }
+.photo.full section { flex: none; height: 400px; margin: auto 0 14px; padding: 0 0 20px; gap: 18px; justify-content: safe center; }
+.photo.full h2 { font-size: 132px; line-height: 0.98; }
+.photo.full footer { border: 0; padding-top: 0; }
+.photo.duo .shot img { position: absolute; top: 0; left: 0; width: 540px; }
+.photo.duo .shot img + img { left: 540px; }
+/* A drawing bleeds off both sides and the foot, with a poster headline above it. */
+.scene.full:not(.video) .drawing, .drawn .drawing { position: absolute; inset: 580px 0 0; width: 1080px; height: 770px; margin: 0; }
+.scene.full:not(.video) section { flex: none; height: 450px; margin: 30px 0 0; padding-bottom: 24px; gap: 18px; justify-content: safe center; }
+.scene.full:not(.video) h2 { font-size: 132px; line-height: 0.98; }
+.scene.full footer { position: relative; z-index: 2; margin-top: auto; border: 0; padding-top: 0; }
+.drawn .art { display: none; }
+/* One number, as large as the slide allows. */
+.stat.full section { gap: 28px; }
+
+/* Splash: the photo is the slide. It sinks into the account's dark colour, where the words sit.
+   Every slide of a splash post is dark, so the post keeps one background. */
+#stage#stage.splash { --ground: var(--primary); --ink: var(--surface); background: var(--ground); color: var(--ink); padding-bottom: 56px; }
+.splash .shot { top: 0; height: 100%; z-index: 0; clip-path: none; background: var(--ground); }
+.splash .shot img { position: absolute; inset: 0 auto auto 0; width: 100%; height: 1060px; object-fit: cover; }
+.splash .shot::after { content: ""; position: absolute; inset: auto 0 0; height: 1000px; clip-path: none; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 82%, transparent) 42%, var(--ground) 66%); }
+.splash :is(section, footer) { position: relative; z-index: 1; }
+.splash header { z-index: 1; margin: 0; }
+.splash section { flex: none; height: 640px; margin: auto 0 20px; padding-bottom: 20px; gap: 24px; justify-content: safe flex-end; }
+.splash h2 { font-size: 120px; line-height: 0.95; }
+.splash .body { font-size: 42px; line-height: 1.3; max-width: 860px; }
+.splash footer { border: 0; padding-top: 0; margin: 0; font-size: 24px; align-items: flex-end; }
+.splash.duo .shot img { width: 50%; }
+.splash.duo .shot img + img { left: 50%; }
+.splash.trio .shot img { width: 33.4%; }
+.splash.trio .shot img:nth-child(2) { left: 33.3%; }
+.splash.trio .shot img:nth-child(3) { left: 66.6%; }
+.tag { align-self: flex-start; padding: 12px 24px; background: var(--accent); color: var(--primary); font-size: 40px; font-weight: 700; line-height: 1.1; }
+
+/* Quote: a name plate, so nobody has to ask who is speaking. */
+.speaker { align-self: flex-start; padding: 16px 28px; background: var(--key); color: var(--ground); font-size: 44px; font-weight: 700; line-height: 1.15; }
+
+/* Guess: big answers to choose between. */
+ol.options { list-style: none; display: grid; gap: 24px; counter-reset: option; }
+ol.options li { display: flex; align-items: center; gap: 32px; min-height: 168px; padding: 24px 36px; border: 5px solid currentColor; font-size: 50px; line-height: 1.2; font-weight: 700; counter-increment: option; }
+ol.options li::before { content: counter(option, upper-alpha); flex: none; width: 104px; height: 104px; display: grid; place-items: center; background: var(--key); color: var(--ground); font-size: 66px; line-height: 1; }
+.moving .splash .tag, .splash.moving .tag { animation: rise 0.45s 0.25s cubic-bezier(.2, .8, .2, 1) both; }
+.splash.moving h2 { animation: rise 0.6s 0.45s cubic-bezier(.2, .8, .2, 1) both; }
+.splash.moving mark { animation: sweep 0.5s 1.1s cubic-bezier(.6, 0, .3, 1) both; }
+.splash.moving .body { animation-delay: 1.2s; }
+.splash.moving .shot img { animation: push 6s linear both; }
+.splash.moving .shot img:nth-child(even) { animation-name: pull; }
+/* The first clip is the cover on the profile grid, so its words are there from the first frame. Only the photo moves. */
+#stage.cover.splash.moving :is(.tag, h2, mark, .body) { animation: none; }
+@keyframes push { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+@keyframes pull { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+@keyframes sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+.moving .options li { animation: rise 0.6s 0.9s both; }
+
 /* Video: 1080x1920. Words first, drawing in the middle. The top 200px and bottom 300px stay clear, where Instagram puts its buttons. */
 #stage.video { height: 1920px; padding-top: 200px; padding-bottom: 300px; }
 .video .next { display: none; }
@@ -161,6 +216,11 @@ ol.cards b { display: block; }
 .video.photo footer { margin-top: 0; }
 .video.chart:not(.scene) section { flex: 1; height: auto; gap: 56px; }
 .video .bars { font-size: 46px; }
+.video.splash .shot { height: 100%; }
+.video.splash .shot img { height: 1500px; }
+.video.splash .shot::after { height: 1400px; }
+.video.splash section, .video.splash.outro section { height: 760px; margin: auto 0 20px; order: 0; }
+.video.splash footer { margin-top: 0; }
 /* The first frame is what people see before it plays, so its words are there from the start. */
 .video:not(:has(.wipe.open)) :is(.kicker, h2, .body) { animation: none; }
 .video.photo.tall h2 { font-size: 100px; }
@@ -170,3 +230,6 @@ ol.cards b { display: block; }
 .wipe.close { animation: wipe-close 0.3s calc(var(--length) - 0.3s) cubic-bezier(.6, 0, .3, 1) both; }
 @keyframes wipe-open { from { transform: var(--wipe-shape, none); } to { transform: translateX(110%) var(--wipe-shape, translateX(0)); } }
 @keyframes wipe-close { from { transform: translateX(-110%) var(--wipe-shape, translateX(0)); } to { transform: var(--wipe-shape, none); } }
+/* Instagram covers the top 220 and bottom 300 pixels of a Reel with its own buttons, so no words go there. */
+#stage#stage#stage.video.splash { padding-top: 230px; padding-bottom: 310px; }
+.video.splash section, .video.splash.outro section { height: 700px; }

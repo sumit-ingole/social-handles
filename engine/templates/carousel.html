@@ -6,7 +6,7 @@
 <main id="stage"></main>
 
 <template id="photo">
-  <figure class="shot"><img data-image="image" alt=""></figure>
+  <figure class="shot"><img data-image="image" alt=""><img data-image="image2" data-optional alt=""></figure>
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>
     <p class="kicker" data-slot="kicker" data-optional></p>
@@ -26,6 +26,40 @@
     <p class="body" data-slot="body" data-optional></p>
   </section>
   <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<!-- A photo that fills the slide, or two or three side by side, with the headline over its dark foot. -->
+<template id="splash">
+  <figure class="shot"><img data-image="image" alt=""><img data-image="image2" data-optional alt=""><img data-image="image3" data-optional alt=""></figure>
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="tag" data-slot="tag" data-optional></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body" data-optional></p>
+  </section>
+  <footer><span><span data-slot="source" data-optional></span><span class="credit" data-slot="credit"></span></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<!-- Who said what: the speaker first, then the words, then where they said it. -->
+<template id="quote" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="speaker" data-slot="speaker"></p>
+    <h2 data-slot="title"></h2>
+    <p class="body" data-slot="body"></p>
+  </section>
+  <footer><span data-slot="source"></span><span class="next" data-slot="next" data-optional></span></footer>
+</template>
+
+<!-- A question with 2 or 3 answers to pick from. The next slide gives the answer. -->
+<template id="guess" data-family="chart">
+  <header><span data-handle></span><span class="progress" data-progress></span></header>
+  <section data-fit>
+    <p class="kicker" data-slot="kicker" data-optional></p>
+    <h2 data-slot="title"></h2>
+    <ol class="options" data-slot="options"></ol>
+  </section>
+  <footer><span data-slot="source" data-optional></span><span class="next" data-slot="next"></span></footer>
 </template>
 
 <template id="chart">
@@ -126,11 +160,14 @@
 </template>
 
 <template id="outro">
+  <figure class="shot"><img data-image="image" data-optional alt=""><img data-image="image2" data-optional alt=""></figure>
   <header><span data-handle></span><span class="progress" data-progress></span></header>
   <section data-fit>
     <h2 data-slot="title"></h2>
     <p class="body" data-slot="body"></p>
   </section>
   <img class="art" alt="">
+  <figure class="drawing" data-drawing="drawing" data-optional></figure>
+  <footer><span class="credit" data-slot="credit" data-optional></span></footer>
 </template>
 </html>

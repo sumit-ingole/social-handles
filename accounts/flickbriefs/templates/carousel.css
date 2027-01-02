@@ -119,3 +119,52 @@ ol.flow b { font-size: 64px; line-height: 1; }
 .video.photo.tall .shot { top: 100px; height: 1080px; }
 .drawing .big { font-family: "Archivo"; font-weight: 850; font-stretch: 62%; text-transform: uppercase; }
 .wipe { --wipe: var(--background); --wipe-shape: skewX(-8deg); }
+
+/* The strip: clapper tape along the foot of every slide. 12 slanted stripes of 90px make exactly 1080px,
+   so it runs off the right edge and comes in at the same height on the next slide. */
+#stage:not(.video)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 32px;
+  background: repeating-linear-gradient(112deg, var(--accent) 0 calc(45px * cos(22deg)), var(--primary) 0 calc(90px * cos(22deg)));
+}
+
+/* Next: a slanted panel running off the right edge. Negative margins
+   keep its layout size the same as plain text, so it never pushes the copy. At most 94px tall, or the renderer counts 3 lines. */
+footer { gap: 16px; }
+.next { max-width: 520px; margin-block: -9px; margin-right: -80px; padding: 9px 56px 9px 44px; background: var(--fill); color: var(--on); clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%); }
+.next::after { height: 0.9em; vertical-align: -0.12em; }
+
+/* Full size and guess: two stars meet on the clapper's slant, and answers are slanted panels. */
+.photo.full .shot { top: 100px; height: 700px; }
+.photo.full h2, .scene.full:not(.video) h2 { font-size: 184px; line-height: 0.9; }
+.photo.duo .shot img { width: 630px; clip-path: polygon(0 0, 100% 0, calc(100% - 180px) 100%, 0 100%); }
+.photo.duo .shot img + img { left: 450px; clip-path: polygon(192px 0, 100% 0, 100% 100%, 12px 100%); }
+.photo.duo .shot { background: var(--accent); }
+.stat.full .value { font-size: 620px; }
+ol.options li { border: 0; padding-left: 56px; isolation: isolate; position: relative; color: var(--ground); font: 850 76px/0.95 "Archivo"; font-stretch: 62%; text-transform: uppercase; }
+ol.options li::after { content: ""; position: absolute; inset: 0 18px; z-index: -1; background: var(--ink); transform: skewX(-8deg); }
+ol.options li::before { background: var(--fill); color: var(--on); font-size: 84px; transform: skewX(-8deg); }
+.speaker { padding: 14px 52px 12px 40px; background: var(--fill); color: var(--on); font: 850 60px/1 "Archivo"; font-stretch: 62%; text-transform: uppercase; clip-path: polygon(26px 0, 100% 0, calc(100% - 26px) 100%, 0 100%); }
+.quote h2 { font-size: 150px; }
+
+/* Splash: the channel's main slide. A thinner clapper, a giant headline, and its key words marked in tape. */
+.splash#stage#stage { padding-top: 92px; --key: var(--accent); --fill: var(--accent); --on: var(--primary); }
+.splash .progress { height: 60px; border-bottom-width: 10px; }
+.splash [data-handle] { padding: 12px 26px; background: var(--accent); color: var(--primary); clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%); margin-left: -28px; }
+.splash header { position: static; }
+.splash :is([data-handle], .progress) { z-index: 1; }
+.splash [data-handle] { position: relative; }
+.splash .shot { top: 60px; }
+.splash h2, .splash.outro h2 { font-size: 172px; line-height: 0.94; }
+.splash mark { padding: 0 0.1em; margin: 0 -0.04em; background: linear-gradient(var(--background) 0 0) 0 0 / 100% 100% no-repeat; color: var(--surface); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.look-gold.splash mark, .look-dark.splash mark { background-image: linear-gradient(var(--accent) 0 0); color: var(--primary); }
+.splash .tag { padding: 12px 44px 10px 34px; font: 850 58px/1 "Archivo"; font-stretch: 62%; text-transform: uppercase; clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%); margin-left: -6px; }
+.splash.duo .shot { background: var(--accent); }
+.splash.duo .shot img { width: 640px; clip-path: polygon(0 0, 100% 0, calc(100% - 200px) 100%, 0 100%); }
+.splash.duo .shot img + img { left: 440px; clip-path: polygon(212px 0, 100% 0, 100% 100%, 12px 100%); }
+.splash.duo .shot::before { content: ""; position: absolute; inset: 1060px 0 0; background: var(--ground); }
+.splash.outro section { height: 640px; margin: auto 0 20px; flex: none; justify-content: safe flex-end; }
+.splash.outro .art { display: none; }

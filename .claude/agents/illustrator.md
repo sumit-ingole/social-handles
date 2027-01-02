@@ -18,7 +18,7 @@ The idea
 - Never draw a recognisable real person, a film's characters or costumes, a logo, or another artist's work. Simple figures of our own are fine.
 
 The file
-- Start with `<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">`. Keep what matters inside 20 to 900. Ground, roads and film strips may run from -120 to 1040, so they bleed off the slide.
+- Start with `<svg viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg">`. Keep what matters inside 20 to 900. If the slide has `"size": "full"`, start with `<svg viewBox="0 0 1080 770" xmlns="http://www.w3.org/2000/svg">` instead: it bleeds off both sides and the foot. Keep y 600 and below calm, for the source and the next tab, and for Progress Notes draw the line yourself (see "Show it, don't tell it" in `design-system.md`). In other drawings, ground, roads and film strips may run from -120 to 1040, so they bleed off the slide.
 - Colours only as variables: `--ground` (the slide), `--ink` (lines and text), `--key` (the strong colour), and `--background`, `--surface`, `--primary`, `--accent`, `--text` from the account, plus `--highlight` on Current Byte. Mix tints with `color-mix(in srgb, ...)`.
 - Text at 30 or more, never under 26. Add `class="big"` for the account's heading font.
 - Outlines 5 to 12 thick. Current Byte is square and blocky, FlickBriefs slanted, Progress Notes round.

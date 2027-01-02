@@ -1,0 +1,33 @@
+{
+  "account": "notes-progress",
+  "slug": "stop-overthinking",
+  "pillar": "Psychology and mindset",
+  "format": "carousel",
+  "look": "olive",
+  "recipe": "new-angle",
+  "style": "house",
+  "fewPhotosReason": "",
+  "noSceneReason": "Full photos of real places carry the zoom-out idea better than a drawing",
+  "status": "approved",
+  "breaking": false,
+  "scheduledFor": "2027-01-03T10:00:00-05:00",
+  "publishedUrl": "",
+  "needsAiLabel": false,
+  "checks": {
+    "factsSourced": true,
+    "imageRightsOk": true,
+    "personRiskReviewed": true,
+    "regionsReviewed": true,
+    "approvedBySumit": true
+  },
+  "results": {
+    "measuredOn": "",
+    "views": null,
+    "reach": null,
+    "likes": null,
+    "comments": null,
+    "saves": null,
+    "shares": null,
+    "follows": null
+  }
+}
