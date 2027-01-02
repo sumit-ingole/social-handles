@@ -14,6 +14,7 @@ Content workflow for three Instagram media brands, with one shared engine.
 - `accounts/<name>/content-plan.json` - topic mix and weekly slots
 - `accounts/<name>/watchlist.json` - accounts to watch for topics
 - `accounts/<name>/posts/YYYY/MM/YYYY-MM-DD-slug` - one folder per post
+- `accounts/<name>/reels/YYYY-MM-DD-slug` - one folder per weekly Reel, made by `engine/reel/README.md`
 - `accounts/<name>/templates` - the account's slide design
 - `workflow-plan.md` - posting days and times, current status and what to build next
 - `design-system.md` - what stays fixed and what varies in each account's design
